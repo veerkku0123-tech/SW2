@@ -4205,30 +4205,35 @@ img{display:block;max-width:100%}
 </script>
 <!-- VFB_FINAL_SUITE_END -->
 
-<!-- VFB_PDF_V9_START -->
+
+<!-- VFB_PDF_V10_START -->
 <style>
-  #vfb-pdf-v9-bar {
+  #pdf-modal .modal-sheet {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  #vfb-pdf-v10-bar {
     display: flex !important;
     align-items: center !important;
-    gap: 5px !important;
+    gap: 6px !important;
     padding: 7px 10px !important;
     background: #0b1220 !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
     overflow-x: auto !important;
     flex-shrink: 0 !important;
     width: 100% !important;
     box-sizing: border-box !important;
-    z-index: 30 !important;
   }
-  #vfb-pdf-v9-bar button,
-  #vfb-pdf-v9-bar a {
+  #vfb-pdf-v10-bar button,
+  #vfb-pdf-v10-bar a {
     border: 1px solid rgba(148, 163, 184, 0.36) !important;
     background: #1e293b !important;
     color: #f1f5f9 !important;
     font-family: system-ui, -apple-system, sans-serif !important;
-    font-size: 11px !important;
+    font-size: 11.2px !important;
     font-weight: 600 !important;
-    padding: 5px 9px !important;
+    padding: 4.5px 10px !important;
     border-radius: 999px !important;
     white-space: nowrap !important;
     cursor: pointer !important;
@@ -4237,89 +4242,49 @@ img{display:block;max-width:100%}
     flex-shrink: 0 !important;
     margin: 0 !important;
   }
-  #vfb-pdf-v9-bar button.active {
+  #vfb-pdf-v10-bar button.active {
     background: #10b981 !important;
     border-color: #10b981 !important;
     color: #052e16 !important;
     font-weight: 700 !important;
   }
-  #vfb-pdf-v9-stat {
-    margin-left: auto !important;
-    font-family: system-ui, -apple-system, sans-serif !important;
-    font-size: 10.8px !important;
-    color: #94a3b8 !important;
-    white-space: nowrap !important;
-    padding-left: 6px !important;
-  }
-  #vfb-pdf-v9-stage {
+  #vfb-pdf-v10-alt {
     display: none;
     flex: 1 1 auto !important;
     width: 100% !important;
-    height: 100% !important;
-    min-height: 68vh !important;
-    overflow: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    background: #162033 !important;
-    padding: 10px 6px 28px !important;
-    box-sizing: border-box !important;
+    min-height: 70vh !important;
+    background: #0f172a !important;
     position: relative !important;
-  }
-  #vfb-pdf-v9-stage.frame-mode {
-    padding: 0 !important;
     overflow: hidden !important;
   }
-  #vfb-pdf-v9-stage canvas {
-    display: block !important;
-    width: var(--vfb-pdf-w, 100%) !important;
-    max-width: none !important;
-    height: auto !important;
-    margin: 0 auto 10px !important;
-    background: #ffffff !important;
-    border-radius: 6px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
-  }
-  #vfb-pdf-v9-stage iframe {
+  #vfb-pdf-v10-alt iframe {
     width: 100% !important;
     height: 100% !important;
-    min-height: 75vh !important;
+    min-height: 72vh !important;
     border: 0 !important;
-    background: #ffffff !important;
     display: block !important;
+    background: #ffffff !important;
   }
-  .vfb-v9-msg {
+  .vfb-v10-msg {
     color: #e2e8f0;
-    font-family: system-ui, -apple-system, sans-serif;
     text-align: center;
     padding: 36px 16px;
+    font-family: system-ui, -apple-system, sans-serif;
     font-size: 13px;
-    line-height: 1.55;
   }
-  .vfb-v9-retry {
-    display: inline-block;
-    margin: 10px 5px 0;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: #10b981;
-    color: #052e16;
-    font-weight: 700;
-    font-size: 12px;
-    border: 0;
-    text-decoration: none;
-    cursor: pointer;
+  #pdf-modal.vfb-zoomed canvas {
+    width: var(--vfb-z, 100%) !important;
+    max-width: none !important;
+    height: auto !important;
   }
 </style>
 <script>
 (function(){
-  window.__vfbPdfV9 = true;
-  const KNOWN_MODAL_ID = "pdf-modal";
-
-  let v9Seq = 0;
-  let v9BlobUrl = "";
-  let v9ZoomPct = 100;
-  let v9WorkerChecked = false;
-  let v9LastUrl = "";
-  let v9LastDirect = "";
-  let v9ActiveModal = null;
+  window.__vfbPdfV9 = true; // keeps older v8 watchdog disabled
+  let v10RawUrl = "";
+  let v10DirectUrl = "";
+  let v10BlobUrl = "";
+  let v10Zoom = 100;
 
   function decodeTok(tok) {
     if (!tok) return "";
@@ -4345,458 +4310,152 @@ img{display:block;max-width:100%}
     return "";
   }
 
-  function savePdfCandidate(u) {
-    if (!u || typeof u !== "string" || u.startsWith("blob:") || u.startsWith("data:")) return;
+  function resolvePdfUrls(raw) {
+    if (!raw) return;
     try {
-      const parsed = new URL(u, location.origin);
-      const clean = parsed.href.replace(/([?&])download=1&?/i, "$1").replace(/[?&]$/, "");
-      v9LastUrl = clean;
-      window.__vfbLastPdfUrl = clean;
+      const parsed = new URL(raw, location.origin);
+      v10RawUrl = parsed.href.replace(/([?&])download=1&?/i, "$1").replace(/[?&]$/, "");
       const tok = parsed.searchParams.get("t");
       if (tok) {
-        const dec = decodeTok(tok);
-        if (dec) {
-          v9LastDirect = dec;
-          window.__vfbLastPdfDirect = dec;
-        }
-      } else if (!parsed.pathname.startsWith("/api/")) {
-        v9LastDirect = clean;
-        window.__vfbLastPdfDirect = clean;
-      }
-    } catch (_) {}
-  }
-
-  async function verifyPdfWorker() {
-    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.min.js";
-    }
-    if (v9WorkerChecked) return;
-    if (!window.pdfjsLib || !window.pdfjsLib.GlobalWorkerOptions) return;
-    const ver = window.pdfjsLib.version || "3.11.174";
-    const cdn = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/" + ver + "/pdf.worker.min.js";
-    try {
-      const r = await fetch("./pdf.worker.min.js", { method: "HEAD" });
-      const ct = (r.headers.get("content-type") || "").toLowerCase();
-      if (r.ok && (ct.includes("javascript") || ct.includes("ecmascript"))) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.min.js";
+        v10DirectUrl = decodeTok(tok) || v10RawUrl;
       } else {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdn;
+        v10DirectUrl = v10RawUrl;
       }
     } catch (_) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdn;
+      v10RawUrl = raw;
+      v10DirectUrl = raw;
     }
-    v9WorkerChecked = true;
   }
 
-  function isElementVisible(el) {
-    if (!el || el.hidden) return false;
-    try {
-      const st = getComputedStyle(el);
-      return st.display !== "none" && st.visibility !== "hidden" && parseFloat(st.opacity || "1") > 0.05;
-    } catch (_) { return false; }
-  }
-
-  // Finds the REAL open PDF modal regardless of its ID or class name!
-  function locateOpenPdfModal() {
-    if (KNOWN_MODAL_ID) {
-      const m = document.getElementById(KNOWN_MODAL_ID);
-      if (m && isElementVisible(m)) return m;
-    }
-    // Scan for any visible Save button/link inside a fixed overlay (exact match for "↓ Save" + "×" modal!)
-    const btns = document.querySelectorAll("a, button");
-    for (let i = 0; i < btns.length; i++) {
-      const b = btns[i];
-      const tx = (b.textContent || "").trim();
-      if (!/^(?:↓|\u2193)?\s*save$/i.test(tx)) continue;
-      if (!isElementVisible(b)) continue;
-      // Climb to the fixed overlay or dialog card
-      let cur = b.parentElement;
-      let fixedOverlay = null;
-      while (cur && cur !== document.body) {
-        const st = getComputedStyle(cur);
-        if (st.position === "fixed" && cur.offsetHeight > 220) {
-          fixedOverlay = cur;
-          break;
-        }
-        cur = cur.parentElement;
-      }
-      if (fixedOverlay) return fixedOverlay;
-    }
-    return null;
-  }
-
-  function inspectModalParts(modal) {
-    // Find the card containing the Save button header
-    let saveBtn = null;
-    const btns = modal.querySelectorAll("a, button");
-    for (let i = 0; i < btns.length; i++) {
-      if (/^(?:↓|\u2193)?\s*save$/i.test((btns[i].textContent || "").trim())) {
-        saveBtn = btns[i];
-        break;
-      }
-    }
-    if (saveBtn) {
-      const href = saveBtn.getAttribute("href") || "";
-      if (href && href !== "#" && !href.startsWith("javascript:")) {
-        savePdfCandidate(href);
-      }
-      // Header bar is the direct flex/row parent of saveBtn (or one level up if wrapped in actions div)
-      let hdr = saveBtn.parentElement;
-      while (hdr && hdr.parentElement && hdr.parentElement !== modal && hdr.offsetWidth < modal.offsetWidth * 0.72) {
-        hdr = hdr.parentElement;
-      }
-      const card = (hdr && hdr.parentElement) ? hdr.parentElement : modal;
-      const origBodies = Array.from(card.children).filter(function(ch) {
-        return ch !== hdr && ch.id !== "vfb-pdf-v9-bar" && ch.id !== "vfb-pdf-v9-stage";
-      });
-      return { card: card, header: hdr, origBodies: origBodies, saveBtn: saveBtn };
-    }
-    return { card: modal, header: modal.firstElementChild, origBodies: Array.from(modal.children).slice(1), saveBtn: null };
-  }
-
-  function setStat(msg) {
-    const el = document.getElementById("vfb-pdf-v9-stat");
-    if (el) el.textContent = msg;
-    const natSt = document.getElementById("pdf-status");
-    if (natSt) natSt.textContent = msg;
-    // Also clear native "Loading..." label in the modal header once ready!
-    if (v9ActiveModal && !/loading|fetching/i.test(msg)) {
-      v9ActiveModal.querySelectorAll("span, small, div").forEach(function(n) {
-        if (n.children.length === 0 && /^loading\.{0,3}$/i.test((n.textContent || "").trim())) {
-          n.textContent = msg;
-        }
-      });
-    }
+  function getParts() {
+    const modal = document.getElementById("pdf-modal");
+    if (!modal) return null;
+    const sheet = modal.querySelector(".modal-sheet") || modal.firstElementChild;
+    const head = sheet ? sheet.querySelector(".modal-head") : null;
+    if (!sheet || !head) return null;
+    const nativeBodies = Array.from(sheet.children).filter(function(el) {
+      return el !== head && el.id !== "vfb-pdf-v10-bar" && el.id !== "vfb-pdf-v10-alt";
+    });
+    return { modal: modal, sheet: sheet, head: head, nativeBodies: nativeBodies };
   }
 
   function setTab(mode) {
-    const bar = document.getElementById("vfb-pdf-v9-bar");
+    const bar = document.getElementById("vfb-pdf-v10-bar");
     if (!bar) return;
     bar.querySelectorAll("button[data-mode]").forEach(function(b) {
       b.classList.toggle("active", b.dataset.mode === mode);
     });
   }
 
-  function ensureToolbar(modal) {
-    v9ActiveModal = modal;
-    const parts = inspectModalParts(modal);
-    if (!parts.card) return parts;
-
-    parts.card.style.display = "flex";
-    parts.card.style.flexDirection = "column";
-
-    let bar = document.getElementById("vfb-pdf-v9-bar");
-    let stage = document.getElementById("vfb-pdf-v9-stage");
-
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "vfb-pdf-v9-bar";
-      bar.innerHTML =
-        '<button type="button" data-mode="pdfjs" class="active">PDF.js</button>' +
-        '<button type="button" data-mode="google">Google View</button>' +
-        '<button type="button" data-mode="direct">Direct</button>' +
-        '<button type="button" data-zoom="-">-</button>' +
-        '<button type="button" data-zoom="+">+</button>' +
-        '<a id="vfb-v9-open" href="#" target="_blank" rel="noopener">Open &#8599;</a>' +
-        '<span id="vfb-pdf-v9-stat">Loading...</span>';
-
-      bar.addEventListener("click", function(ev) {
-        const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-        if (!b) return;
-        ev.preventDefault();
-        ev.stopPropagation();
-        if (b.dataset.zoom) {
-          v9ZoomPct = Math.max(80, Math.min(220, v9ZoomPct + (b.dataset.zoom === "+" ? 25 : -25)));
-          const st = document.getElementById("vfb-pdf-v9-stage");
-          if (st) st.style.setProperty("--vfb-pdf-w", v9ZoomPct + "%");
-          return;
-        }
-        if (b.dataset.mode && v9ActiveModal) {
-          renderPdfV9(v9ActiveModal, b.dataset.mode);
-        }
-      });
-    }
-
-    if (!stage) {
-      stage = document.createElement("div");
-      stage.id = "vfb-pdf-v9-stage";
-    }
-
-    if (bar.parentElement !== parts.card) {
-      if (parts.header && parts.header.parentElement === parts.card) {
-        parts.header.insertAdjacentElement("afterend", bar);
-        bar.insertAdjacentElement("afterend", stage);
-      } else {
-        parts.card.prepend(stage);
-        parts.card.prepend(bar);
-      }
-    }
-
-    const openA = document.getElementById("vfb-v9-open");
-    const u = v9LastUrl || window.__vfbLastPdfUrl || v9LastDirect || window.__vfbLastPdfDirect || "";
-    if (openA && u) openA.href = u;
-    return parts;
-  }
-
-  function showV9Stage(parts, show) {
-    (parts.origBodies || []).forEach(function(el) {
-      el.style.display = show ? "none" : "";
-    });
-    const st = document.getElementById("vfb-pdf-v9-stage");
-    if (st) st.style.display = show ? "block" : "none";
-  }
-
-  async function renderPdfV9(modal, mode) {
-    const mySeq = ++v9Seq;
-    const parts = ensureToolbar(modal);
-    const stage = document.getElementById("vfb-pdf-v9-stage");
-    if (!stage) return;
-
-    const url = v9LastUrl || window.__vfbLastPdfUrl || "";
-    const directUrl = v9LastDirect || window.__vfbLastPdfDirect || url;
-    const openA = document.getElementById("vfb-v9-open");
-    if (openA && (url || directUrl)) openA.href = url || directUrl;
-
+  function showMode(mode) {
+    const p = getParts();
+    if (!p) return;
+    const alt = document.getElementById("vfb-pdf-v10-alt");
     setTab(mode);
-    showV9Stage(parts, true);
-    stage.classList.remove("frame-mode");
 
-    if (!url && !directUrl) {
-      stage.innerHTML = '<div class="vfb-v9-msg">PDF link capture ho raha hai...<br>Thoda wait karein ya Save button se download karein.</div>';
-      setStat("No URL");
+    if (mode === "native") {
+      if (alt) { alt.style.display = "none"; alt.innerHTML = ""; }
+      p.nativeBodies.forEach(function(el) { el.style.display = ""; });
+      return;
+    }
+
+    p.nativeBodies.forEach(function(el) { el.style.display = "none"; });
+    if (!alt) return;
+    alt.style.display = "block";
+
+    const targetUrl = v10RawUrl || v10DirectUrl;
+    if (!targetUrl) {
+      alt.innerHTML = '<div class="vfb-v10-msg">PDF link nahi mila — PDF.js par wapas jayein ya Save dabayein.</div>';
       return;
     }
 
     if (mode === "google") {
-      stage.classList.add("frame-mode");
-      setStat("Google View");
-      const gTarget = (directUrl && directUrl.startsWith("http")) ? directUrl : url;
+      const gTarget = (v10DirectUrl && v10DirectUrl.startsWith("http")) ? v10DirectUrl : targetUrl;
       const gUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(gTarget);
-      stage.innerHTML = '<iframe src="' + gUrl + '" allowfullscreen></iframe>';
+      alt.innerHTML = '<iframe src="' + gUrl + '" allowfullscreen></iframe>';
       return;
     }
 
     if (mode === "direct") {
-      stage.classList.add("frame-mode");
-      setStat("Direct Loading...");
-      stage.innerHTML = '<div class="vfb-v9-msg">Direct PDF open ho raha hai...</div>';
-      try {
-        const r = await fetch(url || directUrl);
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const buf = await r.arrayBuffer();
-        if (mySeq !== v9Seq) return;
-        const head = new TextDecoder().decode(new Uint8Array(buf.slice(0, 8)));
-        if (!head.includes("%PDF")) throw new Error("Not a PDF");
-        if (v9BlobUrl) { try { URL.revokeObjectURL(v9BlobUrl); } catch (_) {} }
-        v9BlobUrl = URL.createObjectURL(new Blob([buf], { type: "application/pdf" }));
-        stage.innerHTML = '<iframe src="' + v9BlobUrl + '#toolbar=1&view=FitH" allowfullscreen></iframe>';
-        setStat("Direct Ready");
-      } catch (_) {
-        if (mySeq !== v9Seq) return;
-        renderPdfV9(modal, "google");
-      }
-      return;
-    }
-
-    // Mode: Fast Single-GET PDF.js Canvas Renderer (Zero Range-Request Hangs!)
-    setStat("Fetching...");
-    stage.innerHTML = '<div class="vfb-v9-msg">PDF load ho raha hai...</div>';
-
-    try {
-      await verifyPdfWorker();
-      let buf = null;
-      const tryUrls = [url, directUrl].filter(Boolean);
-      let lastErr = "";
-
-      for (let k = 0; k < tryUrls.length; k++) {
-        try {
-          const resp = await fetch(tryUrls[k]);
-          if (!resp.ok) { lastErr = "HTTP " + resp.status; continue; }
-          const ab = await resp.arrayBuffer();
-          if (mySeq !== v9Seq) return;
-          const ct = (resp.headers.get("content-type") || "").toLowerCase();
-          if (ct.startsWith("image/")) {
-            if (v9BlobUrl) { try { URL.revokeObjectURL(v9BlobUrl); } catch (_) {} }
-            v9BlobUrl = URL.createObjectURL(new Blob([ab], { type: ct }));
-            stage.innerHTML = '<img src="' + v9BlobUrl + '" style="display:block;width:var(--vfb-pdf-w,100%);height:auto;margin:0 auto;border-radius:6px;background:#fff;">';
-            setStat("Image Ready");
-            return;
-          }
-          const sig = new TextDecoder().decode(new Uint8Array(ab.slice(0, 8)));
-          if (ab.byteLength > 100 && sig.includes("%PDF")) {
-            buf = ab;
-            break;
-          }
-          lastErr = "Invalid PDF response";
-        } catch (fe) {
-          lastErr = fe && fe.message ? fe.message : "Network error";
-        }
-      }
-
-      if (!buf) {
-        // Fallback immediately to Google Viewer if proxy/CORS blocked bytes!
-        if (directUrl && directUrl.startsWith("http")) {
-          setStat("Google View");
-          renderPdfV9(modal, "google");
-          return;
-        }
-        stage.innerHTML =
-          '<div class="vfb-v9-msg">PDF server se open nahi hua (' + lastErr + ').<br>' +
-          '<button class="vfb-v9-retry" onclick="document.querySelector(\'#vfb-pdf-v9-bar [data-mode=google]\').click()">Try Google View</button>' +
-          '<a class="vfb-v9-retry" href="' + (url || directUrl) + '" target="_blank" rel="noopener">Open in Chrome</a></div>';
-        setStat("Error");
-        return;
-      }
-
-      if (!window.pdfjsLib) {
-        renderPdfV9(modal, "google");
-        return;
-      }
-
-      setStat("Rendering...");
-      let doc;
-      try {
-        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
-      } catch (_) {
-        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf), disableWorker: true }).promise;
-      }
-      if (mySeq !== v9Seq) return;
-
-      const total = doc.numPages || 1;
-      stage.innerHTML = "";
-      stage.style.setProperty("--vfb-pdf-w", v9ZoomPct + "%");
-      setStat("1 / " + total + " Pages");
-
-      const baseW = Math.max(300, Math.min((stage.clientWidth || window.innerWidth) - 14, 920));
-      const dpr = Math.min(window.devicePixelRatio || 1.5, 2.2);
-
-      for (let p = 1; p <= total; p++) {
-        if (mySeq !== v9Seq) return;
-        const page = await doc.getPage(p);
-        const vp1 = page.getViewport({ scale: 1 });
-        const vp = page.getViewport({ scale: (baseW / vp1.width) * dpr });
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.floor(vp.width);
-        canvas.height = Math.floor(vp.height);
-        stage.appendChild(canvas);
-        const ctx = canvas.getContext("2d", { alpha: false });
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        setStat("Page " + p + " / " + total);
-      }
-      setStat(total + " Pages Ready");
-    } catch (err) {
-      if (mySeq !== v9Seq) return;
-      setStat("Google View");
-      renderPdfV9(modal, "google");
+      alt.innerHTML = '<div class="vfb-v10-msg">Direct PDF load ho raha hai...</div>';
+      fetch(targetUrl)
+        .then(function(r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.arrayBuffer();
+        })
+        .then(function(buf) {
+          if (v10BlobUrl) { try { URL.revokeObjectURL(v10BlobUrl); } catch (_) {} }
+          v10BlobUrl = URL.createObjectURL(new Blob([buf], { type: "application/pdf" }));
+          alt.innerHTML = '<iframe src="' + v10BlobUrl + '#toolbar=1&view=FitH" allowfullscreen></iframe>';
+        })
+        .catch(function() {
+          showMode("google");
+        });
     }
   }
 
-  // Intercept native pdfjsLib.getDocument() to capture the EXACT PDF URL & kick in immediately!
-  function hookPdfJsGetDocument() {
-    if (!window.pdfjsLib || window.pdfjsLib.__vfbV9Hooked) return;
-    const origGetDoc = window.pdfjsLib.getDocument.bind(window.pdfjsLib);
-    window.pdfjsLib.__vfbOrigGetDocument = origGetDoc;
-    window.pdfjsLib.getDocument = function(src) {
-      try {
-        const u = (typeof src === "string") ? src : (src && typeof src.url === "string" ? src.url : "");
-        if (u) {
-          savePdfCandidate(u);
-          // Let our v9 engine immediately take over cleanly!
-          setTimeout(function() {
-            const m = locateOpenPdfModal();
-            if (m) renderPdfV9(m, "pdfjs");
-          }, 40);
-          // Return a never-erroring dummy task so native code doesn't overwrite our stage
-          return { promise: new Promise(function() {}), destroy: function() {} };
-        }
-      } catch (_) {}
-      return origGetDoc(src);
-    };
-    // Keep internal v9 calls using the REAL getDocument
-    window.pdfjsLib.__vfbV9Hooked = true;
+  function mountBarOnce() {
+    const p = getParts();
+    if (!p) return;
+    if (document.getElementById("vfb-pdf-v10-bar")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "vfb-pdf-v10-bar";
+    bar.innerHTML =
+      '<button type="button" data-mode="native" class="active">PDF.js</button>' +
+      '<button type="button" data-mode="google">Google View</button>' +
+      '<button type="button" data-mode="direct">Direct</button>' +
+      '<button type="button" data-zoom="-">-</button>' +
+      '<button type="button" data-zoom="+">+</button>' +
+      '<a id="vfb-v10-open" href="#" target="_blank" rel="noopener">Open &#8599;</a>';
+
+    const alt = document.createElement("div");
+    alt.id = "vfb-pdf-v10-alt";
+
+    // Insert strictly RIGHT BELOW .modal-head (above PDF pages!)
+    p.head.insertAdjacentElement("afterend", bar);
+    bar.insertAdjacentElement("afterend", alt);
+
+    bar.addEventListener("click", function(ev) {
+      const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!b) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (b.dataset.zoom) {
+        v10Zoom = Math.max(80, Math.min(220, v10Zoom + (b.dataset.zoom === "+" ? 25 : -25)));
+        p.modal.classList.add("vfb-zoomed");
+        p.modal.style.setProperty("--vfb-z", v10Zoom + "%");
+        return;
+      }
+      if (b.dataset.mode) {
+        showMode(b.dataset.mode);
+      }
+    });
   }
 
-  // Use the real unhooked getDocument inside renderPdfV9
-  const _origRender = renderPdfV9;
-  renderPdfV9 = async function(modal, mode) {
-    if (window.pdfjsLib && window.pdfjsLib.__vfbOrigGetDocument) {
-      const savedHook = window.pdfjsLib.getDocument;
-      window.pdfjsLib.getDocument = window.pdfjsLib.__vfbOrigGetDocument;
-      try {
-        return await _origRender(modal, mode);
-      } finally {
-        window.pdfjsLib.getDocument = savedHook;
-      }
+  // Called directly on line 1 of openPdfModal(rawUrl, title)
+  window.__vfbOnPdfOpen = function(rawUrl) {
+    resolvePdfUrls(rawUrl);
+    v10Zoom = 100;
+    mountBarOnce();
+    const modal = document.getElementById("pdf-modal");
+    if (modal) {
+      modal.classList.remove("vfb-zoomed");
+      modal.style.removeProperty("--vfb-z");
     }
-    return await _origRender(modal, mode);
+    const openA = document.getElementById("vfb-v10-open");
+    if (openA && v10RawUrl) openA.href = v10RawUrl;
+    showMode("native");
   };
 
-  function watchPdfModalOpen() {
-    let checkTimer = 0;
-    function scan() {
-      const m = locateOpenPdfModal();
-      if (!m) return;
-      ensureToolbar(m);
-      const st = document.getElementById("vfb-pdf-v9-stage");
-      if (st && st.style.display !== "block") {
-        renderPdfV9(m, "pdfjs");
-      }
-    }
-
-    if (KNOWN_MODAL_ID) {
-      const el = document.getElementById(KNOWN_MODAL_ID);
-      if (el && !el.dataset.vfbV9Obs) {
-        el.dataset.vfbV9Obs = "1";
-        new MutationObserver(function() {
-          clearTimeout(checkTimer);
-          checkTimer = setTimeout(scan, 60);
-        }).observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
-      }
-    }
-
-    document.addEventListener("click", function(ev) {
-      if (!ev.isTrusted) return;
-      const t = ev.target;
-      if (!t || !t.closest) return;
-      const btn = t.closest("button, a");
-      if (!btn) return;
-
-      // Closing modal stops active render cleanly
-      if (v9ActiveModal && v9ActiveModal.contains(btn) && /^[x\u00d7\u2715]$/i.test((btn.textContent || "").trim())) {
-        v9Seq++;
-        const st = document.getElementById("vfb-pdf-v9-stage");
-        if (st) { st.style.display = "none"; st.innerHTML = ""; }
-        return;
-      }
-
-      // Clicking any PDF/Notes chip inside course-list
-      if (btn.closest("#course-list") && !/\bwatch\b/i.test(btn.textContent || "")) {
-        v9ZoomPct = 100;
-        const st = document.getElementById("vfb-pdf-v9-stage");
-        if (st) { st.style.display = "none"; st.innerHTML = ""; }
-        verifyPdfWorker();
-        hookPdfJsGetDocument();
-        setTimeout(scan, 150);
-        setTimeout(scan, 650);
-      }
-    }, true);
-  }
-
-  function bootPdfV9() {
-    verifyPdfWorker();
-    hookPdfJsGetDocument();
-    watchPdfModalOpen();
-    setTimeout(hookPdfJsGetDocument, 400);
-  }
-
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootPdfV9);
+    document.addEventListener("DOMContentLoaded", mountBarOnce);
   } else {
-    bootPdfV9();
+    mountBarOnce();
   }
 })();
 </script>
-<!-- VFB_PDF_V9_END -->
+<!-- VFB_PDF_V10_END -->
 </head>
 <body>
 
@@ -5664,6 +5323,7 @@ playerEl.addEventListener('pointerup', () => { drag = null; });
 /* ===== IN-APP PDF.JS VIEWER ===== */
 let pdfTaskId = 0;
 async function openPdfModal(rawUrl, title) {
+  if (window.__vfbOnPdfOpen) window.__vfbOnPdfOpen(rawUrl, title);
   const url = toSameOriginPdf(rawUrl);
   if (!url) return;
   const tid = ++pdfTaskId;
