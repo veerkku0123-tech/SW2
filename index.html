@@ -1,6 +1,758 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<!-- VFB_MASTER_V4_START -->
+<link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VEER FREE BATCH — Selection Way">
+<meta property="og:description" content="VEER FREE BATCH - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
+<meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VEER FREE BATCH — Selection Way">
+<meta name="twitter:description" content="Browse all study batches, lecture playlists, and PDF notes in one fast workspace.">
+<meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<style>
+  /* 1. Header Logo directly on the left of Veer Free Batch */
+  .vfb-brand-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+  .vfb-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+  }
+  .vfb-header-logo {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15) !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  /* 2. Luxury Professional VEER Placeholder Thumbnail */
+  .vfb-pro-ph {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.38), transparent 52%),
+      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.24), transparent 50%),
+      linear-gradient(135deg, #070d1f 0%, #111c44 52%, #1e1b4b 100%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: hidden !important;
+    text-align: center !important;
+  }
+  .vfb-pro-ph-txt {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 50px !important;
+    font-weight: 900 !important;
+    letter-spacing: 9px !important;
+    padding-left: 9px !important;
+    line-height: 1 !important;
+    background: linear-gradient(180deg, #ffffff 8%, #dbeafe 62%, #93c5fd 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.55)) !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+  .vfb-pro-ph-bar {
+    width: 52px !important;
+    height: 3px !important;
+    border-radius: 99px !important;
+    background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b) !important;
+    margin: 9px auto 6px !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+  .vfb-pro-ph-sub {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 4.5px !important;
+    padding-left: 4.5px !important;
+    color: rgba(226, 232, 240, 0.85) !important;
+    text-transform: uppercase !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  /* 3. Single-Line Full Batch Name & Compact Professional Typography */
+  #course-title {
+    font-size: clamp(12.2px, 3.6vw, 15px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    letter-spacing: -0.2px !important;
+    display: block !important;
+    max-width: 100% !important;
+  }
+  body {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+  .bcard h2, .bcard h3, .bcard .title, .bcard .bname, .bcard .b-title {
+    font-size: 15px !important;
+    line-height: 1.28 !important;
+  }
+  .bcard p, .bcard .desc, .bcard .sub {
+    font-size: 12px !important;
+    line-height: 1.32 !important;
+  }
+  #course-list h2, #course-list h3, #course-list .sec-title, #course-list .sh,
+  #course-list .topic-head, #course-list .ch-title {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  #course-list .vfb-lec-title-v4 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12.2px !important;
+    line-height: 1.32 !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+  }
+  #player h2, #player h3, #player .ptitle, #player .p-title, #p-title, #player-title {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+  }
+  #player button, #player select {
+    font-size: 11.8px !important;
+  }
+
+  /* 4. Lecture Card: Watch on Far Right of Video Name Line, Star + Circle neatly below */
+  .vfb-card-v4 {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+  .vfb-card-v4 > .vfb-mid-v4 {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  .vfb-right-v4 {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    margin-left: auto !important;
+    padding-left: 4px !important;
+  }
+  .vfb-watch-v4 {
+    padding: 5px 10px !important;
+    font-size: 11.2px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+  .vfb-icons-v4 {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+  .vfb-icons-v4 > * {
+    margin: 0 !important;
+  }
+  .vfb-pdf-v4 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin: 0 !important;
+  }
+  .vfb-pdf-v4 > * {
+    font-size: 10.8px !important;
+    padding: 3.5px 8px !important;
+    margin: 0 !important;
+  }
+
+  /* 5. Server 3 Button & Top Video Frame Container */
+  #vfb-srv3-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 11.8px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    touch-action: manipulation;
+  }
+  #vfb-srv3-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.28);
+  }
+  #vfb-srv3-wrap {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  #vfb-frame-player {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #000;
+  }
+  .vfb-srv-dim {
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+</style>
+<script>
+(function(){
+  const LOGO_SRC = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
+
+  /* =====================================================================
+   * 0. STREAM URL & TOKEN CAPTURE (So Server 3 NEVER gets a dead blob: URL!)
+   * ===================================================================== */
+  window.__vfbStreamMeta = { token: "", directUrl: "", srv1: "", srv2: "", raw: "" };
+
+  function decodeVfbToken(tok) {
+    if (!tok) return "";
+    try {
+      let t = tok.replace(/-/g, "+").replace(/_/g, "/");
+      while (t.length % 4) t += "=";
+      const bin = atob(t);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
+      const raw = new TextDecoder().decode(bytes);
+      try {
+        const j = JSON.parse(raw);
+        if (typeof j === "string" && j.startsWith("http")) return j.replace(/ /g, "%20");
+        if (j && typeof j === "object") {
+          for (const k of ["u", "v", "url", "src", "link", "file"]) {
+            if (typeof j[k] === "string" && j[k].startsWith("http")) return j[k].replace(/ /g, "%20");
+          }
+        }
+      } catch (_) {
+        if (raw.startsWith("http")) return raw.replace(/ /g, "%20");
+      }
+    } catch (_) {}
+    return "";
+  }
+
+  function recordStreamUrl(u) {
+    if (!u || typeof u !== "string") return;
+    if (u.startsWith("blob:") || u.startsWith("data:")) return;
+    if (!/\/api\/stream|\.m3u8|\.mp4|hranker|edgeone/i.test(u)) return;
+    try {
+      const parsed = new URL(u, location.origin);
+      const tok = parsed.searchParams.get("t") || "";
+      if (tok) {
+        window.__vfbStreamMeta.token = tok;
+        const dec = decodeVfbToken(tok);
+        if (dec) window.__vfbStreamMeta.directUrl = dec;
+        window.__vfbStreamMeta.srv1 = location.origin + "/api/stream?t=" + encodeURIComponent(tok) + "&srv=1";
+        window.__vfbStreamMeta.srv2 = location.origin + "/api/stream?t=" + encodeURIComponent(tok) + "&srv=2";
+        window.__vfbStreamMeta.raw = parsed.href;
+        return;
+      }
+      if (/\.m3u8|\.mp4/i.test(parsed.pathname)) {
+        window.__vfbStreamMeta.raw = parsed.href;
+        if (!parsed.pathname.startsWith("/api/")) {
+          window.__vfbStreamMeta.directUrl = parsed.href;
+        }
+      }
+    } catch (_) {}
+  }
+
+  // Hook fetch
+  try {
+    const _origFetch = window.fetch;
+    window.fetch = function(input, init) {
+      try {
+        const u = (typeof input === "string") ? input : (input && input.url ? input.url : "");
+        if (u) recordStreamUrl(u);
+      } catch (_) {}
+      return _origFetch.apply(this, arguments);
+    };
+  } catch (_) {}
+
+  // Hook XHR (used by hls.js!)
+  try {
+    const _origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function(method, url) {
+      try { if (typeof url === "string") recordStreamUrl(url); } catch (_) {}
+      return _origOpen.apply(this, arguments);
+    };
+  } catch (_) {}
+
+  // Hook Hls.prototype.loadSource once loaded
+  function hookHlsLoadSource() {
+    try {
+      if (window.Hls && window.Hls.prototype && !window.Hls.prototype.__vfbSrcHooked) {
+        const _origLoad = window.Hls.prototype.loadSource;
+        window.Hls.prototype.loadSource = function(src) {
+          recordStreamUrl(src);
+          return _origLoad.apply(this, arguments);
+        };
+        window.Hls.prototype.__vfbSrcHooked = true;
+      }
+    } catch (_) {}
+  }
+
+  /* =====================================================================
+   * 1. HEADER LOGO (Guaranteed Left of "Veer Free Batch")
+   * ===================================================================== */
+  function injectHeaderLogo() {
+    if (document.querySelector(".vfb-header-logo")) return;
+    // TreeWalker finds the exact text node "Veer Free Batch" regardless of wrapper tags
+    const root = document.querySelector("header, .topbar, .bar, nav") || document.body;
+    if (!root) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node, titleEl = null;
+    while ((node = tw.nextNode())) {
+      if (/veer\s+free\s+batch/i.test((node.nodeValue || "").trim())) {
+        titleEl = node.parentElement;
+        break;
+      }
+    }
+    if (!titleEl) return;
+
+    const img = document.createElement("img");
+    img.src = LOGO_SRC;
+    img.alt = "Veer Free Batch";
+    img.className = "vfb-header-logo";
+
+    // Find the brand container (title + optional "SELECTION WAY" subtitle)
+    let brandBox = titleEl.closest(".brand, .logo, .brand-wrap, .title-wrap, .h-left");
+    if (!brandBox) {
+      const p = titleEl.parentElement;
+      if (p && p.tagName !== "HEADER" && !p.classList.contains("topbar") && !p.querySelector("button")) {
+        brandBox = p;
+      }
+    }
+    if (brandBox) {
+      const txtWrap = document.createElement("div");
+      txtWrap.className = "vfb-brand-text";
+      while (brandBox.firstChild) txtWrap.appendChild(brandBox.firstChild);
+      brandBox.classList.add("vfb-brand-row");
+      brandBox.appendChild(img);
+      brandBox.appendChild(txtWrap);
+    } else if (titleEl.parentElement) {
+      const wrap = document.createElement("div");
+      wrap.className = "vfb-brand-row";
+      const txtWrap = document.createElement("div");
+      txtWrap.className = "vfb-brand-text";
+      const sub = titleEl.nextElementSibling;
+      const hasSub = !!(sub && /selection\s*way/i.test((sub.textContent || "").trim()));
+      titleEl.parentElement.insertBefore(wrap, titleEl);
+      txtWrap.appendChild(titleEl);
+      if (hasSub) txtWrap.appendChild(sub);
+      wrap.appendChild(img);
+      wrap.appendChild(txtWrap);
+    }
+  }
+
+  /* =====================================================================
+   * 2. LUXURY VEER PLACEHOLDER THUMBNAILS
+   * ===================================================================== */
+  function upgradeVeerPlaceholders() {
+    const root = document.getElementById("batch-grid") || document.body;
+    if (!root) return;
+    const nodes = root.querySelectorAll("div, span");
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.dataset.vfbProPh === "1" || el.classList.contains("vfb-pro-ph-txt")) continue;
+      if (el.children.length > 0) continue;
+      if ((el.textContent || "").trim() !== "VEER") continue;
+
+      const parent = el.parentElement;
+      const useParent = !!(parent && !parent.classList.contains("bcard") && parent.offsetHeight >= 80 && parent.children.length <= 2);
+      const box = useParent ? parent : el;
+      box.classList.add("vfb-pro-ph");
+      box.dataset.vfbProPh = "1";
+      el.dataset.vfbProPh = "1";
+      el.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
+      if (useParent) {
+        el.style.display = "flex";
+        el.style.flexDirection = "column";
+        el.style.alignItems = "center";
+        el.style.justifyContent = "center";
+      }
+    }
+  }
+
+  /* =====================================================================
+   * 3. POWERFUL TOP SERVER 3 (Multi-Engine Chrome Frame + Hranker Support)
+   * ===================================================================== */
+  let srv3Active = false;
+
+  function setServerButtonsUI(activeSrv3) {
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    if (!pEl) return;
+    const btn3 = document.getElementById("vfb-srv3-btn");
+    pEl.querySelectorAll("button").forEach(function(b) {
+      if (b.id === "vfb-srv3-btn") return;
+      if (/server\s*[12]/i.test((b.textContent || "").trim())) {
+        b.classList.toggle("vfb-srv-dim", !!activeSrv3);
+      }
+    });
+    if (btn3) {
+      btn3.classList.toggle("active", !!activeSrv3);
+      btn3.textContent = activeSrv3 ? "• Server 3" : "Server 3";
+    }
+  }
+
+  function closeFrameMode() {
+    if (!srv3Active) return;
+    srv3Active = false;
+    setServerButtonsUI(false);
+    const wrap = document.getElementById("vfb-srv3-wrap");
+    const fr = document.getElementById("vfb-frame-player");
+    if (fr) fr.srcdoc = "";
+    if (wrap) wrap.style.display = "none";
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    const v = pEl ? pEl.querySelector("video") : null;
+    if (v) v.style.display = "";
+  }
+
+  function buildFrameSrcdoc(sources, startTime) {
+    const hlsLib = location.origin + "/hls.min.js";
+    const srcJson = JSON.stringify(sources);
+    const seekSec = Math.max(0, Math.floor(Number(startTime) || 0));
+    const closeScr = "<" + "/script>";
+    return '<!doctype html><html><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<style>html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}' +
+      'video{width:100%;height:100%;background:#000;object-fit:contain}' +
+      '#st{position:absolute;top:10px;left:10px;z-index:9;background:rgba(15,23,42,.82);color:#e2e8f0;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none;transition:opacity .25s}' +
+      '</style><script src="' + hlsLib + '">' + closeScr + '</head><body>' +
+      '<div id="st">Server 3 loading...</div>' +
+      '<video id="fv" controls autoplay playsinline preload="auto" referrerpolicy="no-referrer"></video>' +
+      '<script>(function(){' +
+      'var v=document.getElementById("fv"),st=document.getElementById("st");' +
+      'var list=' + srcJson + ',seek=' + seekSec + ',idx=0,hls=null,started=false,timer=null;' +
+      'function msg(t){st.textContent=t;st.style.opacity="1";}' +
+      'v.addEventListener("loadedmetadata",function(){if(seek>2&&!started&&v.duration&&seek<v.duration-2){try{v.currentTime=seek;}catch(e){}}});' +
+      'v.addEventListener("playing",function(){started=true;clearTimeout(timer);st.style.opacity="0";});' +
+      'function killHls(){if(hls){try{hls.destroy();}catch(e){}hls=null;}}' +
+      'function next(){' +
+      '  clearTimeout(timer);killHls();' +
+      '  if(idx>=list.length){msg("Stream unavailable — try Server 1/2");return;}' +
+      '  var item=list[idx++];' +
+      '  msg("Server 3 • " + item.label);' +
+      '  var isM3u8=/\\.m3u8|\\/api\\/stream/i.test(item.url);' +
+      '  timer=setTimeout(function(){if(!started&&v.readyState<2)next();},7000);' +
+      '  if(item.mode==="native"){' +
+      '    v.onerror=function(){if(!started)next();};' +
+      '    v.src=item.url;v.load();v.play().catch(function(){});' +
+      '    return;' +
+      '  }' +
+      '  if(isM3u8&&window.Hls&&Hls.isSupported()){' +
+      '    hls=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:0,maxBufferLength:45,maxMaxBufferLength:90,manifestLoadingTimeOut:10000,levelLoadingTimeOut:10000,fragLoadingTimeOut:15000,fragLoadingMaxRetry:5,manifestLoadingMaxRetry:3});' +
+      '    var mediaRec=0;' +
+      '    hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){});});' +
+      '    hls.on(Hls.Events.ERROR,function(e,d){' +
+      '      if(!d||!d.fatal)return;' +
+      '      if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRec<2){mediaRec++;hls.recoverMediaError();return;}' +
+      '      next();' +
+      '    });' +
+      '    hls.loadSource(item.url);hls.attachMedia(v);' +
+      '  }else{' +
+      '    v.onerror=function(){if(!started)next();};' +
+      '    v.src=item.url;v.load();v.play().catch(function(){});' +
+      '  }' +
+      '}' +
+      'next();' +
+      '})();' + closeScr + '</body></html>';
+  }
+
+  function openFrameMode() {
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    if (!pEl) return;
+    const v = pEl.querySelector("video");
+    if (!v || !v.parentElement) return;
+
+    // Place Server 3 wrap DIRECTLY IN THE TOP VIDEO SLOT (exact same spot as <video>!)
+    let wrap = document.getElementById("vfb-srv3-wrap");
+    let fr = document.getElementById("vfb-frame-player");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "vfb-srv3-wrap";
+      fr = document.createElement("iframe");
+      fr.id = "vfb-frame-player";
+      fr.setAttribute("allowfullscreen", "true");
+      fr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
+      fr.setAttribute("referrerpolicy", "no-referrer");
+      wrap.appendChild(fr);
+    }
+    if (wrap.parentElement !== v.parentElement || wrap.previousElementSibling !== v) {
+      v.insertAdjacentElement("afterend", wrap);
+    }
+
+    const meta = window.__vfbStreamMeta || {};
+    const curTime = v.currentTime || 0;
+    const canNativeHls = !!(v.canPlayType && (v.canPlayType("application/vnd.apple.mpegurl") || v.canPlayType("application/x-mpegURL")));
+
+    // Build prioritized multi-engine source queue (Hranker Direct + Native Chrome + Resilient HLS + EdgeOne)
+    const sources = [];
+    const seen = new Set();
+    function addSrc(label, url, mode) {
+      if (!url || url.startsWith("blob:") || url.startsWith("data:")) return;
+      const key = mode + "|" + url;
+      if (seen.has(key)) return;
+      seen.add(key);
+      sources.push({ label: label, url: url, mode: mode });
+    }
+
+    const s1 = meta.srv1 || (meta.raw && !meta.raw.startsWith("blob:") ? meta.raw : "");
+    const s2 = meta.srv2 || "";
+    const direct = meta.directUrl || "";
+
+    if (canNativeHls && s1) addSrc("Chrome Native (Hranker)", s1, "native");
+    if (s1) addSrc("Turbo HLS (Srv 1)", s1, "hls");
+    if (canNativeHls && s2) addSrc("Chrome Native (Edge)", s2, "native");
+    if (s2) addSrc("Turbo HLS (Srv 2)", s2, "hls");
+    if (direct) {
+      addSrc("Direct Hranker Native", direct, "native");
+      addSrc("Direct Hranker HLS", direct, "hls");
+      addSrc("Raw Proxy Fallback", location.origin + "/api/rawproxy?u=" + encodeURIComponent(direct), "hls");
+    }
+
+    if (!sources.length) {
+      const fallbackSrc = (v.src && !v.src.startsWith("blob:")) ? v.src : "";
+      if (fallbackSrc) addSrc("Direct Stream", fallbackSrc, "native");
+    }
+
+    // Pause native player & swap cleanly at top
+    try { v.pause(); } catch (_) {}
+    v.style.display = "none";
+    wrap.style.display = "block";
+    srv3Active = true;
+    setServerButtonsUI(true);
+
+    if (sources.length) {
+      fr.srcdoc = buildFrameSrcdoc(sources, curTime);
+    } else {
+      fr.srcdoc = '<!doctype html><html><body style="margin:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;font-size:13px">Pehle kisi lecture par Watch click karein</body></html>';
+    }
+  }
+
+  function injectServer3Button() {
+    if (document.getElementById("vfb-srv3-btn")) return;
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    if (!pEl) return;
+    const btns = pEl.querySelectorAll("button");
+    let srv2Btn = null;
+    for (let i = 0; i < btns.length; i++) {
+      if (/server\s*2/i.test((btns[i].textContent || "").trim())) {
+        srv2Btn = btns[i];
+        break;
+      }
+    }
+    if (!srv2Btn || !srv2Btn.parentElement) return;
+
+    const btn3 = document.createElement("button");
+    btn3.id = "vfb-srv3-btn";
+    btn3.type = "button";
+    btn3.textContent = "Server 3";
+    btn3.addEventListener("click", function(ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openFrameMode();
+    });
+    srv2Btn.insertAdjacentElement("afterend", btn3);
+
+    // Exit Server 3 whenever user switches back to Server 1/2, Close, Prev, Next, or Reload
+    pEl.addEventListener("click", function(ev) {
+      const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!b || b.id === "vfb-srv3-btn") return;
+      const txt = (b.textContent || "").trim().toLowerCase();
+      if (/server\s*[12]|close|prev|next|reload/.test(txt) || b.id === "vfb-pip-x-btn") {
+        closeFrameMode();
+      }
+    }, true);
+  }
+
+  /* =====================================================================
+   * 4. WATCH BUTTON ON FAR RIGHT OF VIDEO NAME LINE (Above Star & Circle)
+   * ===================================================================== */
+  function layoutLectureCardsV4() {
+    const cl = document.getElementById("course-list");
+    if (!cl) return;
+    const btns = cl.querySelectorAll("button, a");
+    for (let i = 0; i < btns.length; i++) {
+      const wb = btns[i];
+      if (wb.classList.contains("vfb-watch-v4")) continue;
+      const btxt = (wb.textContent || "").trim();
+      if (!/(?:^|▶\s*|►\s*)watch(?:\b|\s*\|)/i.test(btxt)) continue;
+
+      const card = wb.closest("[data-key], .lec, .lcard, .lrow, .lec-row");
+      if (!card || card.dataset.vfbLayoutV4 === "1") continue;
+
+      // Identify existing direct children of card: [numBadge?, midCol, rightCol?]
+      const kids = Array.from(card.children);
+
+      // Find the title element
+      let titleEl = card.querySelector("h3, h4, .lec-title, .ltitle, .l-title, .title, .name");
+      if (!titleEl) {
+        const cands = card.querySelectorAll("div, p, span");
+        for (let j = 0; j < cands.length; j++) {
+          const d = cands[j];
+          if (d === wb || d.contains(wb) || wb.contains(d) || d.closest("button, a")) continue;
+          const t = (d.textContent || "").trim();
+          if (!t || /^\d{1,4}$/.test(t) || /^[★☆○✓✔]$/.test(t)) continue;
+          if (d.children.length === 0 || (d.children.length <= 2 && t.length > 4)) {
+            titleEl = d;
+            break;
+          }
+        }
+      }
+      if (!titleEl) continue;
+
+      // Collect Star & Complete-Circle buttons/controls (handles SVG or text icons!)
+      const iconEls = [];
+      card.querySelectorAll("button, input[type='checkbox'], .star, .chk, .check, .done-btn, [class*='star'], [class*='check'], [class*='done'], [aria-label*='star' i], [aria-label*='complete' i]").forEach(function(el) {
+        if (el === wb || el.contains(wb) || wb.contains(el)) return;
+        const tx = (el.textContent || "").trim();
+        // Exclude PDF / Notes / Watch buttons
+        if (/watch|pdf|notes|download|class|lecture/i.test(tx)) return;
+        if (!iconEls.some(function(x) { return x.contains(el) || el.contains(x); })) {
+          iconEls.push(el);
+        }
+      });
+
+      // Find the original right-side column if card already had one containing the star/circle
+      let oldRightParent = null;
+      if (iconEls.length) {
+        for (let k = kids.length - 1; k >= 0; k--) {
+          if (kids[k] !== titleEl && !kids[k].contains(titleEl) && iconEls.some(function(ic) { return kids[k] === ic || kids[k].contains(ic); })) {
+            oldRightParent = kids[k];
+            break;
+          }
+        }
+      }
+
+      // Build clean far-right column: Watch button at TOP (aligned with video name), Star + Circle row right below
+      const rightCol = document.createElement("div");
+      rightCol.className = "vfb-right-v4";
+      wb.classList.add("vfb-watch-v4");
+      rightCol.appendChild(wb);
+
+      if (iconEls.length) {
+        const iconRow = document.createElement("div");
+        iconRow.className = "vfb-icons-v4";
+        iconEls.forEach(function(ic) { iconRow.appendChild(ic); });
+        rightCol.appendChild(iconRow);
+      }
+
+      if (oldRightParent && oldRightParent !== rightCol && oldRightParent.children.length === 0 && !(oldRightParent.textContent || "").trim()) {
+        oldRightParent.remove();
+      }
+
+      // Ensure middle column takes full remaining space & clean PDF wrapping
+      const midCol = kids.find(function(k) { return k === titleEl || k.contains(titleEl); });
+      if (midCol && midCol !== card) {
+        midCol.classList.add("vfb-mid-v4");
+        // Compact any PDF wrapper inside midCol
+        midCol.querySelectorAll("div").forEach(function(d) {
+          if (d !== titleEl && !d.contains(titleEl) && d.querySelector("button, a")) {
+            d.classList.add("vfb-pdf-v4");
+          }
+        });
+      }
+
+      titleEl.classList.add("vfb-lec-title-v4");
+      card.appendChild(rightCol);
+      card.classList.add("vfb-card-v4");
+      card.dataset.vfbLayoutV4 = "1";
+    }
+  }
+
+  // Close Server 3 frame whenever user picks a new lecture in #course-list
+  document.addEventListener("click", function(ev) {
+    if (!ev.isTrusted) return;
+    if (ev.target && ev.target.closest && ev.target.closest("#course-list .vfb-watch-v4, #course-list [data-key]")) {
+      closeFrameMode();
+    }
+  }, true);
+
+  function bootMasterV4() {
+    hookHlsLoadSource();
+    injectHeaderLogo();
+    upgradeVeerPlaceholders();
+    injectServer3Button();
+    layoutLectureCardsV4();
+
+    // Ensure <video> never has native autoplay attribute
+    const v = document.querySelector("#player video, .player video, video");
+    if (v) {
+      v.autoplay = false;
+      v.removeAttribute("autoplay");
+    }
+
+    const bg = document.getElementById("batch-grid");
+    if (bg && !bg.dataset.vfbObs4) {
+      bg.dataset.vfbObs4 = "1";
+      new MutationObserver(upgradeVeerPlaceholders).observe(bg, { childList: true });
+    }
+    const cl = document.getElementById("course-list");
+    if (cl && !cl.dataset.vfbObs4) {
+      cl.dataset.vfbObs4 = "1";
+      new MutationObserver(function() {
+        layoutLectureCardsV4();
+        injectServer3Button();
+      }).observe(cl, { childList: true });
+    }
+
+    setTimeout(function() {
+      hookHlsLoadSource();
+      injectHeaderLogo();
+      upgradeVeerPlaceholders();
+      injectServer3Button();
+      layoutLectureCardsV4();
+    }, 350);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootMasterV4);
+  } else {
+    bootMasterV4();
+  }
+})();
+</script>
+<!-- VFB_MASTER_V4_END -->
+
+
+
+
 <!-- VFB_CLEAN_CTRL_START -->
 <style>
   #vfb-diag { display: none !important; }
@@ -262,6 +1014,7 @@
 
   function lockPause() {
     userWantsPlay = false;
+    vfbStrictBlockUntil = Date.now() + 350;
     stopMedia(false);
   }
 
@@ -307,11 +1060,18 @@
     return origPlay.apply(this, arguments);
   };
 
+  let vfbStrictBlockUntil = 0;
   function onPlayEv(ev) {
     const m = ev.target;
     if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
-    if (!canAllowPlay(m)) {
+    if (closedByUser || Date.now() < vfbStrictBlockUntil) {
       try { m.pause(); } catch(e) {}
+      return;
+    }
+    // Native Chrome center Play button / headset / media control -> unlock & let play!
+    if (!userWantsPlay) {
+      userWantsPlay = true;
+      lastUnlockTs = Date.now();
     }
   }
   document.addEventListener("play", onPlayEv, true);
@@ -637,7 +1397,7 @@
         return;
       }
       if (!/server|fullscreen|audio|download|share|mark|complete|speed|quality/.test(txt + " " + idCls)) {
-        if (/play|pause|toggle/.test(idCls) || txt === "" || txt === "▶" || txt === "⏸" || txt === "►") {
+        if (/play|pause|toggle/.test(idCls) || txt === "" || txt === "▶" || txt === "⏸" || txt === "►" || btn.querySelector("svg")) {
           const v = pEl.querySelector("video");
           if (v && !v.paused) { lastPauseBtnTs = Date.now(); lockPause(); }
           else unlockPlay();
@@ -681,6 +1441,10 @@
       if (lecEl && !lecEl.hasAttribute("data-topic")) {
         closedByUser = false;
         userWantsPlay = false;
+        vfbStrictBlockUntil = Date.now() + 900;
+        vfbStrictBlockUntil = Date.now() + 900;
+        vfbStrictBlockUntil = Date.now() + 900;
+        vfbStrictBlockUntil = Date.now() + 900;
         const live = getLiveBatchInfo();
         playingBatchId = live.id || currentBatchId;
         playingBatchTitle = live.title || currentBatchTitle;
@@ -2907,568 +3671,6 @@ img{display:block;max-width:100%}
 
 
 
-<!-- VFB_MASTER_V3_START -->
-<link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="VEER FREE BATCH — Selection Way">
-<meta property="og:description" content="VEER FREE BATCH - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
-<meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VEER FREE BATCH — Selection Way">
-<meta name="twitter:description" content="Browse all study batches, lecture playlists, and PDF notes in one fast workspace.">
-<meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<style>
-  /* 1. Header Logo directly on the left of Veer Free Batch */
-  .vfb-brand-row {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    min-width: 0 !important;
-  }
-  .vfb-brand-text {
-    display: flex !important;
-    flex-direction: column !important;
-    min-width: 0 !important;
-  }
-  .vfb-header-logo {
-    width: 38px !important;
-    height: 38px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    flex-shrink: 0 !important;
-    border: 2px solid #6366f1 !important;
-    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35) !important;
-    background: #0f172a !important;
-    display: block !important;
-  }
-
-  /* 2. Luxury Professional VEER Placeholder Thumbnail (Bigger Font) */
-  .vfb-pro-ph {
-    background:
-      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.38), transparent 52%),
-      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.24), transparent 50%),
-      linear-gradient(135deg, #070d1f 0%, #111c44 52%, #1e1b4b 100%) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    position: relative !important;
-    overflow: hidden !important;
-    text-align: center !important;
-  }
-  .vfb-pro-ph-txt {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 50px !important;
-    font-weight: 900 !important;
-    letter-spacing: 9px !important;
-    padding-left: 9px !important;
-    line-height: 1 !important;
-    background: linear-gradient(180deg, #ffffff 8%, #dbeafe 62%, #93c5fd 100%) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.55)) !important;
-    position: relative !important;
-    z-index: 1 !important;
-  }
-  .vfb-pro-ph-bar {
-    width: 52px !important;
-    height: 3px !important;
-    border-radius: 99px !important;
-    background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b) !important;
-    margin: 9px auto 6px !important;
-    position: relative !important;
-    z-index: 1 !important;
-  }
-  .vfb-pro-ph-sub {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    letter-spacing: 4.5px !important;
-    padding-left: 4.5px !important;
-    color: rgba(226, 232, 240, 0.85) !important;
-    text-transform: uppercase !important;
-    position: relative !important;
-    z-index: 1 !important;
-  }
-
-  /* 3. Single-Line Full Batch Name in Course Header */
-  #course-title {
-    font-size: clamp(12.2px, 3.6vw, 15px) !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    letter-spacing: -0.2px !important;
-    display: block !important;
-    max-width: 100% !important;
-  }
-  #course-head, .chead, #view-course header, #course-view header, #screen-course header {
-    min-width: 0 !important;
-  }
-
-  /* 4. Compact Professional Typography + 2–3 Line Video Title */
-  body {
-    font-size: 13px !important;
-    line-height: 1.35 !important;
-  }
-  .bcard h2, .bcard h3, .bcard .title, .bcard .bname, .bcard .b-title {
-    font-size: 15px !important;
-    line-height: 1.28 !important;
-  }
-  .bcard p, .bcard .desc, .bcard .sub {
-    font-size: 12px !important;
-    line-height: 1.32 !important;
-  }
-  #course-list h2, #course-list h3, #course-list .sec-title, #course-list .sh,
-  #course-list .topic-head, #course-list .ch-title {
-    font-size: 15px !important;
-    line-height: 1.25 !important;
-  }
-  #course-list .vfb-lec-title-el,
-  #course-list .lec-title, #course-list .ltitle, #course-list .l-title,
-  #course-list .lec h3, #course-list .lec h4, #course-list .lcard h3, #course-list .lcard h4 {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 12px !important;
-    line-height: 1.32 !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    word-break: break-word !important;
-  }
-  #player h2, #player h3, #player .ptitle, #player .p-title, #p-title, #player-title {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 13px !important;
-    line-height: 1.3 !important;
-    font-weight: 600 !important;
-  }
-  #player button, #player select {
-    font-size: 11.8px !important;
-  }
-
-  /* 5. Watch Button Stacked Right Above Star & Circle Icons (More Space for Video Name) */
-  .vfb-lec-card-v3 {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    padding: 9px 10px !important;
-  }
-  .vfb-lec-main-v3 {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-  }
-  .vfb-right-col-v3 {
-    flex: 0 0 auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 6px !important;
-    margin-left: 2px !important;
-  }
-  .vfb-watch-btn-v3 {
-    padding: 5px 9px !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    line-height: 1.15 !important;
-    border-radius: 8px !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-  }
-  .vfb-pdf-row-v3 {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 5px !important;
-    margin: 0 !important;
-  }
-  .vfb-pdf-row-v3 > * {
-    font-size: 10.8px !important;
-    padding: 3.5px 8px !important;
-    margin: 0 !important;
-  }
-
-  /* 6. Server 3 (Frame) Button & Embedded Chrome-Style Iframe */
-  #vfb-srv3-btn {
-    padding: 6px 11px;
-    border-radius: 999px;
-    border: 1.5px solid #e2e8f0;
-    background: #f8fafc;
-    color: #0f172a;
-    font-size: 11.8px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
-    touch-action: manipulation;
-  }
-  #vfb-srv3-btn.active {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #10b981;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
-  }
-  #vfb-frame-player {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    background: #000;
-    border-radius: 12px;
-    display: none;
-  }
-</style>
-<script>
-(function(){
-  const LOGO_SRC = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
-
-  /* =====================================================================
-   * 1. HEADER LOGO (Right before Veer Free Batch)
-   * ===================================================================== */
-  function injectHeaderLogo() {
-    if (document.querySelector(".vfb-header-logo")) return;
-    const all = document.querySelectorAll("header h1, header div, header span, .topbar h1, .topbar div, h1, h2");
-    let titleEl = null;
-    for (let i = 0; i < all.length; i++) {
-      const el = all[i];
-      if (el.children.length > 0) continue;
-      if (/^veer\s+free\s+batch$/i.test((el.textContent || "").trim())) {
-        titleEl = el;
-        break;
-      }
-    }
-    if (!titleEl) return;
-
-    const img = document.createElement("img");
-    img.src = LOGO_SRC;
-    img.alt = "Veer Free Batch";
-    img.className = "vfb-header-logo";
-
-    const par = titleEl.parentElement;
-    if (!par) return;
-    const hasJoin = !!(par.querySelector("button, a") && /join/i.test(par.textContent || ""));
-    if (!hasJoin && par.tagName !== "HEADER" && !par.classList.contains("topbar")) {
-      const txtWrap = document.createElement("div");
-      txtWrap.className = "vfb-brand-text";
-      while (par.firstChild) txtWrap.appendChild(par.firstChild);
-      par.classList.add("vfb-brand-row");
-      par.appendChild(img);
-      par.appendChild(txtWrap);
-    } else {
-      const wrap = document.createElement("div");
-      wrap.className = "vfb-brand-row";
-      const txtWrap = document.createElement("div");
-      txtWrap.className = "vfb-brand-text";
-      const sub = titleEl.nextElementSibling;
-      const moveSub = !!(sub && /selection\s*way/i.test((sub.textContent || "").trim()));
-      par.insertBefore(wrap, titleEl);
-      txtWrap.appendChild(titleEl);
-      if (moveSub) txtWrap.appendChild(sub);
-      wrap.appendChild(img);
-      wrap.appendChild(txtWrap);
-    }
-  }
-
-  /* =====================================================================
-   * 2. LUXURY VEER PLACEHOLDER THUMBNAILS
-   * ===================================================================== */
-  function upgradeVeerPlaceholders() {
-    const root = document.getElementById("batch-grid") || document.body;
-    if (!root) return;
-    const nodes = root.querySelectorAll("div, span");
-    for (let i = 0; i < nodes.length; i++) {
-      const el = nodes[i];
-      if (el.dataset.vfbProPh === "1" || el.classList.contains("vfb-pro-ph-txt")) continue;
-      if (el.children.length > 0) continue;
-      if ((el.textContent || "").trim() !== "VEER") continue;
-
-      const parent = el.parentElement;
-      const useParent = !!(parent && !parent.classList.contains("bcard") && parent.offsetHeight >= 80 && parent.children.length <= 2);
-      const box = useParent ? parent : el;
-      box.classList.add("vfb-pro-ph");
-      box.dataset.vfbProPh = "1";
-      el.dataset.vfbProPh = "1";
-      el.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
-      if (useParent) {
-        el.style.display = "flex";
-        el.style.flexDirection = "column";
-        el.style.alignItems = "center";
-        el.style.justifyContent = "center";
-      }
-    }
-  }
-
-  /* =====================================================================
-   * 3. CENTER PLAY/PAUSE BUTTON FIX (Always resumes smoothly after pause!)
-   * ===================================================================== */
-  function bindCenterPlayFix() {
-    document.addEventListener("click", function(ev) {
-      if (!ev.isTrusted) return;
-      const t = ev.target;
-      if (!t || !t.closest) return;
-      const pEl = t.closest("#player, .player");
-      if (!pEl) return;
-
-      // Ignore non-play action buttons inside player
-      const btn = t.closest("button");
-      if (btn) {
-        const txt = (btn.textContent || "").trim().toLowerCase();
-        const idCls = ((btn.id || "") + " " + (btn.className || "")).toLowerCase();
-        if (/server|srv|fullscreen|audio|download|share|mark|complete|close|reload|prev|next|speed|qual/.test(txt + " " + idCls)) {
-          return;
-        }
-        if (btn.id === "vfb-pip-x-btn" || btn.id === "vfb-srv3-btn") return;
-      }
-
-      // Clicking the center play overlay circle OR the <video> itself
-      const isCenterOverlay = !!(t.closest && t.closest(".play-overlay, .big-play, .center-play, .p-overlay, [class*='play-btn'], [class*='overlay'], [id*='overlay']"));
-      const isVideoTag = t.tagName === "VIDEO";
-      if (isCenterOverlay || isVideoTag || btn) {
-        const v = pEl.querySelector("video");
-        if (v && v.paused) {
-          // Force unlock in our play guard so center button ALWAYS resumes!
-          if (typeof window.__vfbUnlockPlay === "function") {
-            window.__vfbUnlockPlay();
-          }
-          setTimeout(function() {
-            try {
-              if (v.paused) {
-                const pr = v.play();
-                if (pr && pr.catch) pr.catch(function() {});
-              }
-            } catch(e) {}
-          }, 15);
-        }
-      }
-    }, true);
-  }
-
-  /* =====================================================================
-   * 4. POWERFUL SERVER 3 (FRAME / CHROME IFRAME PLAYER)
-   * ===================================================================== */
-  let srv3Active = false;
-
-  function getCurrentStreamUrl() {
-    try {
-      const ps = (typeof playState !== "undefined") ? playState : null;
-      if (ps) {
-        for (const k of ["url", "src", "classLink", "streamUrl", "link", "m3u8"]) {
-          if (ps[k] && typeof ps[k] === "string" && ps[k].startsWith("http")) return ps[k];
-        }
-        if (ps.rawUrl && typeof ps.rawUrl === "string") return ps.rawUrl;
-      }
-    } catch(e) {}
-    const v = document.querySelector("#player video, .player video");
-    if (v && v.currentSrc) return v.currentSrc;
-    if (v && v.src) return v.src;
-    return "";
-  }
-
-  function closeFrameMode() {
-    srv3Active = false;
-    const btn3 = document.getElementById("vfb-srv3-btn");
-    if (btn3) btn3.classList.remove("active");
-    const fr = document.getElementById("vfb-frame-player");
-    if (fr) {
-      fr.src = "about:blank";
-      fr.style.display = "none";
-    }
-    const v = document.querySelector("#player video, .player video");
-    if (v) v.style.display = "";
-  }
-
-  function openFrameMode() {
-    const pEl = document.getElementById("player") || document.querySelector(".player");
-    if (!pEl) return;
-    const v = pEl.querySelector("video");
-    const mediaBox = (v && v.parentElement) ? v.parentElement : pEl;
-
-    let fr = document.getElementById("vfb-frame-player");
-    if (!fr) {
-      fr = document.createElement("iframe");
-      fr.id = "vfb-frame-player";
-      fr.setAttribute("allowfullscreen", "true");
-      fr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
-      fr.setAttribute("referrerpolicy", "no-referrer");
-      mediaBox.appendChild(fr);
-    }
-
-    const rawUrl = getCurrentStreamUrl();
-    if (!rawUrl) {
-      fr.style.display = "none";
-      return;
-    }
-
-    // Pause native video while Frame plays
-    if (v) {
-      try { v.pause(); } catch(e) {}
-      v.style.display = "none";
-    }
-
-    // Use external HTML5/HLS frame or direct embeddable URL
-    const absUrl = rawUrl.startsWith("/") ? (location.origin + rawUrl) : rawUrl;
-    if (/youtube\.com|youtu\.be|vimeo\.com|player|embed/i.test(absUrl)) {
-      fr.src = absUrl;
-    } else {
-      // Self-contained fast Chrome-native iframe player using hls.min.js + native fallback
-      const hlsLib = location.origin + "/hls.min.js";
-      const safeSrc = absUrl.replace(/'/g, "\\'");
-      fr.srcdoc =
-        '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">' +
-        '<style>html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}video{width:100%;height:100%;max-height:100vh;background:#000}</style>' +
-        '<script src="' + hlsLib + '"><\/script></head><body>' +
-        '<video id="fv" controls autoplay playsinline></video>' +
-        '<script>(function(){var v=document.getElementById("fv"),u=\'' + safeSrc + '\';' +
-        'if(u.indexOf("m3u8")!==-1&&window.Hls&&Hls.isSupported()){' +
-        'var h=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:0});h.loadSource(u);h.attachMedia(v);' +
-        'h.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){});});' +
-        '}else{v.src=u;v.play().catch(function(){});}})();<\/script></body></html>';
-    }
-    fr.style.display = "block";
-    srv3Active = true;
-    const btn3 = document.getElementById("vfb-srv3-btn");
-    if (btn3) btn3.classList.add("active");
-  }
-
-  function injectServer3Button() {
-    if (document.getElementById("vfb-srv3-btn")) return;
-    const pEl = document.getElementById("player") || document.querySelector(".player");
-    if (!pEl) return;
-    const btns = pEl.querySelectorAll("button");
-    let srv2Btn = null;
-    for (let i = 0; i < btns.length; i++) {
-      if (/server\s*2/i.test((btns[i].textContent || "").trim())) {
-        srv2Btn = btns[i];
-        break;
-      }
-    }
-    if (!srv2Btn || !srv2Btn.parentElement) return;
-
-    const btn3 = document.createElement("button");
-    btn3.id = "vfb-srv3-btn";
-    btn3.type = "button";
-    btn3.textContent = "Server 3";
-    btn3.addEventListener("click", function(ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openFrameMode();
-    });
-    srv2Btn.insertAdjacentElement("afterend", btn3);
-
-    // Clicking Server 1 or Server 2 cleanly exits Frame mode
-    btns.forEach(function(b) {
-      if (/server\s*[12]/i.test((b.textContent || "").trim())) {
-        b.addEventListener("click", function() { closeFrameMode(); }, true);
-      }
-      if (/^(?:close|× close|✕ close)$/i.test((b.textContent || "").trim())) {
-        b.addEventListener("click", function() { closeFrameMode(); }, true);
-      }
-    });
-  }
-
-  /* =====================================================================
-   * 5. WATCH BUTTON RIGHT ABOVE STAR & CIRCLE ICONS (Professional Layout)
-   * ===================================================================== */
-  function layoutLectureCardsV3() {
-    const cl = document.getElementById("course-list");
-    if (!cl) return;
-    const btns = cl.querySelectorAll("button, a");
-    for (let i = 0; i < btns.length; i++) {
-      const wb = btns[i];
-      if (wb.classList.contains("vfb-watch-btn-v3")) continue;
-      const btxt = (wb.textContent || "").trim();
-      if (!/(?:^|▶\s*|►\s*)watch(?:\b|\s*\|)/i.test(btxt)) continue;
-
-      const card = wb.closest("[data-key], .lec, .lcard, .lrow, .lec-row");
-      if (!card || card.dataset.vfbLayoutV3 === "1") continue;
-
-      // Find right-side Star & Circle icons if present inside card
-      const rightIcons = [];
-      card.querySelectorAll("button, span, div").forEach(function(el) {
-        if (el === wb || wb.contains(el) || el.contains(wb)) return;
-        const tx = (el.textContent || "").trim();
-        const cls = (el.className || "").toString().toLowerCase();
-        if (el.children.length === 0 && (/^[★☆○✓✔]$/.test(tx) || /star|check|done|circle|mark/.test(cls))) {
-          rightIcons.push(el);
-        }
-      });
-
-      // Find title element
-      let titleEl = card.querySelector("h3, h4, .lec-title, .ltitle, .l-title, .title, .name");
-      if (!titleEl) {
-        const cands = card.querySelectorAll("div, p, span");
-        for (let j = 0; j < cands.length; j++) {
-          const d = cands[j];
-          if (d === wb || d.contains(wb) || rightIcons.includes(d)) continue;
-          if (d.closest("button, a")) continue;
-          const t = (d.textContent || "").trim();
-          if (!t || /^\d{1,4}$/.test(t) || /^[★☆○✓✔]$/.test(t)) continue;
-          if (d.children.length === 0 || (d.children.length <= 2 && t.length > 4)) {
-            titleEl = d;
-            break;
-          }
-        }
-      }
-      if (!titleEl) continue;
-
-      // Create right column: Watch button ON TOP, Star & Circle right BELOW
-      const rightCol = document.createElement("div");
-      rightCol.className = "vfb-right-col-v3";
-      wb.classList.add("vfb-watch-btn-v3");
-      rightCol.appendChild(wb);
-      rightIcons.forEach(function(ic) {
-        rightCol.appendChild(ic);
-      });
-
-      // Create main text column
-      titleEl.classList.add("vfb-lec-title-el");
-      card.appendChild(rightCol);
-      card.classList.add("vfb-lec-card-v3");
-      card.dataset.vfbLayoutV3 = "1";
-    }
-  }
-
-  function bootMasterV3() {
-    injectHeaderLogo();
-    upgradeVeerPlaceholders();
-    injectServer3Button();
-    bindCenterPlayFix();
-    layoutLectureCardsV3();
-
-    const bg = document.getElementById("batch-grid");
-    if (bg && !bg.dataset.vfbObs3) {
-      bg.dataset.vfbObs3 = "1";
-      new MutationObserver(upgradeVeerPlaceholders).observe(bg, { childList: true });
-    }
-    const cl = document.getElementById("course-list");
-    if (cl && !cl.dataset.vfbObs3) {
-      cl.dataset.vfbObs3 = "1";
-      new MutationObserver(function() {
-        layoutLectureCardsV3();
-        injectServer3Button();
-      }).observe(cl, { childList: true });
-    }
-    setTimeout(function() {
-      injectHeaderLogo();
-      upgradeVeerPlaceholders();
-      injectServer3Button();
-      layoutLectureCardsV3();
-    }, 350);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootMasterV3);
-  } else {
-    bootMasterV3();
-  }
-})();
-</script>
-<!-- VFB_MASTER_V3_END -->
 </head>
 <body>
 
@@ -3495,7 +3697,7 @@ img{display:block;max-width:100%}
       <span class="wb-text"><b>Join our WhatsApp Channel</b><small>New batches, lectures &amp; PDF updates</small></span>
       <span class="wb-btn">Join</span>
     </a>
-    <div class="footer">Veer Free Batch</div>
+    <div class="vfb-brand-row"><img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="Veer Free Batch" class="vfb-header-logo"><div class="vfb-brand-text"><div class="footer">Veer Free Batch</div></div></div>
   </main>
 </section>
 
