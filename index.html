@@ -1,24 +1,76 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <link rel="preload" href="/api/batches" as="fetch" crossorigin>
-<!-- VFB_BATCH_PIP_BACK_START -->
+<!-- VFB_CLEAN_CTRL_START -->
 <style>
-  /* 1. Permanently hide Continue Learning section on Home page */
-  #continue, #continue-sec, #continue-wrap, #continue-box, #continue-card,
+  #vfb-diag { display: none !important; }
+  html, body { scroll-behavior: auto !important; }
+  .bcard, #course-list > * { content-visibility: auto; contain-intrinsic-size: 1px 190px; }
+  .bcard, button, a { touch-action: manipulation; }
+
+  /* Hide Continue Learning on Home page */
+  #resume-box, #continue, #continue-sec, #continue-wrap, #continue-box, #continue-card,
   #home-continue, .continue-sec, .continue-wrap, .continue-box, .continue-card,
   [data-vfb-hide-continue="1"] {
     display: none !important;
   }
 
-  /* 2. Hide foreign paused/closed player cleanly without blank gap */
-  .vfb-foreign-hidden {
+  /* Block WhatsApp modal on repeat visits/refreshes with ZERO JS observers */
+  html.vfb-wa-done #wa-pop, #wa-modal,
+  html.vfb-wa-done #wa-pop,
+  html.vfb-wa-done #whatsapp-modal,
+  html.vfb-wa-done #join-modal,
+  html.vfb-wa-done [data-vfb-wa-modal="1"] {
     display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+  html.vfb-wa-done body {
+    overflow: auto !important;
   }
 
-  /* 3. Force floating PiP pop-up when another batch is open (never dock at top!) */
-  #player.vfb-force-pip,
-  .player.vfb-force-pip {
+  /* PiP Cross X Icon (replaces bottom Close button in mini-player) */
+  #player.mini .vfb-orig-close-btn,
+  #player.mini .vfb-orig-close-btn,
+  #player.vfb-force-pip .vfb-orig-close-btn,
+  .player.mini .vfb-orig-close-btn,
+  .player.mini .vfb-orig-close-btn,
+  .player.vfb-force-pip .vfb-orig-close-btn {
+    display: none !important;
+  }
+  #vfb-pip-x-btn {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 9999;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9px;
+    background: rgba(18, 20, 26, 0.68);
+    color: #fff;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    touch-action: manipulation;
+  }
+  #player.mini #vfb-pip-x-btn,
+  #player.mini #vfb-pip-x-btn,
+  #player.vfb-force-pip #vfb-pip-x-btn,
+  .player.mini #vfb-pip-x-btn,
+  .player.mini #vfb-pip-x-btn,
+  .player.vfb-force-pip #vfb-pip-x-btn {
+    display: flex !important;
+  }
+  #vfb-pip-x-btn svg { width: 16px; height: 16px; display: block; pointer-events: none; }
+
+  /* Foreign-batch PiP / Hidden states */
+  .vfb-foreign-hidden { display: none !important; }
+  #player.vfb-force-pip, .player.vfb-force-pip {
     position: fixed !important;
     right: 12px !important;
     bottom: 12px !important;
@@ -33,76 +85,124 @@
   }
   #player.vfb-force-pip + .player-spacer,
   .vfb-foreign-hidden + .player-spacer,
-  .vfb-foreign-hidden + #player-spacer,
-  #player.vfb-force-pip + #player-spacer {
+  #player.vfb-force-pip + #player-spacer,
+  .vfb-foreign-hidden + #player-spacer {
     display: none !important;
     height: 0 !important;
   }
 </style>
 <script>
 (function(){
+  window.__vfbCleanCtrl = true;
+
+  const WA_FLAG = "vfb_wa_once_v2";
+  const WA_ID = "wa-pop";
   const MINI_CLS = "mini";
-  const INTENT_KEY = "vfb_play_intent_v1";
   const REAL_SCROLL_TO = window.scrollTo.bind(window);
 
-  // Signal older SEC 7 popstate/pushStep to defer to this strict 1-step controller
-  window.__vfbStrictBackActive = true;
+  // 0. Unregister any stale Service Worker that might stall loads
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(rs) {
+        for (let i = 0; i < rs.length; i++) rs[i].unregister();
+      }).catch(function() {});
+    }
+  } catch(e) {}
 
-  /* =====================================================================
-   * PART A: PERMANENTLY REMOVE "Continue learning" FROM FIRST PAGE
-   * ===================================================================== */
-  function hideContinueLearning() {
-    const grid = document.getElementById("batch-grid");
-    const cands = document.querySelectorAll("h1, h2, h3, h4, .sec-title, .sh, .section-title, p, div");
-    for (let i = 0; i < cands.length; i++) {
-      const el = cands[i];
-      if (el.getAttribute("data-vfb-hide-continue") === "1") continue;
-      if (el.children.length > 2) continue;
-      const txt = (el.textContent || "").trim();
-      if (!/^continue\s+learning$/i.test(txt)) continue;
+  // 1. WhatsApp Pop-up ONLY ONCE — instant CSS block on repeat opens (ZERO observers!)
+  function isWaDone() {
+    try { if (localStorage.getItem(WA_FLAG) === "1") return true; } catch(e) {}
+    try { if (sessionStorage.getItem(WA_FLAG) === "1") return true; } catch(e) {}
+    return false;
+  }
+  function markWaDone(hideNow) {
+    try { localStorage.setItem(WA_FLAG, "1"); } catch(e) {}
+    try { sessionStorage.setItem(WA_FLAG, "1"); } catch(e) {}
+    if (hideNow) document.documentElement.classList.add("vfb-wa-done");
+  }
+  if (isWaDone()) {
+    document.documentElement.classList.add("vfb-wa-done");
+  }
 
-      // Climb up to the enclosing Continue section (never touching #batch-grid)
-      let box = el;
-      let cur = el.parentElement;
-      while (cur && cur !== document.body && cur !== document.documentElement) {
-        if ((grid && cur.contains(grid)) || /\bbatches\b/i.test((cur.querySelector("h1,h2,h3") || {}).textContent || "") && cur.querySelectorAll("button.bcard").length > 0) {
+  function tagWaModalOnce() {
+    let m = (WA_ID && document.getElementById(WA_ID)) ||
+      document.getElementById("wa-modal") ||
+      document.getElementById("wa-pop") ||
+      document.getElementById("whatsapp-modal") ||
+      document.getElementById("join-modal");
+    if (!m) {
+      const mods = document.querySelectorAll(".modal, .modal-bg, .overlay, .popup, [role='dialog']");
+      for (let i = 0; i < mods.length; i++) {
+        if ((mods[i].textContent || "").includes("Join our WhatsApp Channel")) {
+          m = mods[i];
           break;
-        }
-        if (cur.id === "view-home" || cur.id === "home" || cur.id === "screen-home" || cur.tagName === "MAIN") {
-          break;
-        }
-        box = cur;
-        cur = cur.parentElement;
-      }
-
-      if (box !== el) {
-        box.setAttribute("data-vfb-hide-continue", "1");
-      } else {
-        el.setAttribute("data-vfb-hide-continue", "1");
-        const nxt = el.nextElementSibling;
-        if (nxt && (!grid || !nxt.contains(grid)) && !/batches/i.test((nxt.textContent || "").slice(0, 30))) {
-          nxt.setAttribute("data-vfb-hide-continue", "1");
         }
       }
     }
+    if (!m) return;
+    m.setAttribute("data-vfb-wa-modal", "1");
+    if (!m.dataset.vfbWaBound) {
+      m.dataset.vfbWaBound = "1";
+      m.addEventListener("click", function(ev) {
+        const t = ev.target;
+        if (t === m || (t && t.closest && t.closest("button, a"))) {
+          markWaDone(true);
+        }
+      }, true);
+    }
+    // If shown on first opening, immediately mark seen for future refreshes without hiding this first display
+    const st = getComputedStyle(m);
+    if (!m.hidden && st.display !== "none" && st.visibility !== "hidden" && !isWaDone()) {
+      markWaDone(false);
+    }
   }
 
-  /* =====================================================================
-   * PART B: BATCH-SPECIFIC PLAYER DOCKING & FOREIGN-BATCH PIP POP-UP
-   * ===================================================================== */
+  // 2. Single-pass Turbo HLS.js + Instance Tracker (no double Proxy!)
+  window.__vfbHlsList = [];
+  function wrapHlsOnce() {
+    if (!window.Hls || window.Hls.__vfbSingleWrap) return;
+    const OrigHls = window.Hls;
+    try {
+      window.Hls = new Proxy(OrigHls, {
+        construct(target, args, newTarget) {
+          const userCfg = (args && args[0] && typeof args[0] === "object") ? args[0] : {};
+          const cfg = Object.assign({}, userCfg, {
+            enableWorker: true,
+            lowLatencyMode: false,
+            startLevel: 0,
+            startFragPrefetch: true,
+            testBandwidth: false,
+            maxBufferLength: 24,
+            maxMaxBufferLength: 48,
+            backBufferLength: 15,
+            manifestLoadingTimeOut: 8000,
+            levelLoadingTimeOut: 8000,
+            fragLoadingTimeOut: 12000
+          });
+          const inst = Reflect.construct(target, [cfg], newTarget);
+          window.__vfbHlsList.push(inst);
+          if (window.__vfbHlsList.length > 4) window.__vfbHlsList.shift();
+          return inst;
+        }
+      });
+      window.Hls.__vfbSingleWrap = true;
+    } catch(e) {}
+  }
+
+  // 3. Strict Video Play/Pause/Cut Guard (no auto-resume after pause or cut!)
+  let userWantsPlay = false;
+  let closedByUser = false;
+  let lastUnlockTs = 0;
+  let lastVideoTapTs = 0;
+  let lastPauseBtnTs = 0;
+
   let playingBatchId = "";
   let playingBatchTitle = "";
   let currentBatchId = "";
   let currentBatchTitle = "";
-  let lastSeenPlayKey = "";
   let foreignPipAllowed = false;
-  let lastScopeKey = "home";
-  let syncingPlayer = false;
 
-  function gRead(fn) {
-    try { return fn(); } catch(e) { return undefined; }
-  }
-
+  function gRead(fn) { try { return fn(); } catch(e) { return undefined; } }
   function isVis(el) {
     if (!el || el.hidden) return false;
     try {
@@ -110,16 +210,11 @@
       return st.display !== "none" && st.visibility !== "hidden" && el.offsetParent !== null;
     } catch(e) { return false; }
   }
-
-  function getPlayerEl() {
-    return document.getElementById("player") || document.querySelector(".player");
-  }
-
+  function getPlayerEl() { return document.getElementById("player") || document.querySelector(".player"); }
   function getVideoEl() {
     const p = getPlayerEl();
     return (p && p.querySelector("video")) || document.querySelector("video");
   }
-
   function isCourseOpen() {
     const ct = document.getElementById("course-title");
     if (isVis(ct)) return true;
@@ -127,210 +222,241 @@
     return !!(cv && isVis(cv));
   }
 
+  function destroyAllHls() {
+    const list = window.__vfbHlsList || [];
+    while (list.length) {
+      const h = list.pop();
+      try { if (h && h.stopLoad) h.stopLoad(); } catch(e) {}
+      try { if (h && h.detachMedia) h.detachMedia(); } catch(e) {}
+      try { if (h && h.destroy) h.destroy(); } catch(e) {}
+    }
+    try {
+      if (typeof hls !== "undefined" && hls && hls.destroy) {
+        try { hls.stopLoad(); } catch(e) {}
+        try { hls.detachMedia(); } catch(e) {}
+        hls.destroy();
+      }
+    } catch(e) {}
+  }
+
+  function stopMedia(clearSrc) {
+    document.querySelectorAll("video, audio").forEach(function(m) {
+      try { m.pause(); } catch(e) {}
+      if (clearSrc) {
+        try {
+          m.removeAttribute("src");
+          m.querySelectorAll("source").forEach(function(s) { s.remove(); });
+          m.load();
+        } catch(e) {}
+      }
+    });
+  }
+
+  function unlockPlay() {
+    closedByUser = false;
+    userWantsPlay = true;
+    lastUnlockTs = Date.now();
+  }
+
+  function lockPause() {
+    userWantsPlay = false;
+    stopMedia(false);
+  }
+
+  function lockClose() {
+    userWantsPlay = false;
+    closedByUser = true;
+    playingBatchId = "";
+    playingBatchTitle = "";
+    foreignPipAllowed = false;
+    destroyAllHls();
+    stopMedia(true);
+    const p = getPlayerEl();
+    if (p) p.classList.remove("on", MINI_CLS, "mini", "pip", "floating", "vfb-force-pip", "vfb-foreign-hidden");
+    setTimeout(function() {
+      if (!closedByUser) return;
+      destroyAllHls();
+      stopMedia(true);
+      const p2 = getPlayerEl();
+      if (p2) p2.classList.remove("on", MINI_CLS, "mini", "vfb-force-pip", "vfb-foreign-hidden");
+    }, 120);
+  }
+
+  function canAllowPlay(mediaEl) {
+    if (closedByUser) return false;
+    if (userWantsPlay) return true;
+    const p = mediaEl.closest ? mediaEl.closest("#player, .player") : null;
+    const isPip = !!(p && (p.classList.contains(MINI_CLS) || p.classList.contains("mini") || p.classList.contains("vfb-force-pip")));
+    if (!isPip && (Date.now() - lastVideoTapTs < 1000)) {
+      userWantsPlay = true;
+      return true;
+    }
+    return false;
+  }
+
+  const origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    if (this.tagName === "VIDEO" || this.tagName === "AUDIO") {
+      if (!canAllowPlay(this)) {
+        try { this.pause(); } catch(e) {}
+        return Promise.resolve();
+      }
+    }
+    return origPlay.apply(this, arguments);
+  };
+
+  function onPlayEv(ev) {
+    const m = ev.target;
+    if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
+    if (!canAllowPlay(m)) {
+      try { m.pause(); } catch(e) {}
+    }
+  }
+  document.addEventListener("play", onPlayEv, true);
+  document.addEventListener("playing", onPlayEv, true);
+
+  document.addEventListener("pause", function(ev) {
+    const m = ev.target;
+    if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
+    if (m.seeking || m.ended) return;
+    const recent = (Date.now() - lastVideoTapTs < 1200) || (Date.now() - lastPauseBtnTs < 1200);
+    if (recent || (Date.now() - lastUnlockTs > 1800 && m.readyState >= 2)) {
+      userWantsPlay = false;
+    }
+  }, true);
+
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "visible" && (!userWantsPlay || closedByUser)) {
+      stopMedia(closedByUser);
+    }
+  });
+
+  // 4. Batch-specific docking + Foreign-batch PiP (Event-driven, ZERO MutationObservers!)
   function getLiveBatchInfo() {
-    const cb = gRead(() => (typeof curBatch !== "undefined" ? curBatch : null));
-    let id = (cb && (cb.id || cb._id)) ? String(cb.id || cb._id) : "";
-    let title = (cb && cb.title) ? String(cb.title).trim() : "";
+    const cb = gRead(function() { return typeof curBatch !== "undefined" ? curBatch : null; });
+    const id = (cb && (cb.id || cb._id)) ? String(cb.id || cb._id) : currentBatchId;
+    let title = (cb && cb.title) ? String(cb.title).trim() : currentBatchTitle;
     if (!title) {
       const ct = document.getElementById("course-title");
       const t = ct ? (ct.textContent || "").trim() : "";
       if (t && !/^loading/i.test(t)) title = t;
     }
-    return {
-      id: id || currentBatchId || "",
-      title: title || currentBatchTitle || ""
-    };
+    return { id: id || "", title: title || "" };
   }
 
-  function getPlayIntent() {
-    try { return sessionStorage.getItem(INTENT_KEY) || ""; } catch(e) { return ""; }
-  }
-
-  function isVideoActivelyPlaying() {
-    const intent = getPlayIntent();
-    if (intent === "closed") return false;
+  function isActivelyPlayingNow() {
+    if (closedByUser) return false;
     const v = getVideoEl();
     if (v && !v.paused && !v.ended) return true;
-    // Also treat as active when user clicked Watch and video is still loading/buffering
-    if (intent === "play") return true;
-    return false;
+    return !!userWantsPlay;
   }
 
-  function hasActivePlayer() {
+  function syncPlayerScope(leavingScope) {
     const p = getPlayerEl();
-    if (!p) return false;
-    if (p.classList.contains("on")) return true;
-    const ps = gRead(() => (typeof playState !== "undefined" ? playState : null));
-    return !!(ps && ps.key && getPlayIntent() !== "closed");
-  }
+    if (!p || !p.classList.contains("on") || closedByUser) return;
 
-  function isSameBatchAsVideo() {
-    if (!isCourseOpen()) return false;
-    const info = getLiveBatchInfo();
-    const ps = gRead(() => (typeof playState !== "undefined" ? playState : null));
-    const cb = gRead(() => (typeof curBatch !== "undefined" ? curBatch : null));
+    const inCourse = isCourseOpen();
+    const live = inCourse ? getLiveBatchInfo() : { id: "", title: "" };
+    const sameBatch = inCourse && (
+      (playingBatchId && live.id && String(playingBatchId) === String(live.id)) ||
+      (!playingBatchId)
+    );
 
-    // Direct match by batch ID (most reliable, works even while batch is loading)
-    if (playingBatchId && info.id) {
-      return String(info.id) === String(playingBatchId);
+    if (leavingScope) {
+      foreignPipAllowed = !sameBatch && isActivelyPlayingNow();
     }
-    // Verify via flatLectures membership if ID wasn't captured yet
-    if (ps && ps.key && cb && Array.isArray(cb.flatLectures) && cb.flatLectures.length) {
-      return cb.flatLectures.some(l => l.key === ps.key);
-    }
-    if (playingBatchTitle && info.title) {
-      return info.title.toLowerCase() === playingBatchTitle.toLowerCase();
-    }
-    return true;
-  }
 
-  function capturePlayingBatchFromCurrent() {
-    if (!isCourseOpen()) return;
-    const info = getLiveBatchInfo();
-    if (info.id) playingBatchId = info.id;
-    if (info.title) playingBatchTitle = info.title;
-    foreignPipAllowed = false;
-  }
-
-  function clearPlayingBatch() {
-    playingBatchId = "";
-    playingBatchTitle = "";
-    lastSeenPlayKey = "";
-    foreignPipAllowed = false;
-    const p = getPlayerEl();
-    if (p) {
+    if (sameBatch) {
       p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
-    }
-  }
-
-  function syncPlayerBatchScope(forceTransitionCheck) {
-    if (syncingPlayer) return;
-    syncingPlayer = true;
-    try {
-      const p = getPlayerEl();
-      if (!p) return;
-
-      // Sync current batch info whenever live curBatch updates
-      if (isCourseOpen()) {
-        const live = getLiveBatchInfo();
-        if (live.id) currentBatchId = live.id;
-        if (live.title) currentBatchTitle = live.title;
-      }
-
-      // Detect new lecture started via playState.key
-      const ps = gRead(() => (typeof playState !== "undefined" ? playState : null));
-      if (ps && ps.key && ps.key !== lastSeenPlayKey) {
-        lastSeenPlayKey = ps.key;
-        if (isCourseOpen()) {
-          capturePlayingBatchFromCurrent();
-        }
-      }
-
-      if (!hasActivePlayer() || getPlayIntent() === "closed") {
-        p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
-        return;
-      }
-
-      const inCourse = isCourseOpen();
-      const scopeKey = inCourse ? ("batch:" + (currentBatchId || currentBatchTitle || "unknown")) : "home";
-      const scopeChanged = (scopeKey !== lastScopeKey) || !!forceTransitionCheck;
-
-      if (scopeChanged) {
-        lastScopeKey = scopeKey;
-        if (!inCourse || !isSameBatchAsVideo()) {
-          // Entering Home or a DIFFERENT batch: allow floating PiP ONLY if video is not paused & not cut
-          foreignPipAllowed = isVideoActivelyPlaying();
-        } else {
-          // Back inside the SAME batch that owns this video
-          foreignPipAllowed = false;
-        }
-      }
-
-      const sameBatch = inCourse && isSameBatchAsVideo();
-
-      if (sameBatch) {
-        // Own batch: allow normal top docking & normal scroll-to-PiP
-        if (p.classList.contains("vfb-force-pip")) {
-          p.classList.remove("vfb-force-pip");
-          if ((window.scrollY || 0) < 120) {
-            p.classList.remove(MINI_CLS, "mini", "vfb-pip-active");
-          }
-        }
+      if ((window.scrollY || 0) < 120) p.classList.remove(MINI_CLS, "mini");
+    } else {
+      if (foreignPipAllowed && !closedByUser) {
         p.classList.remove("vfb-foreign-hidden");
+        p.classList.add("vfb-force-pip", MINI_CLS);
       } else {
-        // Home screen OR a DIFFERENT batch
-        if (foreignPipAllowed && getPlayIntent() !== "closed") {
-          p.classList.remove("vfb-foreign-hidden");
-          if (!p.classList.contains("vfb-force-pip")) p.classList.add("vfb-force-pip");
-          if (!p.classList.contains(MINI_CLS)) p.classList.add(MINI_CLS);
-          if (!p.classList.contains("vfb-pip-active")) p.classList.add("vfb-pip-active");
-        } else {
-          // Video was paused or cut before leaving its batch -> stay completely hidden on other batch/Home
-          p.classList.remove("vfb-force-pip", MINI_CLS, "mini", "vfb-pip-active");
-          p.classList.add("vfb-foreign-hidden");
-          const v = getVideoEl();
-          if (v && !v.paused) { try { v.pause(); } catch(e) {} }
-        }
+        p.classList.remove("vfb-force-pip", MINI_CLS, "mini");
+        p.classList.add("vfb-foreign-hidden");
+        stopMedia(false);
       }
-    } finally {
-      syncingPlayer = false;
     }
   }
 
-  /* =====================================================================
-   * PART C: STRICT 1-STEP BACK NAVIGATION (NEVER 2 STEPS!)
-   * ===================================================================== */
+  // 5. Attach PiP Cross X button ONCE on DOMContentLoaded
+  function setupPipCrossOnce() {
+    const p = getPlayerEl();
+    if (!p) return;
+    const btns = p.querySelectorAll("button");
+    let origClose = null;
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      if (b.id === "vfb-pip-x-btn") continue;
+      const txt = (b.textContent || "").trim().toLowerCase();
+      if (txt === "close" || txt === "× close" || txt === "✕ close") {
+        b.classList.add("vfb-orig-close-btn");
+        origClose = b;
+        break;
+      }
+    }
+    if (document.getElementById("vfb-pip-x-btn")) return;
+    const xBtn = document.createElement("button");
+    xBtn.id = "vfb-pip-x-btn";
+    xBtn.type = "button";
+    xBtn.setAttribute("aria-label", "Close mini player");
+    xBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+    xBtn.addEventListener("pointerdown", function(ev) { ev.stopPropagation(); }, true);
+    xBtn.addEventListener("click", function(ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      lockClose();
+      if (origClose) { try { origClose.click(); } catch(e) {} }
+    });
+    p.appendChild(xBtn);
+  }
+
+  // 6. Hide Continue Learning ONCE (zero MutationObservers)
+  function hideContinueOnce() {
+    const heads = document.querySelectorAll("h1, h2, h3, h4, .sec-title, .sh, .section-title");
+    for (let i = 0; i < heads.length; i++) {
+      const el = heads[i];
+      if (/^continue\s+learning$/i.test((el.textContent || "").trim())) {
+        el.setAttribute("data-vfb-hide-continue", "1");
+        if (el.nextElementSibling && !el.nextElementSibling.querySelector("#batch-grid")) {
+          el.nextElementSibling.setAttribute("data-vfb-hide-continue", "1");
+        }
+        const par = el.parentElement;
+        if (par && par !== document.body && !par.querySelector("#batch-grid") && par.children.length <= 3) {
+          par.setAttribute("data-vfb-hide-continue", "1");
+        }
+      }
+    }
+  }
+
+  // 7. Strict 1-Step Back Navigation (PDF -> Topic -> Chapters -> Home)
   const SCROLL_MEM = { homeY: 0, chaptersY: 0, topicY: 0 };
   let backLockUntil = 0;
-  let restoringBackScroll = false;
-  let userTouched = false;
-
-  ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function(ev) {
-    window.addEventListener(ev, function() { userTouched = true; }, { passive: true, capture: true });
-  });
-
-  function restoreScrollY(y) {
-    const target = Math.max(0, Number(y) || 0);
-    userTouched = false;
-    restoringBackScroll = true;
-    const t0 = Date.now();
-    function step() {
-      if (userTouched) { restoringBackScroll = false; return; }
-      try { REAL_SCROLL_TO({ top: target, left: 0, behavior: "instant" }); }
-      catch(e) { REAL_SCROLL_TO(0, target); }
-      if (Date.now() - t0 < 520) {
-        setTimeout(function() { requestAnimationFrame(step); }, 35);
-      } else {
-        restoringBackScroll = false;
-      }
-    }
-    step();
-  }
 
   function getPdfModal() {
-    const cands = Array.from(document.querySelectorAll("[id*='pdf'], .pdf-modal, .modal"));
-    return cands.find(el => isVis(el) && /pdf\s*notes|save/i.test(el.textContent || "") && el.querySelector("canvas, iframe, button")) || null;
+    const list = document.querySelectorAll("[id*='pdf'], .pdf-modal");
+    for (let i = 0; i < list.length; i++) {
+      if (isVis(list[i])) return list[i];
+    }
+    return null;
   }
-
   function getCurTopicName() {
-    const ct = gRead(() => (typeof curTopic !== "undefined" ? curTopic : ""));
+    const ct = gRead(function() { return typeof curTopic !== "undefined" ? curTopic : ""; });
     return (typeof ct === "string" && ct.trim()) ? ct.trim() : "";
   }
-
   function getChapterBackBtn() {
-    const roots = [document.getElementById("course-list"), document.getElementById("course-head"), document.getElementById("view-course"), document.body].filter(Boolean);
-    for (let i = 0; i < roots.length; i++) {
-      const btns = roots[i].querySelectorAll("button");
-      for (let j = 0; j < btns.length; j++) {
-        const b = btns[j];
-        if (isVis(b) && /(?:all\s*(?:chapters|topics)|back\s*to\s*(?:chapters|topics)|[‹←]\s*(?:chapters|topics))/i.test((b.textContent || "").trim())) {
-          return b;
-        }
+    const cl = document.getElementById("course-list") || document.body;
+    const btns = cl.querySelectorAll("button");
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      if (isVis(b) && /(?:all\s*(?:chapters|topics)|back\s*to\s*(?:chapters|topics)|[‹←]\s*(?:chapters|topics))/i.test((b.textContent || "").trim())) {
+        return b;
       }
     }
     return null;
   }
-
   function getCourseBackBtn() {
     const ct = document.getElementById("course-title");
     if (ct) {
@@ -342,288 +468,240 @@
     }
     return document.querySelector("#back-btn, #btn-back, #course-back, .back-btn");
   }
-
-  function isTopicOpen() {
-    return isCourseOpen() && (!!getCurTopicName() || !!getChapterBackBtn());
-  }
-
+  function isTopicOpen() { return isCourseOpen() && (!!getCurTopicName() || !!getChapterBackBtn()); }
   function getDepth() {
     if (getPdfModal()) return 3;
     if (isTopicOpen()) return 2;
     if (isCourseOpen()) return 1;
     return 0;
   }
-
   function armBackTrap() {
-    if (!location.protocol.startsWith("http")) return;
+    if (!location.protocol.startsWith("http") || getDepth() < 1) return;
     try {
-      const baseUrl = location.pathname + location.search;
+      const u = location.pathname + location.search;
       if (!history.state || !history.state.vfbTrap) {
-        if (!history.state || !history.state.vfbBase) {
-          history.replaceState({ vfbBase: true }, "", baseUrl);
-        }
-        history.pushState({ vfbTrap: true, ts: Date.now() }, "", baseUrl);
+        if (!history.state || !history.state.vfbBase) history.replaceState({ vfbBase: true }, "", u);
+        history.pushState({ vfbTrap: true }, "", u);
       }
     } catch(e) {}
   }
-
-  function syncBackTrap() {
-    if (getDepth() >= 1) armBackTrap();
-  }
-
-  function exitTopicToChaptersOnly() {
-    const chBtn = getChapterBackBtn();
-    if (chBtn) {
-      chBtn.click();
-    } else {
-      let done = false;
-      try {
-        if (typeof curTopic !== "undefined") {
-          curTopic = null;
-          const fn = gRead(() =>
-            (typeof renderCourse === "function" && renderCourse) ||
-            (typeof renderCourseList === "function" && renderCourseList) ||
-            (typeof renderTopics === "function" && renderTopics) ||
-            null
-          );
-          if (fn) { fn(); done = true; }
-        }
-      } catch(e) {}
-      if (!done) {
-        const cb = getCourseBackBtn();
-        if (cb) cb.click();
-      }
-    }
+  function restoreY(y) {
+    const t = Math.max(0, Number(y) || 0);
     setTimeout(function() {
-      syncPlayerBatchScope(false);
-      restoreScrollY(SCROLL_MEM.chaptersY);
-      syncBackTrap();
-    }, 35);
+      try { REAL_SCROLL_TO({ top: t, left: 0, behavior: "instant" }); }
+      catch(e) { REAL_SCROLL_TO(0, t); }
+    }, 40);
   }
 
-  function exitChaptersToHomeOnly() {
-    let done = false;
-    const fnShow = gRead(() => (typeof showScreen === "function" ? showScreen : null));
-    if (fnShow) {
-      try { fnShow("home"); done = true; } catch(e) {}
-    }
-    if (!done) {
-      const cb = getCourseBackBtn();
-      if (cb) cb.click();
-    }
-    setTimeout(function() {
-      syncPlayerBatchScope(true);
-      restoreScrollY(SCROLL_MEM.homeY);
-    }, 35);
-  }
-
-  function performExactlyOneBackStep() {
+  function performOneBackStep() {
     const now = Date.now();
-    if (now < backLockUntil) return true;
+    if (now < backLockUntil) return;
     backLockUntil = now + 380;
 
     const d = getDepth();
     if (d === 3) {
       const pm = getPdfModal();
       if (pm) {
-        const closeBtn = pm.querySelector("button[id*='close'], .close, [aria-label*='Close']") ||
-          Array.from(pm.querySelectorAll("button")).find(b => /^[✕×x]$/i.test((b.textContent || "").trim()));
-        if (closeBtn) closeBtn.click();
+        const cb = pm.querySelector("button[id*='close'], .close, [aria-label*='Close']") ||
+          Array.from(pm.querySelectorAll("button")).find(function(b) { return /^[✕×x]$/i.test((b.textContent || "").trim()); });
+        if (cb) cb.click();
         else pm.style.display = "none";
       }
       setTimeout(function() {
-        syncBackTrap();
-        restoreScrollY(isTopicOpen() ? SCROLL_MEM.topicY : SCROLL_MEM.chaptersY);
-      }, 35);
-      return true;
-    }
-
-    if (d === 2) {
-      exitTopicToChaptersOnly();
-      return true;
-    }
-
-    if (d === 1) {
-      exitChaptersToHomeOnly();
-      return true;
-    }
-
-    return false;
-  }
-
-  // Capture-phase listeners registered in <head> BEFORE original app scripts!
-  window.addEventListener("popstate", function(ev) {
-    if (Date.now() < backLockUntil) {
-      ev.stopImmediatePropagation();
+        armBackTrap();
+        restoreY(isTopicOpen() ? SCROLL_MEM.topicY : SCROLL_MEM.chaptersY);
+      }, 30);
       return;
     }
+    if (d === 2) {
+      const chBtn = getChapterBackBtn();
+      if (chBtn) {
+        chBtn.click();
+      } else {
+        try {
+          if (typeof curTopic !== "undefined") curTopic = null;
+          const fn = gRead(function() {
+            return (typeof renderCourse === "function" && renderCourse) ||
+              (typeof renderCourseList === "function" && renderCourseList) || null;
+          });
+          if (fn) fn();
+        } catch(e) {}
+      }
+      setTimeout(function() {
+        armBackTrap();
+        restoreY(SCROLL_MEM.chaptersY);
+      }, 40);
+      return;
+    }
+    if (d === 1) {
+      const fnShow = gRead(function() { return typeof showScreen === "function" ? showScreen : null; });
+      if (fnShow) {
+        try { fnShow("home"); } catch(e) {}
+      } else {
+        const cb = getCourseBackBtn();
+        if (cb) cb.click();
+      }
+      setTimeout(function() {
+        syncPlayerScope(true);
+        hideContinueOnce();
+        restoreY(SCROLL_MEM.homeY);
+      }, 40);
+    }
+  }
+
+  window.addEventListener("popstate", function(ev) {
+    if (Date.now() < backLockUntil) { ev.stopImmediatePropagation(); return; }
     if (getDepth() >= 1) {
       ev.stopImmediatePropagation();
-      performExactlyOneBackStep();
+      performOneBackStep();
     }
   }, true);
 
   window.addEventListener("hashchange", function(ev) {
-    if (Date.now() < backLockUntil + 120) {
-      ev.stopImmediatePropagation();
-    }
+    if (Date.now() < backLockUntil + 120) ev.stopImmediatePropagation();
   }, true);
 
-  // Track scroll positions per level
+  let scrollRaf = 0;
   window.addEventListener("scroll", function() {
-    if (restoringBackScroll) return;
-    const y = Math.round(window.scrollY || 0);
-    const d = getDepth();
-    if (d === 0) SCROLL_MEM.homeY = y;
-    else if (d === 1) SCROLL_MEM.chaptersY = y;
-    else if (d === 2) SCROLL_MEM.topicY = y;
-    syncPlayerBatchScope(false);
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function() {
+      scrollRaf = 0;
+      const y = Math.round(window.scrollY || 0);
+      const d = getDepth();
+      if (d === 0) SCROLL_MEM.homeY = y;
+      else if (d === 1) SCROLL_MEM.chaptersY = y;
+      else if (d === 2) SCROLL_MEM.topicY = y;
+    });
   }, { passive: true });
 
-  // Capture user interactions for batch tracking, lecture ownership & strict 1-step on-screen Back
+  // Track video taps & user intent on clicks
+  document.addEventListener("pointerdown", function(ev) {
+    if (!ev.isTrusted) return;
+    if (ev.target && ev.target.tagName === "VIDEO") {
+      const p = ev.target.closest ? ev.target.closest("#player, .player") : null;
+      if (!p || (!p.classList.contains(MINI_CLS) && !p.classList.contains("mini") && !p.classList.contains("vfb-force-pip"))) {
+        lastVideoTapTs = Date.now();
+      }
+    }
+  }, { passive: true, capture: true });
+
   document.addEventListener("click", function(ev) {
     if (!ev.isTrusted) return;
     const t = ev.target;
     if (!t || !t.closest) return;
-
-    // 1. Close / PiP X button -> clear playing batch ownership completely
     const btn = t.closest("button");
+
+    // 1. Close / PiP X button -> HARD STOP
     if (btn) {
       const btxt = (btn.textContent || "").trim().toLowerCase();
       if (btn.id === "vfb-pip-x-btn" || btn.classList.contains("vfb-orig-close-btn") || btxt === "close" || btxt === "× close" || btxt === "✕ close") {
-        clearPlayingBatch();
+        lockClose();
         return;
       }
     }
 
-    // 2. If user taps floating foreign PiP body (not its buttons), block accidental expand into foreign batch header!
-    const pipEl = t.closest("#player.vfb-force-pip, .player.vfb-force-pip");
-    if (pipEl && !t.closest("button, a, input, select")) {
+    // 2. Block tapping foreign PiP body from docking into foreign batch header
+    const fPip = t.closest("#player.vfb-force-pip, .player.vfb-force-pip");
+    if (fPip && !t.closest("button, a, input, select")) {
       ev.stopPropagation();
       return;
     }
 
-    // 3. On-screen header `<` back button -> enforce strictly 1 step!
+    // 3. Header `<` back button -> strictly 1 step
     const cBack = getCourseBackBtn();
     if (cBack && (t === cBack || cBack.contains(t))) {
       ev.preventDefault();
       ev.stopPropagation();
       ev.stopImmediatePropagation();
-      performExactlyOneBackStep();
+      performOneBackStep();
       return;
     }
 
-    // 4. On-screen "All Chapters" button inside topic -> enforce cooldown so no double-back
-    const chBack = getChapterBackBtn();
-    if (chBack && (t === chBack || chBack.contains(t))) {
-      backLockUntil = Date.now() + 380;
-      setTimeout(function() {
-        syncPlayerBatchScope(false);
-        restoreScrollY(SCROLL_MEM.chaptersY);
-        syncBackTrap();
-      }, 45);
+    // 4. Inside player buttons (Play/Pause/Next/Prev/Reload)
+    const pEl = t.closest("#player, .player");
+    if (pEl && btn) {
+      const txt = (btn.textContent || "").trim().toLowerCase();
+      const idCls = ((btn.id || "") + " " + (btn.className || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
+      if (/^(?:‹\s*prev|prev|next\s*›|next|↻\s*reload|reload)$/i.test(txt)) {
+        unlockPlay();
+        return;
+      }
+      if (!/server|fullscreen|audio|download|share|mark|complete|speed|quality/.test(txt + " " + idCls)) {
+        if (/play|pause|toggle/.test(idCls) || txt === "" || txt === "▶" || txt === "⏸" || txt === "►") {
+          const v = pEl.querySelector("video");
+          if (v && !v.paused) { lastPauseBtnTs = Date.now(); lockPause(); }
+          else unlockPlay();
+          return;
+        }
+      }
       return;
     }
 
-    // 5. Clicking a batch card on Home -> capture target batch ID BEFORE openBatch renders (0ms flicker!)
+    // 5. Clicking a batch card on Home
     if (!isCourseOpen()) {
       const card = t.closest("button.bcard, [data-bid], [data-id], [data-batch]");
       if (card && !t.closest("header, nav, input")) {
         SCROLL_MEM.homeY = Math.round(window.scrollY || 0);
-        const bid = card.getAttribute("data-bid") || card.getAttribute("data-id") || card.getAttribute("data-batch") || "";
+        currentBatchId = card.getAttribute("data-bid") || card.getAttribute("data-id") || card.getAttribute("data-batch") || "";
         const hEl = card.querySelector("h2, h3, h4, .title, .bname, .b-title");
-        currentBatchId = bid;
         currentBatchTitle = hEl ? (hEl.textContent || "").trim() : "";
-
-        // Immediately apply PiP or Hide before the new batch screen shows!
-        if (hasActivePlayer() && playingBatchId && bid && String(bid) !== String(playingBatchId)) {
-          foreignPipAllowed = isVideoActivelyPlaying();
-          const p = getPlayerEl();
-          if (p) {
-            if (foreignPipAllowed && getPlayIntent() !== "closed") {
-              p.classList.remove("vfb-foreign-hidden");
-              p.classList.add("vfb-force-pip", MINI_CLS, "vfb-pip-active");
-            } else {
-              p.classList.remove("vfb-force-pip", MINI_CLS, "mini", "vfb-pip-active");
-              p.classList.add("vfb-foreign-hidden");
-            }
-          }
-          lastScopeKey = "batch:" + bid;
-        } else if (hasActivePlayer() && playingBatchId && bid && String(bid) === String(playingBatchId)) {
-          foreignPipAllowed = false;
-          const p = getPlayerEl();
-          if (p) p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
-          lastScopeKey = "batch:" + bid;
-        }
-
         setTimeout(function() {
-          syncBackTrap();
-          syncPlayerBatchScope(true);
+          armBackTrap();
+          syncPlayerScope(true);
         }, 60);
         return;
       }
+      return;
     }
 
-    // 6. Clicking a lecture inside #course-list -> assign player ownership to CURRENT batch!
+    // 6. Clicking lecture or chapter inside #course-list
     const cl = t.closest("#course-list");
-    if (cl && isCourseOpen()) {
+    if (cl) {
+      if (btn && /pdf|notes|download|save|mark|complete|star|★|☆|all\s*chapters|chapters|topics/i.test((btn.textContent || "").trim())) {
+        if (/all\s*chapters|chapters|topics/i.test((btn.textContent || "").trim())) {
+          backLockUntil = Date.now() + 380;
+          setTimeout(function() { armBackTrap(); restoreY(SCROLL_MEM.chaptersY); }, 45);
+        }
+        return;
+      }
       const lecEl = t.closest("[data-key], [data-play], [onclick*='playLecture'], .lec, .lrow, .lec-row, .lcard");
       if (lecEl && !lecEl.hasAttribute("data-topic")) {
-        if (!btn || !/pdf|notes|download|save|mark|complete|star|★|☆|all\s*chapters/i.test((btn.textContent || "").trim())) {
-          capturePlayingBatchFromCurrent();
-          const p = getPlayerEl();
-          if (p) p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
-          setTimeout(function() { syncPlayerBatchScope(false); }, 80);
-          return;
-        }
+        unlockPlay();
+        const live = getLiveBatchInfo();
+        playingBatchId = live.id || currentBatchId;
+        playingBatchTitle = live.title || currentBatchTitle;
+        foreignPipAllowed = false;
+        const p = getPlayerEl();
+        if (p) p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
+        return;
       }
-      // Clicking a chapter card -> save chaptersY & arm back trap
       if (!isTopicOpen()) {
         SCROLL_MEM.chaptersY = Math.round(window.scrollY || 0);
-        setTimeout(syncBackTrap, 80);
+        setTimeout(armBackTrap, 70);
       }
     }
   }, true);
 
-  // Boot observers once DOM is ready
-  function boot() {
-    hideContinueLearning();
-    syncPlayerBatchScope(false);
-    syncBackTrap();
-
-    const p = getPlayerEl();
-    if (p) {
-      new MutationObserver(function() {
-        syncPlayerBatchScope(false);
-      }).observe(p, { attributes: true, attributeFilter: ["class", "style"] });
-    }
-
-    let domTimer = null;
-    new MutationObserver(function() {
-      if (domTimer) return;
-      domTimer = setTimeout(function() {
-        domTimer = null;
-        hideContinueLearning();
-        syncPlayerBatchScope(false);
-        syncBackTrap();
-      }, 60);
-    }).observe(document.body || document.documentElement, { childList: true, subtree: true });
-
-    // Re-sync whenever video plays/pauses
-    document.addEventListener("playing", function() {
-      if (isCourseOpen() && !playingBatchId) capturePlayingBatchFromCurrent();
-      syncPlayerBatchScope(false);
-    }, true);
+  function bootOnce() {
+    wrapHlsOnce();
+    setupPipCrossOnce();
+    hideContinueOnce();
+    tagWaModalOnce();
+    // Lightweight one-shot checks after initial async render finishes (NO MutationObservers!)
+    setTimeout(function() { hideContinueOnce(); tagWaModalOnce(); }, 450);
+    setTimeout(function() { hideContinueOnce(); tagWaModalOnce(); }, 1500);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", bootOnce);
   } else {
-    boot();
+    bootOnce();
   }
 })();
 </script>
-<!-- VFB_BATCH_PIP_BACK_END -->
+<!-- VFB_CLEAN_CTRL_END -->
+
+  <link rel="preload" href="/api/batches" as="fetch" crossorigin>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -951,6 +1029,7 @@ img{display:block;max-width:100%}
   /* ===== 1. ON-SCREEN ERROR / STALL DIAGNOSTIC (Hidden unless error occurs) ===== */
   const DIAG_ERRS = [];
   function showDiag(){return;}
+  function __vfbDiagOff(msg){return;}
   function __vfbDiagOff(msg){
     DIAG_ERRS.push(String(msg));
     try {
@@ -980,7 +1059,7 @@ img{display:block;max-width:100%}
   const IS_LOCAL_SERVER = (location.protocol === "http:" || location.protocol === "https:");
   const IS_STANDALONE = !IS_LOCAL_SERVER;
 
-  if (IS_LOCAL_SERVER && "serviceWorker" in navigator) {
+  if (false && "serviceWorker" in navigator) {
     try {
       navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister().catch(() => {}))).catch(() => {});
     } catch(e) {}
@@ -2189,6 +2268,7 @@ img{display:block;max-width:100%}
   }
 
   function pushStep(stateObj, hashTag) {
+    if (window.__vfbCleanCtrl) return;
     if (window.__vfbStrictBackActive) return;
     try {
       if (location.protocol.startsWith("http")) history.pushState(stateObj, "", hashTag);
@@ -2413,6 +2493,7 @@ img{display:block;max-width:100%}
   }
 
   function handleBackStep(ev) {
+    if (window.__vfbCleanCtrl) return;
     if (window.__vfbStrictBackActive) return;
     if (handlingBack || restoring) return;
 
@@ -2486,6 +2567,7 @@ img{display:block;max-width:100%}
   }
 
   function restoreOnLoad() {
+    if (window.__vfbCleanCtrl) return;
     const st = loadNav();
     if (!st) return;
 
@@ -2802,887 +2884,11 @@ img{display:block;max-width:100%}
 </script>
 <!-- VFB_THUMB_VEER_END -->
 
-<!-- VFB_WA_ONCE_START -->
-<script>
-(function(){
-  const WA_FLAG = "vfb_wa_popup_once_v1";
 
-  function isWaSeen() {
-    try { if (localStorage.getItem(WA_FLAG) === "1") return true; } catch(e) {}
-    try { if (sessionStorage.getItem(WA_FLAG) === "1") return true; } catch(e) {}
-    try { if ((window.name || "").includes(WA_FLAG + "=1")) return true; } catch(e) {}
-    try { if ((document.cookie || "").includes(WA_FLAG + "=1")) return true; } catch(e) {}
-    return false;
-  }
 
-  function markWaSeen() {
-    try { localStorage.setItem(WA_FLAG, "1"); } catch(e) {}
-    try { sessionStorage.setItem(WA_FLAG, "1"); } catch(e) {}
-    try {
-      if (!(window.name || "").includes(WA_FLAG + "=1")) {
-        window.name = ((window.name || "") + " " + WA_FLAG + "=1").trim();
-      }
-    } catch(e) {}
-    try { document.cookie = WA_FLAG + "=1; max-age=31536000; path=/"; } catch(e) {}
-  }
 
-  function isOpeningHomeScreen() {
-    try {
-      const raw = sessionStorage.getItem("vfb_exact_state_v5") || localStorage.getItem("vfb_exact_state_v5");
-      if (raw) {
-        const st = JSON.parse(raw);
-        if (st && (st.view === "chapters" || st.view === "topic" || st.playerOpen)) return false;
-      }
-    } catch(e) {}
-    const ct = document.getElementById("course-title");
-    if (ct && !ct.hidden && getComputedStyle(ct).display !== "none" && ct.offsetParent !== null) return false;
-    return true;
-  }
 
-  function findWaModal() {
-    const byId = document.getElementById("wa-modal") || document.getElementById("whatsapp-modal") || document.getElementById("join-modal");
-    if (byId) return byId;
-    const all = document.querySelectorAll("div, section, dialog");
-    for (let i = 0; i < all.length; i++) {
-      const el = all[i];
-      const txt = el.textContent || "";
-      if (txt.includes("Join our WhatsApp Channel") && txt.includes("Maybe later")) {
-        let box = el;
-        while (box.parentElement && box.parentElement !== document.body) {
-          const p = box.parentElement;
-          const st = getComputedStyle(p);
-          if (st.position === "fixed" || p.classList.contains("modal") || /modal|overlay|backdrop|popup/i.test((p.id || "") + " " + (p.className || ""))) {
-            box = p;
-            break;
-          }
-          box = p;
-        }
-        return box;
-      }
-    }
-    return null;
-  }
-
-  function hideWaModal(modal) {
-    if (!modal) return;
-    modal.hidden = true;
-    modal.style.setProperty("display", "none", "important");
-    modal.classList.remove("on", "open", "show", "active");
-    if (document.body && document.body.style.overflow === "hidden") {
-      document.body.style.overflow = "";
-    }
-  }
-
-  let allowedInitialShow = false;
-  let initialShowConsumed = false;
-
-  function enforceWaPolicy() {
-    const modal = findWaModal();
-    if (!modal) return;
-
-    if (!modal.dataset.vfbWaBound) {
-      modal.dataset.vfbWaBound = "1";
-      modal.addEventListener("click", function(ev) {
-        const t = ev.target;
-        if (t === modal || (t && t.closest && t.closest("button, a"))) {
-          markWaSeen();
-          hideWaModal(modal);
-        }
-      }, true);
-    }
-
-    const st = getComputedStyle(modal);
-    const isShowing = !modal.hidden && st.display !== "none" && st.visibility !== "hidden";
-
-    if (isShowing) {
-      if (!isWaSeen() && isOpeningHomeScreen() && !initialShowConsumed) {
-        allowedInitialShow = true;
-        initialShowConsumed = true;
-        markWaSeen();
-      } else if (!allowedInitialShow) {
-        hideWaModal(modal);
-      }
-    }
-  }
-
-  function bootWaGuard() {
-    if (isWaSeen() || !isOpeningHomeScreen()) {
-      markWaSeen();
-      hideWaModal(findWaModal());
-    }
-    enforceWaPolicy();
-    const obs = new MutationObserver(enforceWaPolicy);
-    obs.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["style", "class", "hidden"]
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootWaGuard);
-  } else {
-    bootWaGuard();
-  }
-})();
-</script>
-<!-- VFB_WA_ONCE_END -->
-
-
-<!-- VFB_ULTRA_TURBO_START -->
-<style>
-  html, body { scroll-behavior: auto !important; }
-  .bcard, #course-list > * {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 190px;
-  }
-  .bcard, button, a { touch-action: manipulation; }
-</style>
-<script>
-(function(){
-  const IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
-  const BASE_DIR = IS_HTTP ? location.pathname.replace(/\/[^\/]*$/, "") : "";
-  let USE_PHP_BRIDGE = false;
-  let SERVER_ENGINE = "unknown";
-  const BATCH_MEM_PREFETCH = new Map();
-
-  function rewriteApiForBridge(u) {
-    if (!USE_PHP_BRIDGE || typeof u !== "string") return u;
-    if (u.startsWith("/api/")) {
-      return BASE_DIR + "/api_proxy.php?__p=" + encodeURIComponent(u);
-    }
-    if (u.startsWith(location.origin + "/api/")) {
-      return BASE_DIR + "/api_proxy.php?__p=" + encodeURIComponent(u.slice(location.origin.length));
-    }
-    return u;
-  }
-  window.__vfbRewriteApi = rewriteApiForBridge;
-
-  if (IS_HTTP) {
-    const nativeFetch = window.fetch.bind(window);
-    const pingUrl = USE_PHP_BRIDGE ? (BASE_DIR + "/api_proxy.php?__p=/api/ping") : "/api/ping";
-    nativeFetch(pingUrl, { cache: "no-store" })
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(j => {
-        if (j && j.ok) SERVER_ENGINE = j.engine || "http";
-        else USE_PHP_BRIDGE = false;
-      })
-      .catch(() => {
-        USE_PHP_BRIDGE = false;
-        SERVER_ENGINE = "apache-php-v2";
-      });
-
-    window.fetch = function(input, init) {
-      let url = typeof input === "string" ? input : (input && input.url ? input.url : "");
-      if (url && /^\/api\/batches\/[^\/]+\/classes$/.test(url) && BATCH_MEM_PREFETCH.has(url)) {
-        const cachedText = BATCH_MEM_PREFETCH.get(url);
-        return Promise.resolve(new Response(cachedText, {
-          status: 200,
-          headers: { "Content-Type": "application/json; charset=utf-8" }
-        }));
-      }
-      const mapped = rewriteApiForBridge(url);
-      if (mapped !== url) {
-        if (typeof input === "string") return nativeFetch(mapped, init);
-        try { return nativeFetch(new Request(mapped, input), init); } catch(e) {}
-      }
-      return nativeFetch(input, init);
-    };
-
-    const origOpen = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function(method, url) {
-      const args = Array.prototype.slice.call(arguments);
-      if (typeof url === "string") args[1] = rewriteApiForBridge(url);
-      return origOpen.apply(this, args);
-    };
-
-    try {
-      const desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
-      if (desc && desc.set) {
-        Object.defineProperty(HTMLMediaElement.prototype, "src", {
-          configurable: true,
-          get: desc.get,
-          set: function(v) { return desc.set.call(this, rewriteApiForBridge(v)); }
-        });
-      }
-    } catch(e) {}
-  }
-
-  // Sub-second HLS.js config + AWebServer client-triggered lookahead
-  function installHlsTurbo() {
-    if (!window.Hls || window.Hls.__vfbHyper2) return;
-    const OrigHls = window.Hls;
-    try {
-      window.Hls = new Proxy(OrigHls, {
-        construct(target, args, newTarget) {
-          const userCfg = (args && args[0] && typeof args[0] === "object") ? args[0] : {};
-          const turboCfg = Object.assign({}, userCfg, {
-            enableWorker: true,
-            lowLatencyMode: false,
-            startLevel: 0,
-            startFragPrefetch: true,
-            testBandwidth: false,
-            abrEwmaDefaultEstimate: 2500000,
-            maxBufferLength: 25,
-            maxMaxBufferLength: 55,
-            backBufferLength: 15,
-            maxBufferHole: 0.4,
-            nudgeOffset: 0.1,
-            nudgeMaxRetry: 5,
-            manifestLoadingTimeOut: 7000,
-            manifestLoadingMaxRetry: 3,
-            levelLoadingTimeOut: 7000,
-            levelLoadingMaxRetry: 3,
-            fragLoadingTimeOut: 11000,
-            fragLoadingMaxRetry: 4
-          });
-          const inst = Reflect.construct(target, [turboCfg], newTarget);
-
-          // For AWebServer (PHP), trigger non-blocking lookahead for next 3 segments on fragment load
-          if (IS_HTTP && inst && inst.on && OrigHls.Events) {
-            const warmedPhpSegs = new Set();
-            inst.on(OrigHls.Events.FRAG_LOADED, function(_, data) {
-              if (!SERVER_ENGINE.includes("php") || !data || !data.frag) return;
-              try {
-                const lvl = inst.levels && inst.levels[data.frag.level];
-                const frags = lvl && lvl.details && lvl.details.fragments;
-                if (!Array.isArray(frags)) return;
-                const sn = data.frag.sn;
-                const nextUrls = [];
-                for (let i = 0; i < frags.length; i++) {
-                  if (frags[i].sn > sn && frags[i].sn <= sn + 3) {
-                    const u = frags[i].url || "";
-                    const parsed = new URL(u, location.origin);
-                    const realU = parsed.searchParams.get("u") || u;
-                    if (realU && !warmedPhpSegs.has(realU)) {
-                      warmedPhpSegs.add(realU);
-                      nextUrls.push(realU);
-                    }
-                  }
-                }
-                if (nextUrls.length) {
-                  window.fetch("/api/warm-segs?u=" + encodeURIComponent(nextUrls.join("|")), { keepalive: true }).catch(() => {});
-                }
-              } catch(e) {}
-            });
-          }
-          return inst;
-        }
-      });
-      window.Hls.__vfbHyper2 = true;
-    } catch(e) {}
-  }
-  installHlsTurbo();
-  document.addEventListener("DOMContentLoaded", installHlsTurbo);
-
-  // ===== SMART MULTI-STAGE PRE-WARMER =====
-  const warmedBatches = new Set();
-  const warmedStreams = new Set();
-
-  function extractToken(link) {
-    if (!link || !link.includes("t=")) return "";
-    try {
-      return new URL(link, location.origin).searchParams.get("t") || "";
-    } catch(e) { return ""; }
-  }
-
-  function warmTokensBatch(tokens) {
-    if (!IS_HTTP || !Array.isArray(tokens) || !tokens.length) return;
-    const fresh = [];
-    for (let i = 0; i < tokens.length; i++) {
-      const tk = tokens[i];
-      if (tk && !warmedStreams.has(tk)) {
-        warmedStreams.add(tk);
-        fresh.push(tk);
-      }
-      if (fresh.length >= 5) break;
-    }
-    if (!fresh.length) return;
-    const ep = fresh.length === 1
-      ? "/api/warm?t=" + encodeURIComponent(fresh[0])
-      : "/api/warm-batch?t=" + encodeURIComponent(fresh.join(","));
-    window.fetch(ep, { keepalive: true }).catch(() => {});
-  }
-
-  function prefetchBatchClasses(bid) {
-    if (!IS_HTTP || !bid || warmedBatches.has(bid)) return;
-    warmedBatches.add(bid);
-    const apiPath = "/api/batches/" + encodeURIComponent(bid) + "/classes";
-    window.fetch(apiPath)
-      .then(r => r.ok ? r.text() : null)
-      .then(txt => { if (txt && txt.length > 10) BATCH_MEM_PREFETCH.set(apiPath, txt); })
-      .catch(() => {});
-  }
-
-  function getLectureByKey(key) {
-    try {
-      const cb = (typeof curBatch !== "undefined") ? curBatch : null;
-      if (!cb || !Array.isArray(cb.flatLectures)) return null;
-      return cb.flatLectures.find(l => l.key === key) || null;
-    } catch(e) { return null; }
-  }
-
-  function extractKeyFromEl(el) {
-    if (!el) return "";
-    const k = el.getAttribute("data-key") || el.getAttribute("data-play");
-    if (k) return k;
-    const oc = el.getAttribute("onclick") || "";
-    const m = oc.match(/playLecture\(['"]([^'"]+)['"]\)/);
-    return m ? m[1] : "";
-  }
-
-  function warmVisibleLectures() {
-    if (!IS_HTTP) return;
-    const cl = document.getElementById("course-list");
-    if (!cl || cl.offsetParent === null) return;
-    const toks = [];
-    const vh = window.innerHeight || 800;
-    const nodes = cl.querySelectorAll("[data-key], [data-play], [onclick*='playLecture']");
-    for (let i = 0; i < nodes.length && toks.length < 5; i++) {
-      const r = nodes[i].getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 260) continue;
-      const lec = getLectureByKey(extractKeyFromEl(nodes[i]));
-      const tk = lec ? extractToken(lec.classLink) : "";
-      if (tk && !warmedStreams.has(tk)) toks.push(tk);
-    }
-    // Fallback: warm first 4 lectures of currently open topic
-    if (!toks.length) {
-      try {
-        const cb = (typeof curBatch !== "undefined") ? curBatch : null;
-        const ct = (typeof curTopic !== "undefined") ? curTopic : "";
-        if (cb && Array.isArray(cb.flatLectures) && ct) {
-          const list = cb.flatLectures.filter(l => l.topicName === ct && l.classLink);
-          for (let i = 0; i < Math.min(4, list.length); i++) {
-            const tk = extractToken(list[i].classLink);
-            if (tk && !warmedStreams.has(tk)) toks.push(tk);
-          }
-        }
-      } catch(e) {}
-    }
-    if (toks.length) warmTokensBatch(toks);
-  }
-
-  // Next-lecture auto-warmer while current lecture plays
-  let lastWarmedPlayKey = "";
-  function checkNextLectureWarm() {
-    if (!IS_HTTP) return;
-    try {
-      const ps = (typeof playState !== "undefined") ? playState : null;
-      const cb = (typeof curBatch !== "undefined") ? curBatch : null;
-      if (!ps || !ps.key || ps.key === lastWarmedPlayKey || !cb || !Array.isArray(cb.flatLectures)) return;
-      lastWarmedPlayKey = ps.key;
-      const idx = cb.flatLectures.findIndex(l => l.key === ps.key);
-      if (idx >= 0) {
-        const nxtToks = [];
-        for (let j = idx + 1; j <= Math.min(idx + 2, cb.flatLectures.length - 1); j++) {
-          const tk = extractToken(cb.flatLectures[j].classLink);
-          if (tk) nxtToks.push(tk);
-        }
-        if (nxtToks.length) warmTokensBatch(nxtToks);
-      }
-    } catch(e) {}
-  }
-
-  function onEarlyTouch(ev) {
-    const t = ev.target;
-    if (!t || !t.closest) return;
-    const bcard = t.closest("button.bcard[data-bid], [data-bid]");
-    if (bcard) {
-      prefetchBatchClasses(bcard.getAttribute("data-bid"));
-      return;
-    }
-    const lecEl = t.closest("[data-key], [data-play], [onclick*='playLecture']");
-    if (lecEl) {
-      const lec = getLectureByKey(extractKeyFromEl(lecEl));
-      const tk = lec ? extractToken(lec.classLink) : "";
-      if (tk) warmTokensBatch([tk]);
-    }
-  }
-
-  document.addEventListener("pointerdown", onEarlyTouch, { passive: true, capture: true });
-  document.addEventListener("touchstart", onEarlyTouch, { passive: true, capture: true });
-  document.addEventListener("mouseover", onEarlyTouch, { passive: true, capture: true });
-
-  let warmScrollTimer = null;
-  window.addEventListener("scroll", function() {
-    clearTimeout(warmScrollTimer);
-    warmScrollTimer = setTimeout(warmVisibleLectures, 220);
-  }, { passive: true });
-
-  document.addEventListener("DOMContentLoaded", function() {
-    const cl = document.getElementById("course-list");
-    if (cl) {
-      let mutTimer = null;
-      new MutationObserver(function() {
-        clearTimeout(mutTimer);
-        mutTimer = setTimeout(warmVisibleLectures, 120);
-      }).observe(cl, { childList: true, subtree: true });
-    }
-    const v = document.querySelector("video");
-    if (v) {
-      v.preload = "auto";
-      v.addEventListener("playing", checkNextLectureWarm, { passive: true });
-    }
-  });
-})();
-</script>
-<!-- VFB_ULTRA_TURBO_END -->
-
-<!-- VFB_PIP_CLOSE_START -->
-<style>
-  .vfb-pip-active .vfb-orig-close-btn {
-    display: none !important;
-  }
-  #vfb-pip-x-btn {
-    display: none;
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 9999;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    margin: 0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 9px;
-    background: rgba(18, 20, 26, 0.62);
-    color: #ffffff;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-    transition: transform 0.12s ease, background 0.15s ease;
-    touch-action: manipulation;
-  }
-  #vfb-pip-x-btn:active {
-    transform: scale(0.9);
-    background: rgba(18, 20, 26, 0.88);
-  }
-  .vfb-pip-active #vfb-pip-x-btn {
-    display: flex !important;
-  }
-  #vfb-pip-x-btn svg {
-    width: 16px;
-    height: 16px;
-    display: block;
-    pointer-events: none;
-  }
-</style>
-<script>
-(function(){
-  function getPlayerEl() {
-    const byId = document.getElementById("player");
-    if (byId) return byId;
-    const v = document.querySelector("video");
-    return v ? (v.closest(".player, [id*='player']") || v.parentElement) : null;
-  }
-
-  function findOrigCloseBtn(pEl) {
-    if (!pEl) return null;
-    const cached = pEl.querySelector(".vfb-orig-close-btn");
-    if (cached) return cached;
-    const btns = pEl.querySelectorAll("button");
-    for (let i = 0; i < btns.length; i++) {
-      const b = btns[i];
-      if (b.id === "vfb-pip-x-btn") continue;
-      const txt = (b.textContent || "").trim().toLowerCase();
-      if (txt === "close" || txt === "× close" || txt === "✕ close") {
-        b.classList.add("vfb-orig-close-btn");
-        return b;
-      }
-    }
-    for (let i = 0; i < btns.length; i++) {
-      const b = btns[i];
-      if (b.id === "vfb-pip-x-btn") continue;
-      const idCls = ((b.id || "") + " " + (b.className || "")).toLowerCase();
-      if (idCls.includes("close")) {
-        b.classList.add("vfb-orig-close-btn");
-        return b;
-      }
-    }
-    return null;
-  }
-
-  function ensureXBtn(pEl) {
-    let btn = document.getElementById("vfb-pip-x-btn");
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.id = "vfb-pip-x-btn";
-      btn.type = "button";
-      btn.setAttribute("aria-label", "Close mini player");
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
-
-      const stopOnly = function(ev) { ev.stopPropagation(); };
-      btn.addEventListener("pointerdown", stopOnly, true);
-      btn.addEventListener("touchstart", stopOnly, { passive: true, capture: true });
-      btn.addEventListener("click", function(ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        const curP = getPlayerEl();
-        const orig = findOrigCloseBtn(curP);
-        if (orig) {
-          orig.click();
-        } else if (curP) {
-          const v = curP.querySelector("video");
-          if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch(e) {} }
-          curP.classList.remove("on", "mini", "pip", "floating", "vfb-pip-active");
-        }
-      });
-    }
-    if (btn.parentElement !== pEl) {
-      pEl.appendChild(btn);
-    }
-    return btn;
-  }
-
-  function syncPipClose() {
-    const pEl = getPlayerEl();
-    if (!pEl) return;
-    ensureXBtn(pEl);
-    findOrigCloseBtn(pEl);
-
-    const st = getComputedStyle(pEl);
-    const visible = !pEl.hidden && st.display !== "none" && st.visibility !== "hidden";
-    const isMini = visible && (
-      st.position === "fixed" ||
-      pEl.classList.contains("mini") ||
-      pEl.classList.contains("pip") ||
-      pEl.classList.contains("is-mini") ||
-      pEl.classList.contains("floating")
-    );
-    pEl.classList.toggle("vfb-pip-active", isMini);
-  }
-
-  let rafId = 0;
-  function scheduleSync() {
-    if (rafId) return;
-    rafId = requestAnimationFrame(function() {
-      rafId = 0;
-      syncPipClose();
-    });
-  }
-
-  function init() {
-    syncPipClose();
-    const pEl = getPlayerEl();
-    if (pEl) {
-      new MutationObserver(scheduleSync).observe(pEl, {
-        attributes: true,
-        attributeFilter: ["class", "style", "hidden"],
-        childList: true,
-        subtree: true
-      });
-    }
-    window.addEventListener("scroll", scheduleSync, { passive: true });
-    window.addEventListener("resize", scheduleSync, { passive: true });
-    document.addEventListener("click", function() { setTimeout(scheduleSync, 40); }, true);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-})();
-</script>
-<!-- VFB_PIP_CLOSE_END -->
-
-<!-- VFB_PLAY_GUARD_START -->
-<script>
-(function(){
-  const INTENT_KEY = "vfb_play_intent_v1";
-  const NAV_KEYS = ["vfb_exact_state_v6", "vfb_exact_state_v5"];
-
-  let userWantsPlay = false;
-  let closedByUser = false;
-  let lastUnlockTs = 0;
-  let lastVideoTapTs = 0;
-  let lastPauseBtnTs = 0;
-
-  window.__vfbHlsInstances = window.__vfbHlsInstances || [];
-
-  function setIntent(val) {
-    try { sessionStorage.setItem(INTENT_KEY, val); } catch(e) {}
-    try { localStorage.setItem(INTENT_KEY, val); } catch(e) {}
-  }
-
-  function patchSavedNav(patch) {
-    NAV_KEYS.forEach(function(k) {
-      [sessionStorage, localStorage].forEach(function(st) {
-        try {
-          const raw = st.getItem(k);
-          if (!raw) return;
-          const obj = JSON.parse(raw);
-          if (obj && typeof obj === "object") {
-            Object.assign(obj, patch);
-            st.setItem(k, JSON.stringify(obj));
-          }
-        } catch(e) {}
-      });
-    });
-  }
-
-  function destroyAllHls() {
-    const list = window.__vfbHlsInstances || [];
-    while (list.length) {
-      const h = list.pop();
-      try { if (h && h.stopLoad) h.stopLoad(); } catch(e) {}
-      try { if (h && h.detachMedia) h.detachMedia(); } catch(e) {}
-      try { if (h && h.destroy) h.destroy(); } catch(e) {}
-    }
-    try {
-      if (typeof hls !== "undefined" && hls && hls.destroy) {
-        try { hls.stopLoad(); } catch(e) {}
-        try { hls.detachMedia(); } catch(e) {}
-        hls.destroy();
-      }
-    } catch(e) {}
-  }
-
-  function wrapHlsTracker() {
-    if (!window.Hls || window.Hls.__vfbTrackWrapped) return;
-    const Orig = window.Hls;
-    try {
-      window.Hls = new Proxy(Orig, {
-        construct(target, args, newTarget) {
-          const inst = Reflect.construct(target, args, newTarget);
-          window.__vfbHlsInstances.push(inst);
-          if (window.__vfbHlsInstances.length > 6) {
-            window.__vfbHlsInstances.shift();
-          }
-          return inst;
-        }
-      });
-      window.Hls.__vfbTrackWrapped = true;
-    } catch(e) {}
-  }
-  wrapHlsTracker();
-  document.addEventListener("DOMContentLoaded", wrapHlsTracker);
-
-  function stopMediaElements(clearSrc) {
-    document.querySelectorAll("video, audio").forEach(function(m) {
-      try { m.pause(); } catch(e) {}
-      if (clearSrc) {
-        try {
-          m.removeAttribute("src");
-          m.querySelectorAll("source").forEach(function(s) { s.remove(); });
-          m.load();
-        } catch(e) {}
-      }
-    });
-  }
-
-  function unlockPlay() {
-    closedByUser = false;
-    userWantsPlay = true;
-    lastUnlockTs = Date.now();
-    setIntent("play");
-    patchSavedNav({ wasPaused: false });
-  }
-
-  function lockPause() {
-    userWantsPlay = false;
-    setIntent("paused");
-    patchSavedNav({ wasPaused: true });
-    stopMediaElements(false);
-  }
-
-  function lockClose() {
-    userWantsPlay = false;
-    closedByUser = true;
-    setIntent("closed");
-    destroyAllHls();
-    stopMediaElements(true);
-    patchSavedNav({
-      playerOpen: false,
-      wasPaused: true,
-      lectureKey: "",
-      lectureUrl: "",
-      lectureTitle: ""
-    });
-
-    // Kill any late async HLS/fallback resurrection
-    [60, 220, 600].forEach(function(ms) {
-      setTimeout(function() {
-        if (!closedByUser) return;
-        destroyAllHls();
-        stopMediaElements(true);
-        const pEl = document.getElementById("player") || document.querySelector(".player");
-        if (pEl) pEl.classList.remove("on", "mini", "pip", "floating", "vfb-pip-active");
-      }, ms);
-    });
-  }
-
-  window.__vfbUnlockPlay = unlockPlay;
-  window.__vfbLockPause = lockPause;
-  window.__vfbHardStopVideo = lockClose;
-
-  function canAllowPlay(mediaEl) {
-    if (closedByUser) return false;
-    if (userWantsPlay) return true;
-    const pEl = mediaEl.closest ? mediaEl.closest("#player, .player") : null;
-    const isPip = !!(pEl && pEl.classList.contains("vfb-pip-active"));
-    if (!isPip && (Date.now() - lastVideoTapTs < 1000)) {
-      userWantsPlay = true;
-      setIntent("play");
-      return true;
-    }
-    return false;
-  }
-
-  // Hard gate on JS video.play() so restore/fallback/HLS can NEVER auto-play after pause or cut
-  const origPlay = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function() {
-    if (this.tagName === "VIDEO" || this.tagName === "AUDIO") {
-      if (!canAllowPlay(this)) {
-        try { this.pause(); } catch(e) {}
-        return Promise.resolve();
-      }
-    }
-    return origPlay.apply(this, arguments);
-  };
-
-  // Catch any native play/playing event triggered without user intent
-  function enforceOnPlayEvent(ev) {
-    const m = ev.target;
-    if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
-    if (!canAllowPlay(m)) {
-      try { m.pause(); } catch(e) {}
-    } else {
-      patchSavedNav({ wasPaused: false });
-    }
-  }
-  document.addEventListener("play", enforceOnPlayEvent, true);
-  document.addEventListener("playing", enforceOnPlayEvent, true);
-
-  // Sync user-initiated pauses (native controls / headset / notification)
-  document.addEventListener("pause", function(ev) {
-    const m = ev.target;
-    if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
-    if (m.seeking || m.ended) return;
-    const recentTap = (Date.now() - lastVideoTapTs < 1300) || (Date.now() - lastPauseBtnTs < 1300);
-    if (recentTap || (Date.now() - lastUnlockTs > 1800 && m.readyState >= 2)) {
-      userWantsPlay = false;
-      setIntent("paused");
-      patchSavedNav({ wasPaused: true });
-    }
-  }, true);
-
-  // Never auto-resume on returning from background/tab switch if paused or closed
-  document.addEventListener("visibilitychange", function() {
-    if (document.visibilityState === "visible" && (!userWantsPlay || closedByUser)) {
-      stopMediaElements(closedByUser);
-    }
-  });
-
-  function isCloseButton(btn) {
-    if (!btn) return false;
-    if (btn.id === "vfb-pip-x-btn" || btn.classList.contains("vfb-orig-close-btn")) return true;
-    const txt = (btn.textContent || "").trim().toLowerCase();
-    return txt === "close" || txt === "× close" || txt === "✕ close";
-  }
-
-  function isNonPlayPlayerBtn(btn) {
-    const txt = (btn.textContent || "").trim().toLowerCase();
-    const idCls = ((btn.id || "") + " " + (btn.className || "")).toLowerCase();
-    if (/server\s*[12]|fullscreen|audio|download|share|mark\s*complete|completed|close|speed|quality/.test(txt)) return true;
-    if (/srv-|speed|qual|audio|dl|download|share|mark|full|close/.test(idCls)) return true;
-    return false;
-  }
-
-  function isPlayPauseBtn(btn) {
-    if (!btn || isCloseButton(btn) || isNonPlayPlayerBtn(btn)) return false;
-    const txt = (btn.textContent || "").trim().toLowerCase();
-    const idCls = ((btn.id || "") + " " + (btn.className || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
-    if (/play|pause|toggle/.test(idCls)) return true;
-    if (txt === "" || txt === "▶" || txt === "⏸" || txt === "►") return true;
-    return false;
-  }
-
-  // Track direct taps on <video> (only in full player, not PiP expand tap)
-  ["pointerdown", "touchstart", "click"].forEach(function(evName) {
-    document.addEventListener(evName, function(ev) {
-      if (!ev.isTrusted) return;
-      const t = ev.target;
-      if (!t) return;
-      if (t.tagName === "VIDEO") {
-        const pEl = t.closest ? t.closest("#player, .player") : null;
-        if (!pEl || !pEl.classList.contains("vfb-pip-active")) {
-          lastVideoTapTs = Date.now();
-        }
-      }
-    }, { passive: true, capture: true });
-  });
-
-  // Capture user intent BEFORE app's own click handlers fire
-  document.addEventListener("click", function(ev) {
-    if (!ev.isTrusted) return;
-    const t = ev.target;
-    if (!t || !t.closest) return;
-
-    // 1. Close or PiP X button -> HARD STOP
-    const btn = t.closest("button");
-    if (btn && isCloseButton(btn)) {
-      lockClose();
-      return;
-    }
-
-    // 2. Continue learning card on Home -> allow player to open, but DO NOT auto-play!
-    const contCard = t.closest("#continue, #continue-card, .continue-card, .cont-card");
-    if (contCard || (t.closest && t.closest("section, div") && /continue learning/i.test((t.closest("section, div").textContent || "").slice(0, 60)) && !t.closest("#batch-grid, #course-list, #player"))) {
-      closedByUser = false;
-      userWantsPlay = false;
-      setIntent("paused");
-      return;
-    }
-
-    // 3. Controls inside #player
-    const pEl = t.closest("#player, .player");
-    if (pEl) {
-      if (btn) {
-        const txt = (btn.textContent || "").trim().toLowerCase();
-        // Next / Prev / Reload explicitly start playback
-        if (/^(?:‹\s*prev|prev|next\s*›|next|↻\s*reload|reload)$/i.test(txt)) {
-          unlockPlay();
-          return;
-        }
-        // Play / Pause toggle button
-        if (isPlayPauseBtn(btn)) {
-          const v = pEl.querySelector("video");
-          if (v && !v.paused) {
-            lastPauseBtnTs = Date.now();
-            lockPause();
-          } else {
-            unlockPlay();
-          }
-          return;
-        }
-      }
-      return;
-    }
-
-    // 4. Clicking an explicit lecture row inside #course-list -> PLAY immediately
-    const cl = t.closest("#course-list");
-    if (cl) {
-      if (btn) {
-        const bt = (btn.textContent || "").trim().toLowerCase();
-        if (/pdf|notes|download|save|mark|complete|star|★|☆|all\s*chapters|chapters|topics/.test(bt)) {
-          return;
-        }
-      }
-      const lecEl = t.closest("[data-key], [data-play], [onclick*='playLecture'], .lec, .lrow, .lec-row, .lcard, .item");
-      if (lecEl && !lecEl.hasAttribute("data-topic")) {
-        unlockPlay();
-      }
-    }
-  }, true);
-})();
-</script>
-<!-- VFB_PLAY_GUARD_END -->
-  <style>#vfb-diag{display:none!important;}</style>
+  
 </head>
 <body>
 
