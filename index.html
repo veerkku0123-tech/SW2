@@ -1,6 +1,629 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<!-- VFB_BATCH_PIP_BACK_START -->
+<style>
+  /* 1. Permanently hide Continue Learning section on Home page */
+  #continue, #continue-sec, #continue-wrap, #continue-box, #continue-card,
+  #home-continue, .continue-sec, .continue-wrap, .continue-box, .continue-card,
+  [data-vfb-hide-continue="1"] {
+    display: none !important;
+  }
+
+  /* 2. Hide foreign paused/closed player cleanly without blank gap */
+  .vfb-foreign-hidden {
+    display: none !important;
+  }
+
+  /* 3. Force floating PiP pop-up when another batch is open (never dock at top!) */
+  #player.vfb-force-pip,
+  .player.vfb-force-pip {
+    position: fixed !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    left: auto !important;
+    top: auto !important;
+    width: min(260px, 68vw) !important;
+    max-width: 280px !important;
+    margin: 0 !important;
+    z-index: 9500 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28) !important;
+  }
+  #player.vfb-force-pip + .player-spacer,
+  .vfb-foreign-hidden + .player-spacer,
+  .vfb-foreign-hidden + #player-spacer,
+  #player.vfb-force-pip + #player-spacer {
+    display: none !important;
+    height: 0 !important;
+  }
+</style>
+<script>
+(function(){
+  const MINI_CLS = "mini";
+  const INTENT_KEY = "vfb_play_intent_v1";
+  const REAL_SCROLL_TO = window.scrollTo.bind(window);
+
+  // Signal older SEC 7 popstate/pushStep to defer to this strict 1-step controller
+  window.__vfbStrictBackActive = true;
+
+  /* =====================================================================
+   * PART A: PERMANENTLY REMOVE "Continue learning" FROM FIRST PAGE
+   * ===================================================================== */
+  function hideContinueLearning() {
+    const grid = document.getElementById("batch-grid");
+    const cands = document.querySelectorAll("h1, h2, h3, h4, .sec-title, .sh, .section-title, p, div");
+    for (let i = 0; i < cands.length; i++) {
+      const el = cands[i];
+      if (el.getAttribute("data-vfb-hide-continue") === "1") continue;
+      if (el.children.length > 2) continue;
+      const txt = (el.textContent || "").trim();
+      if (!/^continue\s+learning$/i.test(txt)) continue;
+
+      // Climb up to the enclosing Continue section (never touching #batch-grid)
+      let box = el;
+      let cur = el.parentElement;
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        if ((grid && cur.contains(grid)) || /\bbatches\b/i.test((cur.querySelector("h1,h2,h3") || {}).textContent || "") && cur.querySelectorAll("button.bcard").length > 0) {
+          break;
+        }
+        if (cur.id === "view-home" || cur.id === "home" || cur.id === "screen-home" || cur.tagName === "MAIN") {
+          break;
+        }
+        box = cur;
+        cur = cur.parentElement;
+      }
+
+      if (box !== el) {
+        box.setAttribute("data-vfb-hide-continue", "1");
+      } else {
+        el.setAttribute("data-vfb-hide-continue", "1");
+        const nxt = el.nextElementSibling;
+        if (nxt && (!grid || !nxt.contains(grid)) && !/batches/i.test((nxt.textContent || "").slice(0, 30))) {
+          nxt.setAttribute("data-vfb-hide-continue", "1");
+        }
+      }
+    }
+  }
+
+  /* =====================================================================
+   * PART B: BATCH-SPECIFIC PLAYER DOCKING & FOREIGN-BATCH PIP POP-UP
+   * ===================================================================== */
+  let playingBatchId = "";
+  let playingBatchTitle = "";
+  let currentBatchId = "";
+  let currentBatchTitle = "";
+  let lastSeenPlayKey = "";
+  let foreignPipAllowed = false;
+  let lastScopeKey = "home";
+  let syncingPlayer = false;
+
+  function gRead(fn) {
+    try { return fn(); } catch(e) { return undefined; }
+  }
+
+  function isVis(el) {
+    if (!el || el.hidden) return false;
+    try {
+      const st = getComputedStyle(el);
+      return st.display !== "none" && st.visibility !== "hidden" && el.offsetParent !== null;
+    } catch(e) { return false; }
+  }
+
+  function getPlayerEl() {
+    return document.getElementById("player") || document.querySelector(".player");
+  }
+
+  function getVideoEl() {
+    const p = getPlayerEl();
+    return (p && p.querySelector("video")) || document.querySelector("video");
+  }
+
+  function isCourseOpen() {
+    const ct = document.getElementById("course-title");
+    if (isVis(ct)) return true;
+    const cv = document.getElementById("view-course") || document.getElementById("course-view") || document.getElementById("screen-course");
+    return !!(cv && isVis(cv));
+  }
+
+  function getLiveBatchInfo() {
+    const cb = gRead(() => (typeof curBatch !== "undefined" ? curBatch : null));
+    let id = (cb && (cb.id || cb._id)) ? String(cb.id || cb._id) : "";
+    let title = (cb && cb.title) ? String(cb.title).trim() : "";
+    if (!title) {
+      const ct = document.getElementById("course-title");
+      const t = ct ? (ct.textContent || "").trim() : "";
+      if (t && !/^loading/i.test(t)) title = t;
+    }
+    return {
+      id: id || currentBatchId || "",
+      title: title || currentBatchTitle || ""
+    };
+  }
+
+  function getPlayIntent() {
+    try { return sessionStorage.getItem(INTENT_KEY) || ""; } catch(e) { return ""; }
+  }
+
+  function isVideoActivelyPlaying() {
+    const intent = getPlayIntent();
+    if (intent === "closed") return false;
+    const v = getVideoEl();
+    if (v && !v.paused && !v.ended) return true;
+    // Also treat as active when user clicked Watch and video is still loading/buffering
+    if (intent === "play") return true;
+    return false;
+  }
+
+  function hasActivePlayer() {
+    const p = getPlayerEl();
+    if (!p) return false;
+    if (p.classList.contains("on")) return true;
+    const ps = gRead(() => (typeof playState !== "undefined" ? playState : null));
+    return !!(ps && ps.key && getPlayIntent() !== "closed");
+  }
+
+  function isSameBatchAsVideo() {
+    if (!isCourseOpen()) return false;
+    const info = getLiveBatchInfo();
+    const ps = gRead(() => (typeof playState !== "undefined" ? playState : null));
+    const cb = gRead(() => (typeof curBatch !== "undefined" ? curBatch : null));
+
+    // Direct match by batch ID (most reliable, works even while batch is loading)
+    if (playingBatchId && info.id) {
+      return String(info.id) === String(playingBatchId);
+    }
+    // Verify via flatLectures membership if ID wasn't captured yet
+    if (ps && ps.key && cb && Array.isArray(cb.flatLectures) && cb.flatLectures.length) {
+      return cb.flatLectures.some(l => l.key === ps.key);
+    }
+    if (playingBatchTitle && info.title) {
+      return info.title.toLowerCase() === playingBatchTitle.toLowerCase();
+    }
+    return true;
+  }
+
+  function capturePlayingBatchFromCurrent() {
+    if (!isCourseOpen()) return;
+    const info = getLiveBatchInfo();
+    if (info.id) playingBatchId = info.id;
+    if (info.title) playingBatchTitle = info.title;
+    foreignPipAllowed = false;
+  }
+
+  function clearPlayingBatch() {
+    playingBatchId = "";
+    playingBatchTitle = "";
+    lastSeenPlayKey = "";
+    foreignPipAllowed = false;
+    const p = getPlayerEl();
+    if (p) {
+      p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
+    }
+  }
+
+  function syncPlayerBatchScope(forceTransitionCheck) {
+    if (syncingPlayer) return;
+    syncingPlayer = true;
+    try {
+      const p = getPlayerEl();
+      if (!p) return;
+
+      // Sync current batch info whenever live curBatch updates
+      if (isCourseOpen()) {
+        const live = getLiveBatchInfo();
+        if (live.id) currentBatchId = live.id;
+        if (live.title) currentBatchTitle = live.title;
+      }
+
+      // Detect new lecture started via playState.key
+      const ps = gRead(() => (typeof playState !== "undefined" ? playState : null));
+      if (ps && ps.key && ps.key !== lastSeenPlayKey) {
+        lastSeenPlayKey = ps.key;
+        if (isCourseOpen()) {
+          capturePlayingBatchFromCurrent();
+        }
+      }
+
+      if (!hasActivePlayer() || getPlayIntent() === "closed") {
+        p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
+        return;
+      }
+
+      const inCourse = isCourseOpen();
+      const scopeKey = inCourse ? ("batch:" + (currentBatchId || currentBatchTitle || "unknown")) : "home";
+      const scopeChanged = (scopeKey !== lastScopeKey) || !!forceTransitionCheck;
+
+      if (scopeChanged) {
+        lastScopeKey = scopeKey;
+        if (!inCourse || !isSameBatchAsVideo()) {
+          // Entering Home or a DIFFERENT batch: allow floating PiP ONLY if video is not paused & not cut
+          foreignPipAllowed = isVideoActivelyPlaying();
+        } else {
+          // Back inside the SAME batch that owns this video
+          foreignPipAllowed = false;
+        }
+      }
+
+      const sameBatch = inCourse && isSameBatchAsVideo();
+
+      if (sameBatch) {
+        // Own batch: allow normal top docking & normal scroll-to-PiP
+        if (p.classList.contains("vfb-force-pip")) {
+          p.classList.remove("vfb-force-pip");
+          if ((window.scrollY || 0) < 120) {
+            p.classList.remove(MINI_CLS, "mini", "vfb-pip-active");
+          }
+        }
+        p.classList.remove("vfb-foreign-hidden");
+      } else {
+        // Home screen OR a DIFFERENT batch
+        if (foreignPipAllowed && getPlayIntent() !== "closed") {
+          p.classList.remove("vfb-foreign-hidden");
+          if (!p.classList.contains("vfb-force-pip")) p.classList.add("vfb-force-pip");
+          if (!p.classList.contains(MINI_CLS)) p.classList.add(MINI_CLS);
+          if (!p.classList.contains("vfb-pip-active")) p.classList.add("vfb-pip-active");
+        } else {
+          // Video was paused or cut before leaving its batch -> stay completely hidden on other batch/Home
+          p.classList.remove("vfb-force-pip", MINI_CLS, "mini", "vfb-pip-active");
+          p.classList.add("vfb-foreign-hidden");
+          const v = getVideoEl();
+          if (v && !v.paused) { try { v.pause(); } catch(e) {} }
+        }
+      }
+    } finally {
+      syncingPlayer = false;
+    }
+  }
+
+  /* =====================================================================
+   * PART C: STRICT 1-STEP BACK NAVIGATION (NEVER 2 STEPS!)
+   * ===================================================================== */
+  const SCROLL_MEM = { homeY: 0, chaptersY: 0, topicY: 0 };
+  let backLockUntil = 0;
+  let restoringBackScroll = false;
+  let userTouched = false;
+
+  ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function(ev) {
+    window.addEventListener(ev, function() { userTouched = true; }, { passive: true, capture: true });
+  });
+
+  function restoreScrollY(y) {
+    const target = Math.max(0, Number(y) || 0);
+    userTouched = false;
+    restoringBackScroll = true;
+    const t0 = Date.now();
+    function step() {
+      if (userTouched) { restoringBackScroll = false; return; }
+      try { REAL_SCROLL_TO({ top: target, left: 0, behavior: "instant" }); }
+      catch(e) { REAL_SCROLL_TO(0, target); }
+      if (Date.now() - t0 < 520) {
+        setTimeout(function() { requestAnimationFrame(step); }, 35);
+      } else {
+        restoringBackScroll = false;
+      }
+    }
+    step();
+  }
+
+  function getPdfModal() {
+    const cands = Array.from(document.querySelectorAll("[id*='pdf'], .pdf-modal, .modal"));
+    return cands.find(el => isVis(el) && /pdf\s*notes|save/i.test(el.textContent || "") && el.querySelector("canvas, iframe, button")) || null;
+  }
+
+  function getCurTopicName() {
+    const ct = gRead(() => (typeof curTopic !== "undefined" ? curTopic : ""));
+    return (typeof ct === "string" && ct.trim()) ? ct.trim() : "";
+  }
+
+  function getChapterBackBtn() {
+    const roots = [document.getElementById("course-list"), document.getElementById("course-head"), document.getElementById("view-course"), document.body].filter(Boolean);
+    for (let i = 0; i < roots.length; i++) {
+      const btns = roots[i].querySelectorAll("button");
+      for (let j = 0; j < btns.length; j++) {
+        const b = btns[j];
+        if (isVis(b) && /(?:all\s*(?:chapters|topics)|back\s*to\s*(?:chapters|topics)|[‹←]\s*(?:chapters|topics))/i.test((b.textContent || "").trim())) {
+          return b;
+        }
+      }
+    }
+    return null;
+  }
+
+  function getCourseBackBtn() {
+    const ct = document.getElementById("course-title");
+    if (ct) {
+      const hdr = ct.closest("header, .topbar, .bar, .chead, div");
+      if (hdr) {
+        const b = hdr.querySelector("button[id*='back'], .back-btn, button");
+        if (b) return b;
+      }
+    }
+    return document.querySelector("#back-btn, #btn-back, #course-back, .back-btn");
+  }
+
+  function isTopicOpen() {
+    return isCourseOpen() && (!!getCurTopicName() || !!getChapterBackBtn());
+  }
+
+  function getDepth() {
+    if (getPdfModal()) return 3;
+    if (isTopicOpen()) return 2;
+    if (isCourseOpen()) return 1;
+    return 0;
+  }
+
+  function armBackTrap() {
+    if (!location.protocol.startsWith("http")) return;
+    try {
+      const baseUrl = location.pathname + location.search;
+      if (!history.state || !history.state.vfbTrap) {
+        if (!history.state || !history.state.vfbBase) {
+          history.replaceState({ vfbBase: true }, "", baseUrl);
+        }
+        history.pushState({ vfbTrap: true, ts: Date.now() }, "", baseUrl);
+      }
+    } catch(e) {}
+  }
+
+  function syncBackTrap() {
+    if (getDepth() >= 1) armBackTrap();
+  }
+
+  function exitTopicToChaptersOnly() {
+    const chBtn = getChapterBackBtn();
+    if (chBtn) {
+      chBtn.click();
+    } else {
+      let done = false;
+      try {
+        if (typeof curTopic !== "undefined") {
+          curTopic = null;
+          const fn = gRead(() =>
+            (typeof renderCourse === "function" && renderCourse) ||
+            (typeof renderCourseList === "function" && renderCourseList) ||
+            (typeof renderTopics === "function" && renderTopics) ||
+            null
+          );
+          if (fn) { fn(); done = true; }
+        }
+      } catch(e) {}
+      if (!done) {
+        const cb = getCourseBackBtn();
+        if (cb) cb.click();
+      }
+    }
+    setTimeout(function() {
+      syncPlayerBatchScope(false);
+      restoreScrollY(SCROLL_MEM.chaptersY);
+      syncBackTrap();
+    }, 35);
+  }
+
+  function exitChaptersToHomeOnly() {
+    let done = false;
+    const fnShow = gRead(() => (typeof showScreen === "function" ? showScreen : null));
+    if (fnShow) {
+      try { fnShow("home"); done = true; } catch(e) {}
+    }
+    if (!done) {
+      const cb = getCourseBackBtn();
+      if (cb) cb.click();
+    }
+    setTimeout(function() {
+      syncPlayerBatchScope(true);
+      restoreScrollY(SCROLL_MEM.homeY);
+    }, 35);
+  }
+
+  function performExactlyOneBackStep() {
+    const now = Date.now();
+    if (now < backLockUntil) return true;
+    backLockUntil = now + 380;
+
+    const d = getDepth();
+    if (d === 3) {
+      const pm = getPdfModal();
+      if (pm) {
+        const closeBtn = pm.querySelector("button[id*='close'], .close, [aria-label*='Close']") ||
+          Array.from(pm.querySelectorAll("button")).find(b => /^[✕×x]$/i.test((b.textContent || "").trim()));
+        if (closeBtn) closeBtn.click();
+        else pm.style.display = "none";
+      }
+      setTimeout(function() {
+        syncBackTrap();
+        restoreScrollY(isTopicOpen() ? SCROLL_MEM.topicY : SCROLL_MEM.chaptersY);
+      }, 35);
+      return true;
+    }
+
+    if (d === 2) {
+      exitTopicToChaptersOnly();
+      return true;
+    }
+
+    if (d === 1) {
+      exitChaptersToHomeOnly();
+      return true;
+    }
+
+    return false;
+  }
+
+  // Capture-phase listeners registered in <head> BEFORE original app scripts!
+  window.addEventListener("popstate", function(ev) {
+    if (Date.now() < backLockUntil) {
+      ev.stopImmediatePropagation();
+      return;
+    }
+    if (getDepth() >= 1) {
+      ev.stopImmediatePropagation();
+      performExactlyOneBackStep();
+    }
+  }, true);
+
+  window.addEventListener("hashchange", function(ev) {
+    if (Date.now() < backLockUntil + 120) {
+      ev.stopImmediatePropagation();
+    }
+  }, true);
+
+  // Track scroll positions per level
+  window.addEventListener("scroll", function() {
+    if (restoringBackScroll) return;
+    const y = Math.round(window.scrollY || 0);
+    const d = getDepth();
+    if (d === 0) SCROLL_MEM.homeY = y;
+    else if (d === 1) SCROLL_MEM.chaptersY = y;
+    else if (d === 2) SCROLL_MEM.topicY = y;
+    syncPlayerBatchScope(false);
+  }, { passive: true });
+
+  // Capture user interactions for batch tracking, lecture ownership & strict 1-step on-screen Back
+  document.addEventListener("click", function(ev) {
+    if (!ev.isTrusted) return;
+    const t = ev.target;
+    if (!t || !t.closest) return;
+
+    // 1. Close / PiP X button -> clear playing batch ownership completely
+    const btn = t.closest("button");
+    if (btn) {
+      const btxt = (btn.textContent || "").trim().toLowerCase();
+      if (btn.id === "vfb-pip-x-btn" || btn.classList.contains("vfb-orig-close-btn") || btxt === "close" || btxt === "× close" || btxt === "✕ close") {
+        clearPlayingBatch();
+        return;
+      }
+    }
+
+    // 2. If user taps floating foreign PiP body (not its buttons), block accidental expand into foreign batch header!
+    const pipEl = t.closest("#player.vfb-force-pip, .player.vfb-force-pip");
+    if (pipEl && !t.closest("button, a, input, select")) {
+      ev.stopPropagation();
+      return;
+    }
+
+    // 3. On-screen header `<` back button -> enforce strictly 1 step!
+    const cBack = getCourseBackBtn();
+    if (cBack && (t === cBack || cBack.contains(t))) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      ev.stopImmediatePropagation();
+      performExactlyOneBackStep();
+      return;
+    }
+
+    // 4. On-screen "All Chapters" button inside topic -> enforce cooldown so no double-back
+    const chBack = getChapterBackBtn();
+    if (chBack && (t === chBack || chBack.contains(t))) {
+      backLockUntil = Date.now() + 380;
+      setTimeout(function() {
+        syncPlayerBatchScope(false);
+        restoreScrollY(SCROLL_MEM.chaptersY);
+        syncBackTrap();
+      }, 45);
+      return;
+    }
+
+    // 5. Clicking a batch card on Home -> capture target batch ID BEFORE openBatch renders (0ms flicker!)
+    if (!isCourseOpen()) {
+      const card = t.closest("button.bcard, [data-bid], [data-id], [data-batch]");
+      if (card && !t.closest("header, nav, input")) {
+        SCROLL_MEM.homeY = Math.round(window.scrollY || 0);
+        const bid = card.getAttribute("data-bid") || card.getAttribute("data-id") || card.getAttribute("data-batch") || "";
+        const hEl = card.querySelector("h2, h3, h4, .title, .bname, .b-title");
+        currentBatchId = bid;
+        currentBatchTitle = hEl ? (hEl.textContent || "").trim() : "";
+
+        // Immediately apply PiP or Hide before the new batch screen shows!
+        if (hasActivePlayer() && playingBatchId && bid && String(bid) !== String(playingBatchId)) {
+          foreignPipAllowed = isVideoActivelyPlaying();
+          const p = getPlayerEl();
+          if (p) {
+            if (foreignPipAllowed && getPlayIntent() !== "closed") {
+              p.classList.remove("vfb-foreign-hidden");
+              p.classList.add("vfb-force-pip", MINI_CLS, "vfb-pip-active");
+            } else {
+              p.classList.remove("vfb-force-pip", MINI_CLS, "mini", "vfb-pip-active");
+              p.classList.add("vfb-foreign-hidden");
+            }
+          }
+          lastScopeKey = "batch:" + bid;
+        } else if (hasActivePlayer() && playingBatchId && bid && String(bid) === String(playingBatchId)) {
+          foreignPipAllowed = false;
+          const p = getPlayerEl();
+          if (p) p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
+          lastScopeKey = "batch:" + bid;
+        }
+
+        setTimeout(function() {
+          syncBackTrap();
+          syncPlayerBatchScope(true);
+        }, 60);
+        return;
+      }
+    }
+
+    // 6. Clicking a lecture inside #course-list -> assign player ownership to CURRENT batch!
+    const cl = t.closest("#course-list");
+    if (cl && isCourseOpen()) {
+      const lecEl = t.closest("[data-key], [data-play], [onclick*='playLecture'], .lec, .lrow, .lec-row, .lcard");
+      if (lecEl && !lecEl.hasAttribute("data-topic")) {
+        if (!btn || !/pdf|notes|download|save|mark|complete|star|★|☆|all\s*chapters/i.test((btn.textContent || "").trim())) {
+          capturePlayingBatchFromCurrent();
+          const p = getPlayerEl();
+          if (p) p.classList.remove("vfb-force-pip", "vfb-foreign-hidden");
+          setTimeout(function() { syncPlayerBatchScope(false); }, 80);
+          return;
+        }
+      }
+      // Clicking a chapter card -> save chaptersY & arm back trap
+      if (!isTopicOpen()) {
+        SCROLL_MEM.chaptersY = Math.round(window.scrollY || 0);
+        setTimeout(syncBackTrap, 80);
+      }
+    }
+  }, true);
+
+  // Boot observers once DOM is ready
+  function boot() {
+    hideContinueLearning();
+    syncPlayerBatchScope(false);
+    syncBackTrap();
+
+    const p = getPlayerEl();
+    if (p) {
+      new MutationObserver(function() {
+        syncPlayerBatchScope(false);
+      }).observe(p, { attributes: true, attributeFilter: ["class", "style"] });
+    }
+
+    let domTimer = null;
+    new MutationObserver(function() {
+      if (domTimer) return;
+      domTimer = setTimeout(function() {
+        domTimer = null;
+        hideContinueLearning();
+        syncPlayerBatchScope(false);
+        syncBackTrap();
+      }, 60);
+    }).observe(document.body || document.documentElement, { childList: true, subtree: true });
+
+    // Re-sync whenever video plays/pauses
+    document.addEventListener("playing", function() {
+      if (isCourseOpen() && !playingBatchId) capturePlayingBatchFromCurrent();
+      syncPlayerBatchScope(false);
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<!-- VFB_BATCH_PIP_BACK_END -->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#e6f3fb">
@@ -1993,6 +2616,7 @@ img{display:block;max-width:100%}
   }
 
   function pushStep(stateObj, hashTag) {
+    if (window.__vfbStrictBackActive) return;
     try {
       if (location.protocol.startsWith("http")) history.pushState(stateObj, "", hashTag);
       else location.hash = hashTag;
@@ -2216,6 +2840,7 @@ img{display:block;max-width:100%}
   }
 
   function handleBackStep(ev) {
+    if (window.__vfbStrictBackActive) return;
     if (handlingBack || restoring) return;
 
     const st = loadNav();
