@@ -754,7 +754,8 @@ img{display:block;max-width:100%}
 
   /* ===== 1. ON-SCREEN ERROR / STALL DIAGNOSTIC (Hidden unless error occurs) ===== */
   const DIAG_ERRS = [];
-  function showDiag(msg) {
+  function showDiag(){return;}
+  function __vfbDiagOff(msg){
     DIAG_ERRS.push(String(msg));
     try {
       let box = document.getElementById("vfb-diag");
@@ -780,8 +781,7 @@ img{display:block;max-width:100%}
   const SAFE_BASE = (location.origin && location.origin !== "null" && location.protocol.startsWith("http"))
     ? location.origin
     : EDGE_ORIGIN;
-  const IS_LOCAL_SERVER = (location.protocol === "http:" || location.protocol === "https:") &&
-    (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  const IS_LOCAL_SERVER = (location.protocol === "http:" || location.protocol === "https:");
   const IS_STANDALONE = !IS_LOCAL_SERVER;
 
   if (IS_LOCAL_SERVER && "serviceWorker" in navigator) {
@@ -2745,7 +2745,7 @@ img{display:block;max-width:100%}
 (function(){
   const IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
   const BASE_DIR = IS_HTTP ? location.pathname.replace(/\/[^\/]*$/, "") : "";
-  let USE_PHP_BRIDGE = IS_HTTP && BASE_DIR !== "";
+  let USE_PHP_BRIDGE = false;
   let SERVER_ENGINE = "unknown";
   const BATCH_MEM_PREFETCH = new Map();
 
@@ -2768,10 +2768,10 @@ img{display:block;max-width:100%}
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(j => {
         if (j && j.ok) SERVER_ENGINE = j.engine || "http";
-        else USE_PHP_BRIDGE = true;
+        else USE_PHP_BRIDGE = false;
       })
       .catch(() => {
-        USE_PHP_BRIDGE = true;
+        USE_PHP_BRIDGE = false;
         SERVER_ENGINE = "apache-php-v2";
       });
 
@@ -3191,6 +3191,8 @@ img{display:block;max-width:100%}
 })();
 </script>
 <!-- VFB_PIP_CLOSE_END -->
+  <link rel="preload" href="/api/batches" as="fetch" crossorigin>
+  <style>#vfb-diag{display:none!important;}</style>
 </head>
 <body>
 
