@@ -2903,50 +2903,386 @@ img{display:block;max-width:100%}
 
   
 
-<!-- VFB_PRO_FONT_START -->
+
+<!-- VFB_UI_POLISH_V2_START -->
+<link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VEER FREE BATCH — Selection Way">
+<meta property="og:description" content="VEER FREE BATCH - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
+<meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VEER FREE BATCH — Selection Way">
+<meta name="twitter:description" content="Browse all study batches, lecture playlists, and PDF notes in one fast workspace.">
+<meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <style>
-  /* Compact, crisp & professional mobile typography */
+  /* 1. Header Logo right before Veer Free Batch */
+  .vfb-brand-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+  .vfb-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+  }
+  .vfb-header-logo {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+    border: 2px solid #6366f1 !important;
+    box-shadow: 0 3px 12px rgba(79, 70, 229, 0.32) !important;
+    background: #0f172a !important;
+    display: block !important;
+  }
+
+  /* 2. Professional Luxury VEER Placeholder Thumbnail (Bigger Font) */
+  .vfb-pro-ph {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.34), transparent 52%),
+      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.22), transparent 50%),
+      linear-gradient(135deg, #070d1f 0%, #111c44 50%, #1e1b4b 100%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: hidden !important;
+    text-align: center !important;
+  }
+  .vfb-pro-ph::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.06) 0%, transparent 45%, rgba(255,255,255,0.03) 100%);
+    pointer-events: none;
+  }
+  .vfb-pro-ph-txt {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 46px !important;
+    font-weight: 900 !important;
+    letter-spacing: 8px !important;
+    padding-left: 8px !important;
+    line-height: 1 !important;
+    background: linear-gradient(180deg, #ffffff 10%, #dbeafe 65%, #93c5fd 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.55)) !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+  .vfb-pro-ph-bar {
+    width: 48px !important;
+    height: 3px !important;
+    border-radius: 99px !important;
+    background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b) !important;
+    margin: 8px auto 6px !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+  .vfb-pro-ph-sub {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 4px !important;
+    padding-left: 4px !important;
+    color: rgba(226, 232, 240, 0.82) !important;
+    text-transform: uppercase !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  /* 3. Show FULL Batch Name in Course Header (No "..." Cut-Off) */
+  #course-title {
+    font-size: 15px !important;
+    line-height: 1.26 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    word-break: break-word !important;
+    display: block !important;
+    max-width: 100% !important;
+  }
+  #course-head, .chead, #view-course header, #course-view header, #screen-course header {
+    height: auto !important;
+    min-height: 58px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    align-items: center !important;
+  }
+
+  /* 4. Compact, Clean & Smaller Font Sizes for Lectures, Chapters & Player */
   body {
     font-size: 13.5px !important;
-    line-height: 1.4 !important;
+    line-height: 1.38 !important;
   }
-  #course-title, .brand h1, header h1 {
-    font-size: 17.5px !important;
-    line-height: 1.25 !important;
-  }
-  .sec-title, .sh, #course-list h2, #course-list h3, #home h2 {
-    font-size: 16.5px !important;
-    line-height: 1.25 !important;
-  }
-  /* Batch cards on Home */
   .bcard h2, .bcard h3, .bcard .title, .bcard .bname, .bcard .b-title {
-    font-size: 15px !important;
+    font-size: 15.5px !important;
     line-height: 1.3 !important;
   }
   .bcard p, .bcard .desc, .bcard .sub {
     font-size: 12.5px !important;
     line-height: 1.35 !important;
   }
-  /* Lecture cards inside Chapter */
-  #course-list .lec h3, #course-list .lec h4, #course-list .lec-title,
-  #course-list .ltitle, #course-list .lcard h3, #course-list .lcard .title,
-  #course-list [data-key] h3, #course-list [data-key] h4,
-  #course-list [data-key] .title, #course-list [data-key] .name {
-    font-size: 14px !important;
-    line-height: 1.36 !important;
-    font-weight: 600 !important;
+  #course-list h2, #course-list h3, #course-list .sec-title, #course-list .sh,
+  #course-list .topic-head, #course-list .ch-title {
+    font-size: 15.5px !important;
+    line-height: 1.25 !important;
   }
-  /* Player title & controls */
+  #course-list .vfb-lec-title-el,
+  #course-list .lec-title, #course-list .ltitle, #course-list .l-title,
+  #course-list .lec h3, #course-list .lec h4, #course-list .lcard h3, #course-list .lcard h4 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12.8px !important;
+    line-height: 1.34 !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+  }
+  #course-list button, #course-list a.btn, #course-list .pill, #course-list .chip {
+    font-size: 11.5px !important;
+  }
   #player h2, #player h3, #player .ptitle, #player .p-title, #p-title, #player-title {
-    font-size: 14.5px !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 13.5px !important;
     line-height: 1.32 !important;
     font-weight: 600 !important;
   }
-  #player button, #player select, #course-list button, .pill, .chip, .tab {
-    font-size: 12.5px !important;
+  #player button, #player select {
+    font-size: 12px !important;
+  }
+
+  /* 5. Watch Button Directly on the Right Side of Lecture/Video Name */
+  .vfb-lec-card-compact {
+    padding: 10px 11px !important;
+    gap: 8px !important;
+  }
+  .vfb-title-watch-row {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .vfb-title-watch-row > .vfb-lec-title-el {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+  }
+  .vfb-title-watch-row > .vfb-watch-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 5px 10px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    align-self: flex-start !important;
+  }
+  .vfb-pdf-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-top: 6px !important;
+  }
+  .vfb-pdf-row > * {
+    font-size: 11.5px !important;
+    padding: 4px 9px !important;
+    margin: 0 !important;
   }
 </style>
-<!-- VFB_PRO_FONT_END -->
+<script>
+(function(){
+  const LOGO_SRC = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
+
+  function injectHeaderLogo() {
+    if (document.querySelector(".vfb-header-logo")) return;
+    const all = document.querySelectorAll("header h1, header div, header span, .topbar h1, .topbar div, h1");
+    let titleEl = null;
+    for (let i = 0; i < all.length; i++) {
+      const el = all[i];
+      if (el.children.length > 0) continue;
+      if (/^veer\s+free\s+batch$/i.test((el.textContent || "").trim())) {
+        titleEl = el;
+        break;
+      }
+    }
+    if (!titleEl) return;
+
+    const img = document.createElement("img");
+    img.src = LOGO_SRC;
+    img.alt = "Veer Free Batch";
+    img.className = "vfb-header-logo";
+
+    const par = titleEl.parentElement;
+    if (!par) return;
+    const hasJoinBtn = !!(par.querySelector("button, a") && /join/i.test(par.textContent || ""));
+    if (!hasJoinBtn && par.tagName !== "HEADER" && !par.classList.contains("topbar")) {
+      const txtWrap = document.createElement("div");
+      txtWrap.className = "vfb-brand-text";
+      while (par.firstChild) txtWrap.appendChild(par.firstChild);
+      par.classList.add("vfb-brand-row");
+      par.appendChild(img);
+      par.appendChild(txtWrap);
+    } else {
+      const wrap = document.createElement("div");
+      wrap.className = "vfb-brand-row";
+      const txtWrap = document.createElement("div");
+      txtWrap.className = "vfb-brand-text";
+      const subEl = titleEl.nextElementSibling;
+      const moveSub = !!(subEl && /selection\s*way/i.test((subEl.textContent || "").trim()));
+      par.insertBefore(wrap, titleEl);
+      txtWrap.appendChild(titleEl);
+      if (moveSub) txtWrap.appendChild(subEl);
+      wrap.appendChild(img);
+      wrap.appendChild(txtWrap);
+    }
+  }
+
+  function makeProPhHtml() {
+    return '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
+  }
+
+  function upgradeVeerPlaceholders() {
+    const root = document.getElementById("batch-grid") || document.body;
+    if (!root) return;
+    const nodes = root.querySelectorAll("div, span");
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.dataset.vfbProPh === "1" || el.classList.contains("vfb-pro-ph-txt")) continue;
+      if (el.children.length > 0) continue;
+      if ((el.textContent || "").trim() !== "VEER") continue;
+
+      const parent = el.parentElement;
+      const useParent = !!(parent && !parent.classList.contains("bcard") && parent.offsetHeight >= 80 && parent.children.length <= 2);
+      const box = useParent ? parent : el;
+      box.classList.add("vfb-pro-ph");
+      box.dataset.vfbProPh = "1";
+      el.dataset.vfbProPh = "1";
+
+      // Keep any category pill inside parent untouched, replace only the VEER text node
+      if (useParent) {
+        el.innerHTML = makeProPhHtml();
+        el.style.display = "flex";
+        el.style.flexDirection = "column";
+        el.style.alignItems = "center";
+        el.style.justifyContent = "center";
+      } else {
+        el.innerHTML = makeProPhHtml();
+      }
+    }
+  }
+
+  function fixCourseTitleContainer() {
+    const ct = document.getElementById("course-title");
+    if (!ct) return;
+    if (ct.parentElement) {
+      ct.parentElement.style.minWidth = "0";
+      ct.parentElement.style.flex = "1 1 auto";
+      ct.parentElement.style.overflow = "visible";
+    }
+  }
+
+  function layoutLectureCards() {
+    const cl = document.getElementById("course-list");
+    if (!cl) return;
+    const btns = cl.querySelectorAll("button, a");
+    for (let i = 0; i < btns.length; i++) {
+      const wb = btns[i];
+      if (wb.classList.contains("vfb-watch-btn")) continue;
+      const btxt = (wb.textContent || "").trim();
+      if (!/(?:^|▶\s*|►\s*)watch(?:\b|\s*\|)/i.test(btxt)) continue;
+
+      // Climb from watchBtn to find the content column containing the lecture title
+      const card = wb.closest("[data-key], .lec, .lcard, .lrow, .lec-row") || wb.parentElement.parentElement;
+      if (!card || card.dataset.vfbWatchPlaced === "1") continue;
+
+      // Find the title element inside the same card (first text element that is not a number badge or button)
+      let titleEl = card.querySelector("h3, h4, .lec-title, .ltitle, .l-title, .title, .name");
+      if (!titleEl) {
+        const divs = card.querySelectorAll("div, p, span");
+        for (let j = 0; j < divs.length; j++) {
+          const d = divs[j];
+          if (d.contains(wb) || wb.contains(d)) continue;
+          if (d.closest("button, a")) continue;
+          const t = (d.textContent || "").trim();
+          if (!t || /^\d{1,4}$/.test(t) || /^[★☆○✓✔]$/.test(t)) continue;
+          if (d.children.length === 0 || (d.children.length <= 2 && t.length > 4)) {
+            titleEl = d;
+            break;
+          }
+        }
+      }
+      if (!titleEl || !titleEl.parentElement) continue;
+
+      const oldActionParent = wb.parentElement;
+      const row = document.createElement("div");
+      row.className = "vfb-title-watch-row";
+      titleEl.parentElement.insertBefore(row, titleEl);
+
+      titleEl.classList.add("vfb-lec-title-el");
+      wb.classList.add("vfb-watch-btn");
+      row.appendChild(titleEl);
+      row.appendChild(wb);
+
+      // Make remaining PDF buttons below compact and cleanly wrapped
+      if (oldActionParent && oldActionParent !== card && oldActionParent !== row) {
+        if (oldActionParent.children.length === 0 && !(oldActionParent.textContent || "").trim()) {
+          oldActionParent.style.display = "none";
+        } else {
+          oldActionParent.classList.add("vfb-pdf-row");
+        }
+      }
+
+      card.classList.add("vfb-lec-card-compact");
+      card.dataset.vfbWatchPlaced = "1";
+    }
+  }
+
+  function bootPolish() {
+    injectHeaderLogo();
+    fixCourseTitleContainer();
+    upgradeVeerPlaceholders();
+    layoutLectureCards();
+
+    // Lightweight direct-child-only observers (NO subtree -> ZERO freeze risk!)
+    const bg = document.getElementById("batch-grid");
+    if (bg && !bg.dataset.vfbObs) {
+      bg.dataset.vfbObs = "1";
+      new MutationObserver(function() {
+        upgradeVeerPlaceholders();
+      }).observe(bg, { childList: true });
+    }
+
+    const cl = document.getElementById("course-list");
+    if (cl && !cl.dataset.vfbObs) {
+      cl.dataset.vfbObs = "1";
+      new MutationObserver(function() {
+        fixCourseTitleContainer();
+        layoutLectureCards();
+      }).observe(cl, { childList: true });
+    }
+
+    setTimeout(function() {
+      injectHeaderLogo();
+      fixCourseTitleContainer();
+      upgradeVeerPlaceholders();
+      layoutLectureCards();
+    }, 350);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootPolish);
+  } else {
+    bootPolish();
+  }
+})();
+</script>
+<!-- VFB_UI_POLISH_V2_END -->
 </head>
 <body>
 
