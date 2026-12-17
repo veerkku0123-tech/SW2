@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<!-- VFB_MASTER_V4_START -->
+<!-- VFB_MASTER_V5_START -->
 <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VEER FREE BATCH — Selection Way">
+<meta property="og:title" content="VEER FREE BATCH - Selection Way">
 <meta property="og:description" content="VEER FREE BATCH - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
 <meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VEER FREE BATCH — Selection Way">
+<meta name="twitter:title" content="VEER FREE BATCH - Selection Way">
 <meta name="twitter:description" content="Browse all study batches, lecture playlists, and PDF notes in one fast workspace.">
 <meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <style>
-  /* 1. Header Logo directly on the left of Veer Free Batch */
+  /* 1. Header Logo (Exact Reference Style: 42px crisp circle left of Veer Free Batch + SELECTION WAY) */
   .vfb-brand-row {
     display: inline-flex !important;
+    flex-direction: row !important;
     align-items: center !important;
     gap: 10px !important;
     min-width: 0 !important;
@@ -23,16 +24,18 @@
   .vfb-brand-text {
     display: flex !important;
     flex-direction: column !important;
+    justify-content: center !important;
     min-width: 0 !important;
   }
   .vfb-header-logo {
     width: 42px !important;
     height: 42px !important;
+    min-width: 42px !important;
     border-radius: 50% !important;
     object-fit: cover !important;
     flex-shrink: 0 !important;
-    border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15) !important;
+    border: 1.5px solid rgba(15, 23, 42, 0.18) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16) !important;
     background: #ffffff !important;
     display: block !important;
   }
@@ -114,7 +117,7 @@
     font-size: 15px !important;
     line-height: 1.25 !important;
   }
-  #course-list .vfb-lec-title-v4 {
+  #course-list .vfb-lec-title-v5 {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
     font-size: 12.2px !important;
     line-height: 1.32 !important;
@@ -133,24 +136,25 @@
     font-weight: 600 !important;
   }
   #player button, #player select {
-    font-size: 11.8px !important;
+    font-size: 11.6px !important;
   }
 
-  /* 4. Lecture Card: Watch on Far Right of Video Name Line, Star + Circle neatly below */
-  .vfb-card-v4 {
+  /* 4. Lecture Card v5: Watch Button Far Right on Video Name Line, Star + Circle Side-by-Side Below */
+  .vfb-card-v5 {
     display: flex !important;
+    flex-direction: row !important;
     align-items: flex-start !important;
     gap: 8px !important;
     padding: 10px !important;
   }
-  .vfb-card-v4 > .vfb-mid-v4 {
+  .vfb-mid-v5 {
     flex: 1 1 auto !important;
     min-width: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     gap: 6px !important;
   }
-  .vfb-right-v4 {
+  .vfb-right-v5 {
     flex: 0 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
@@ -160,7 +164,7 @@
     margin-left: auto !important;
     padding-left: 4px !important;
   }
-  .vfb-watch-v4 {
+  .vfb-watch-v5 {
     padding: 5px 10px !important;
     font-size: 11.2px !important;
     font-weight: 700 !important;
@@ -169,47 +173,78 @@
     white-space: nowrap !important;
     margin: 0 !important;
   }
-  .vfb-icons-v4 {
+  .vfb-icons-v5 {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap: 6px !important;
+    gap: 7px !important;
   }
-  .vfb-icons-v4 > * {
+  .vfb-icons-v5 > * {
     margin: 0 !important;
   }
-  .vfb-pdf-v4 {
+  .vfb-pdf-v5 {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 5px !important;
     margin: 0 !important;
   }
-  .vfb-pdf-v4 > * {
+  .vfb-pdf-v5 > * {
     font-size: 10.8px !important;
     padding: 3.5px 8px !important;
     margin: 0 !important;
   }
 
-  /* 5. Server 3 Button & Top Video Frame Container */
+  /* 5. Clean Single-Line Server 1 / Server 2 / Server 3 Row (Zero Mojibake Dot!) */
+  .vfb-srv-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    overflow-x: auto !important;
+  }
+  .vfb-srv-row button {
+    padding: 5px 9px !important;
+    font-size: 11.2px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
   #vfb-srv3-btn {
-    padding: 6px 12px;
+    padding: 5px 9px !important;
     border-radius: 999px;
     border: 1.5px solid #cbd5e1;
     background: #f1f5f9;
     color: #0f172a;
-    font-size: 11.8px;
+    font-size: 11.2px !important;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.15s ease;
     touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   #vfb-srv3-btn.active {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #10b981;
-    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.28);
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28) !important;
+  }
+  #vfb-srv3-btn.active::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    flex-shrink: 0;
+  }
+  .vfb-srv-dim {
+    background: #eef2f6 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
   }
   #vfb-srv3-wrap {
     display: none;
@@ -227,19 +262,13 @@
     display: block;
     background: #000;
   }
-  .vfb-srv-dim {
-    background: #e2e8f0 !important;
-    color: #334155 !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-  }
 </style>
 <script>
 (function(){
   const LOGO_SRC = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
 
   /* =====================================================================
-   * 0. STREAM URL & TOKEN CAPTURE (So Server 3 NEVER gets a dead blob: URL!)
+   * 0. STREAM URL & TOKEN CAPTURE FOR SERVER 3
    * ===================================================================== */
   window.__vfbStreamMeta = { token: "", directUrl: "", srv1: "", srv2: "", raw: "" };
 
@@ -292,7 +321,6 @@
     } catch (_) {}
   }
 
-  // Hook fetch
   try {
     const _origFetch = window.fetch;
     window.fetch = function(input, init) {
@@ -304,7 +332,6 @@
     };
   } catch (_) {}
 
-  // Hook XHR (used by hls.js!)
   try {
     const _origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(method, url) {
@@ -313,7 +340,6 @@
     };
   } catch (_) {}
 
-  // Hook Hls.prototype.loadSource once loaded
   function hookHlsLoadSource() {
     try {
       if (window.Hls && window.Hls.prototype && !window.Hls.prototype.__vfbSrcHooked) {
@@ -328,73 +354,88 @@
   }
 
   /* =====================================================================
-   * 1. HEADER LOGO (Guaranteed Left of "Veer Free Batch")
+   * 1. HEADER LOGO (Anchored strictly on "SELECTION WAY" in the top bar!)
    * ===================================================================== */
   function injectHeaderLogo() {
-    if (document.querySelector(".vfb-header-logo")) return;
-    // TreeWalker finds the exact text node "Veer Free Batch" regardless of wrapper tags
-    const root = document.querySelector("header, .topbar, .bar, nav") || document.body;
-    if (!root) return;
-    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node, titleEl = null;
-    while ((node = tw.nextNode())) {
-      if (/veer\s+free\s+batch/i.test((node.nodeValue || "").trim())) {
-        titleEl = node.parentElement;
+    // Remove any misplaced logo in footer
+    document.querySelectorAll("footer .vfb-header-logo, .footer .vfb-header-logo").forEach(function(el) { el.remove(); });
+
+    // Find the element containing "SELECTION WAY" (ONLY exists in Home top header!)
+    const all = document.querySelectorAll("div, span, p, small");
+    let subEl = null;
+    for (let i = 0; i < all.length; i++) {
+      const el = all[i];
+      if (el.children.length > 0) continue;
+      if (/^selection\s+way$/i.test((el.textContent || "").trim())) {
+        subEl = el;
         break;
       }
     }
-    if (!titleEl) return;
+    if (!subEl) return;
 
+    // Climb to the brand block containing BOTH "Veer Free Batch" and "SELECTION WAY" (not the Join button!)
+    let brandBlock = subEl.parentElement;
+    while (brandBlock && brandBlock !== document.body) {
+      const hasTitle = /veer\s+free\s+batch/i.test(brandBlock.textContent || "");
+      const hasJoin = !!(brandBlock.querySelector("button, a") && /\bjoin\b/i.test(brandBlock.textContent || ""));
+      if (hasTitle && !hasJoin) break;
+      if (hasJoin) { brandBlock = null; break; }
+      brandBlock = brandBlock.parentElement;
+    }
+
+    if (brandBlock) {
+      if (brandBlock.querySelector(".vfb-header-logo")) return;
+      const img = document.createElement("img");
+      img.src = LOGO_SRC;
+      img.alt = "Veer Free Batch";
+      img.className = "vfb-header-logo";
+
+      const txtWrap = document.createElement("div");
+      txtWrap.className = "vfb-brand-text";
+      while (brandBlock.firstChild) txtWrap.appendChild(brandBlock.firstChild);
+      brandBlock.classList.add("vfb-brand-row");
+      brandBlock.appendChild(img);
+      brandBlock.appendChild(txtWrap);
+      return;
+    }
+
+    // Fallback: subEl and titleEl are direct siblings inside header
+    const titleEl = subEl.previousElementSibling;
+    const hdr = subEl.parentElement;
+    if (!hdr || !titleEl || hdr.querySelector(".vfb-header-logo")) return;
     const img = document.createElement("img");
     img.src = LOGO_SRC;
     img.alt = "Veer Free Batch";
     img.className = "vfb-header-logo";
 
-    // Find the brand container (title + optional "SELECTION WAY" subtitle)
-    let brandBox = titleEl.closest(".brand, .logo, .brand-wrap, .title-wrap, .h-left");
-    if (!brandBox) {
-      const p = titleEl.parentElement;
-      if (p && p.tagName !== "HEADER" && !p.classList.contains("topbar") && !p.querySelector("button")) {
-        brandBox = p;
-      }
-    }
-    if (brandBox) {
-      const txtWrap = document.createElement("div");
-      txtWrap.className = "vfb-brand-text";
-      while (brandBox.firstChild) txtWrap.appendChild(brandBox.firstChild);
-      brandBox.classList.add("vfb-brand-row");
-      brandBox.appendChild(img);
-      brandBox.appendChild(txtWrap);
-    } else if (titleEl.parentElement) {
-      const wrap = document.createElement("div");
-      wrap.className = "vfb-brand-row";
-      const txtWrap = document.createElement("div");
-      txtWrap.className = "vfb-brand-text";
-      const sub = titleEl.nextElementSibling;
-      const hasSub = !!(sub && /selection\s*way/i.test((sub.textContent || "").trim()));
-      titleEl.parentElement.insertBefore(wrap, titleEl);
-      txtWrap.appendChild(titleEl);
-      if (hasSub) txtWrap.appendChild(sub);
-      wrap.appendChild(img);
-      wrap.appendChild(txtWrap);
-    }
+    const row = document.createElement("div");
+    row.className = "vfb-brand-row";
+    const txtWrap = document.createElement("div");
+    txtWrap.className = "vfb-brand-text";
+    hdr.insertBefore(row, titleEl);
+    txtWrap.appendChild(titleEl);
+    txtWrap.appendChild(subEl);
+    row.appendChild(img);
+    row.appendChild(txtWrap);
   }
 
   /* =====================================================================
-   * 2. LUXURY VEER PLACEHOLDER THUMBNAILS
+   * 2. LUXURY VEER PLACEHOLDER THUMBNAILS (Scans all Home cards reliably)
    * ===================================================================== */
   function upgradeVeerPlaceholders() {
-    const root = document.getElementById("batch-grid") || document.body;
-    if (!root) return;
-    const nodes = root.querySelectorAll("div, span");
+    const scope = document.getElementById("home") || document.getElementById("view-home") || document.getElementById("screen-home") || document.body;
+    if (!scope) return;
+
+    // A) Text-based VEER placeholders
+    const nodes = scope.querySelectorAll("div, span, p");
     for (let i = 0; i < nodes.length; i++) {
       const el = nodes[i];
       if (el.dataset.vfbProPh === "1" || el.classList.contains("vfb-pro-ph-txt")) continue;
       if (el.children.length > 0) continue;
-      if ((el.textContent || "").trim() !== "VEER") continue;
+      if (!/^veer$/i.test((el.textContent || "").trim())) continue;
 
       const parent = el.parentElement;
-      const useParent = !!(parent && !parent.classList.contains("bcard") && parent.offsetHeight >= 80 && parent.children.length <= 2);
+      const useParent = !!(parent && parent.offsetHeight >= 80 && parent.offsetWidth >= 140 && !/open/i.test(parent.textContent || ""));
       const box = useParent ? parent : el;
       box.classList.add("vfb-pro-ph");
       box.dataset.vfbProPh = "1";
@@ -407,10 +448,48 @@
         el.style.justifyContent = "center";
       }
     }
+
+    // B) Inline <svg> or Data-URI SVG placeholders containing "VEER"
+    const svgs = scope.querySelectorAll("svg");
+    for (let i = 0; i < svgs.length; i++) {
+      const sv = svgs[i];
+      if (sv.dataset.vfbProPh === "1") continue;
+      if (/^veer$/i.test((sv.textContent || "").trim()) && sv.parentElement && sv.parentElement.offsetHeight >= 80) {
+        const par = sv.parentElement;
+        sv.dataset.vfbProPh = "1";
+        sv.style.display = "none";
+        par.classList.add("vfb-pro-ph");
+        if (!par.querySelector(".vfb-pro-ph-txt")) {
+          const d = document.createElement("div");
+          d.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;";
+          d.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
+          par.appendChild(d);
+        }
+      }
+    }
+    const imgs = scope.querySelectorAll("img");
+    for (let i = 0; i < imgs.length; i++) {
+      const im = imgs[i];
+      if (im.dataset.vfbProPh === "1") continue;
+      const src = im.getAttribute("src") || "";
+      if (src.startsWith("data:image/svg") && /VEER/i.test(decodeURIComponent(src))) {
+        const par = im.parentElement;
+        if (!par) continue;
+        im.dataset.vfbProPh = "1";
+        im.style.display = "none";
+        par.classList.add("vfb-pro-ph");
+        if (!par.querySelector(".vfb-pro-ph-txt")) {
+          const d = document.createElement("div");
+          d.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;";
+          d.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
+          par.appendChild(d);
+        }
+      }
+    }
   }
 
   /* =====================================================================
-   * 3. POWERFUL TOP SERVER 3 (Multi-Engine Chrome Frame + Hranker Support)
+   * 3. POWERFUL TOP SERVER 3 (Zero Mojibake, 1-Line Row, Multi-Engine)
    * ===================================================================== */
   let srv3Active = false;
 
@@ -426,7 +505,7 @@
     });
     if (btn3) {
       btn3.classList.toggle("active", !!activeSrv3);
-      btn3.textContent = activeSrv3 ? "• Server 3" : "Server 3";
+      btn3.textContent = "Server 3";
     }
   }
 
@@ -465,9 +544,9 @@
       'function killHls(){if(hls){try{hls.destroy();}catch(e){}hls=null;}}' +
       'function next(){' +
       '  clearTimeout(timer);killHls();' +
-      '  if(idx>=list.length){msg("Stream unavailable — try Server 1/2");return;}' +
+      '  if(idx>=list.length){msg("Stream unavailable - try Server 1/2");return;}' +
       '  var item=list[idx++];' +
-      '  msg("Server 3 • " + item.label);' +
+      '  msg("Server 3 - " + item.label);' +
       '  var isM3u8=/\\.m3u8|\\/api\\/stream/i.test(item.url);' +
       '  timer=setTimeout(function(){if(!started&&v.readyState<2)next();},7000);' +
       '  if(item.mode==="native"){' +
@@ -500,7 +579,6 @@
     const v = pEl.querySelector("video");
     if (!v || !v.parentElement) return;
 
-    // Place Server 3 wrap DIRECTLY IN THE TOP VIDEO SLOT (exact same spot as <video>!)
     let wrap = document.getElementById("vfb-srv3-wrap");
     let fr = document.getElementById("vfb-frame-player");
     if (!wrap) {
@@ -521,7 +599,6 @@
     const curTime = v.currentTime || 0;
     const canNativeHls = !!(v.canPlayType && (v.canPlayType("application/vnd.apple.mpegurl") || v.canPlayType("application/x-mpegURL")));
 
-    // Build prioritized multi-engine source queue (Hranker Direct + Native Chrome + Resilient HLS + EdgeOne)
     const sources = [];
     const seen = new Set();
     function addSrc(label, url, mode) {
@@ -545,13 +622,10 @@
       addSrc("Direct Hranker HLS", direct, "hls");
       addSrc("Raw Proxy Fallback", location.origin + "/api/rawproxy?u=" + encodeURIComponent(direct), "hls");
     }
-
-    if (!sources.length) {
-      const fallbackSrc = (v.src && !v.src.startsWith("blob:")) ? v.src : "";
-      if (fallbackSrc) addSrc("Direct Stream", fallbackSrc, "native");
+    if (!sources.length && v.src && !v.src.startsWith("blob:")) {
+      addSrc("Direct Stream", v.src, "native");
     }
 
-    // Pause native player & swap cleanly at top
     try { v.pause(); } catch (_) {}
     v.style.display = "none";
     wrap.style.display = "block";
@@ -560,8 +634,6 @@
 
     if (sources.length) {
       fr.srcdoc = buildFrameSrcdoc(sources, curTime);
-    } else {
-      fr.srcdoc = '<!doctype html><html><body style="margin:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;font-size:13px">Pehle kisi lecture par Watch click karein</body></html>';
     }
   }
 
@@ -578,6 +650,7 @@
       }
     }
     if (!srv2Btn || !srv2Btn.parentElement) return;
+    srv2Btn.parentElement.classList.add("vfb-srv-row");
 
     const btn3 = document.createElement("button");
     btn3.id = "vfb-srv3-btn";
@@ -590,7 +663,6 @@
     });
     srv2Btn.insertAdjacentElement("afterend", btn3);
 
-    // Exit Server 3 whenever user switches back to Server 1/2, Close, Prev, Next, or Reload
     pEl.addEventListener("click", function(ev) {
       const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
       if (!b || b.id === "vfb-srv3-btn") return;
@@ -602,153 +674,195 @@
   }
 
   /* =====================================================================
-   * 4. WATCH BUTTON ON FAR RIGHT OF VIDEO NAME LINE (Above Star & Circle)
+   * 4. CLASS-INDEPENDENT LECTURE CARD LAYOUT:
+   *    [Num] | [Title + PDFs] | [Watch (Top Right) over (Star + Circle)]
    * ===================================================================== */
-  function layoutLectureCardsV4() {
+  function isWatchButton(el) {
+    if (!el) return false;
+    const t = (el.textContent || "").trim();
+    return /^(?:▶|►|\u25b6)?\s*watch(?:\b|\s*\|)/i.test(t);
+  }
+
+  function findLectureCard(wb, cl) {
+    let cur = wb.parentElement;
+    let best = null;
+    while (cur && cur !== cl && cur !== document.body) {
+      let wCnt = 0;
+      const bs = cur.querySelectorAll("button, a");
+      for (let i = 0; i < bs.length; i++) {
+        if (isWatchButton(bs[i])) wCnt++;
+        if (wCnt > 1) break;
+      }
+      if (wCnt > 1) break;
+      if (/\b\d+\s+lectures\b/i.test(cur.textContent || "")) break;
+      best = cur;
+      cur = cur.parentElement;
+    }
+    return best;
+  }
+
+  function layoutLectureCardsV5() {
     const cl = document.getElementById("course-list");
     if (!cl) return;
-    const btns = cl.querySelectorAll("button, a");
-    for (let i = 0; i < btns.length; i++) {
-      const wb = btns[i];
-      if (wb.classList.contains("vfb-watch-v4")) continue;
-      const btxt = (wb.textContent || "").trim();
-      if (!/(?:^|▶\s*|►\s*)watch(?:\b|\s*\|)/i.test(btxt)) continue;
 
-      const card = wb.closest("[data-key], .lec, .lcard, .lrow, .lec-row");
-      if (!card || card.dataset.vfbLayoutV4 === "1") continue;
+    const allBtns = cl.querySelectorAll("button, a");
+    for (let i = 0; i < allBtns.length; i++) {
+      const wb = allBtns[i];
+      if (wb.classList.contains("vfb-watch-v5")) continue;
+      if (!isWatchButton(wb)) continue;
 
-      // Identify existing direct children of card: [numBadge?, midCol, rightCol?]
-      const kids = Array.from(card.children);
+      const card = findLectureCard(wb, cl);
+      if (!card || card.dataset.vfbLayoutV5 === "1") continue;
 
-      // Find the title element
-      let titleEl = card.querySelector("h3, h4, .lec-title, .ltitle, .l-title, .title, .name");
-      if (!titleEl) {
-        const cands = card.querySelectorAll("div, p, span");
-        for (let j = 0; j < cands.length; j++) {
-          const d = cands[j];
-          if (d === wb || d.contains(wb) || wb.contains(d) || d.closest("button, a")) continue;
-          const t = (d.textContent || "").trim();
-          if (!t || /^\d{1,4}$/.test(t) || /^[★☆○✓✔]$/.test(t)) continue;
-          if (d.children.length === 0 || (d.children.length <= 2 && t.length > 4)) {
-            titleEl = d;
-            break;
-          }
+      // 1. Find Title element (longest non-button text inside card)
+      let titleEl = null;
+      let bestLen = 0;
+      const textCands = card.querySelectorAll("h3, h4, div, p, span");
+      for (let j = 0; j < textCands.length; j++) {
+        const d = textCands[j];
+        if (d === wb || d.contains(wb) || wb.contains(d)) continue;
+        if (d.closest("button, a")) continue;
+        // Skip containers that hold buttons
+        if (d.querySelector("button, a")) continue;
+        const t = (d.textContent || "").trim();
+        if (!t || /^\d{1,4}$/.test(t) || t.length < 3) continue;
+        if (t.length > bestLen) {
+          bestLen = t.length;
+          titleEl = d;
         }
       }
       if (!titleEl) continue;
 
-      // Collect Star & Complete-Circle buttons/controls (handles SVG or text icons!)
-      const iconEls = [];
-      card.querySelectorAll("button, input[type='checkbox'], .star, .chk, .check, .done-btn, [class*='star'], [class*='check'], [class*='done'], [aria-label*='star' i], [aria-label*='complete' i]").forEach(function(el) {
-        if (el === wb || el.contains(wb) || wb.contains(el)) return;
-        const tx = (el.textContent || "").trim();
-        // Exclude PDF / Notes / Watch buttons
-        if (/watch|pdf|notes|download|class|lecture/i.test(tx)) return;
-        if (!iconEls.some(function(x) { return x.contains(el) || el.contains(x); })) {
-          iconEls.push(el);
-        }
-      });
-
-      // Find the original right-side column if card already had one containing the star/circle
-      let oldRightParent = null;
-      if (iconEls.length) {
-        for (let k = kids.length - 1; k >= 0; k--) {
-          if (kids[k] !== titleEl && !kids[k].contains(titleEl) && iconEls.some(function(ic) { return kids[k] === ic || kids[k].contains(ic); })) {
-            oldRightParent = kids[k];
-            break;
-          }
+      // 2. Find Number badge (small left box with just digits)
+      let numEl = null;
+      const kids = Array.from(card.children);
+      for (let k = 0; k < kids.length; k++) {
+        const t = (kids[k].textContent || "").trim();
+        if (/^\d{1,4}$/.test(t) && !kids[k].querySelector("button, a")) {
+          numEl = kids[k];
+          break;
         }
       }
 
-      // Build clean far-right column: Watch button at TOP (aligned with video name), Star + Circle row right below
+      // 3. Separate PDF/Notes buttons vs Star/Circle action icons
+      const pdfEls = [];
+      const iconEls = [];
+      card.querySelectorAll("button, a, input[type='checkbox'], [role='button'], [onclick], [class*='star'], [class*='chk'], [class*='check'], [class*='done'], [class*='circle']").forEach(function(el) {
+        if (el === wb || el === numEl || el === titleEl || el.contains(wb) || wb.contains(el) || el.contains(titleEl)) return;
+        const tx = (el.textContent || "").trim();
+        const cls = ((el.className || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("title") || "")).toLowerCase();
+        const isIcon = (
+          tx.length <= 2 ||
+          /star|fav|bookmark|check|done|complete|circle|tick|chk/.test(cls)
+        ) && !/pdf|notes|sheet|class|doc|download/i.test(tx);
+
+        if (isIcon) {
+          if (!iconEls.some(function(x) { return x.contains(el) || el.contains(x); })) iconEls.push(el);
+        } else {
+          if (!pdfEls.some(function(x) { return x.contains(el) || el.contains(x); })) pdfEls.push(el);
+        }
+      });
+
+      // 4. Build clean 3-part flex layout inside card
+      const midCol = document.createElement("div");
+      midCol.className = "vfb-mid-v5";
+      titleEl.classList.add("vfb-lec-title-v5");
+      midCol.appendChild(titleEl);
+
+      if (pdfEls.length) {
+        const pdfRow = document.createElement("div");
+        pdfRow.className = "vfb-pdf-v5";
+        pdfEls.forEach(function(pe) { pdfRow.appendChild(pe); });
+        midCol.appendChild(pdfRow);
+      }
+
       const rightCol = document.createElement("div");
-      rightCol.className = "vfb-right-v4";
-      wb.classList.add("vfb-watch-v4");
+      rightCol.className = "vfb-right-v5";
+      wb.classList.add("vfb-watch-v5");
       rightCol.appendChild(wb);
 
       if (iconEls.length) {
         const iconRow = document.createElement("div");
-        iconRow.className = "vfb-icons-v4";
+        iconRow.className = "vfb-icons-v5";
         iconEls.forEach(function(ic) { iconRow.appendChild(ic); });
         rightCol.appendChild(iconRow);
       }
 
-      if (oldRightParent && oldRightParent !== rightCol && oldRightParent.children.length === 0 && !(oldRightParent.textContent || "").trim()) {
-        oldRightParent.remove();
-      }
-
-      // Ensure middle column takes full remaining space & clean PDF wrapping
-      const midCol = kids.find(function(k) { return k === titleEl || k.contains(titleEl); });
-      if (midCol && midCol !== card) {
-        midCol.classList.add("vfb-mid-v4");
-        // Compact any PDF wrapper inside midCol
-        midCol.querySelectorAll("div").forEach(function(d) {
-          if (d !== titleEl && !d.contains(titleEl) && d.querySelector("button, a")) {
-            d.classList.add("vfb-pdf-v4");
-          }
-        });
-      }
-
-      titleEl.classList.add("vfb-lec-title-v4");
+      // Clear card's old leftover empty wrappers & append clean columns
+      while (card.firstChild) card.removeChild(card.firstChild);
+      if (numEl) card.appendChild(numEl);
+      card.appendChild(midCol);
       card.appendChild(rightCol);
-      card.classList.add("vfb-card-v4");
-      card.dataset.vfbLayoutV4 = "1";
+      card.classList.add("vfb-card-v5");
+      card.dataset.vfbLayoutV5 = "1";
     }
   }
 
-  // Close Server 3 frame whenever user picks a new lecture in #course-list
   document.addEventListener("click", function(ev) {
     if (!ev.isTrusted) return;
-    if (ev.target && ev.target.closest && ev.target.closest("#course-list .vfb-watch-v4, #course-list [data-key]")) {
+    if (ev.target && ev.target.closest && ev.target.closest("#course-list .vfb-watch-v5")) {
       closeFrameMode();
     }
   }, true);
 
-  function bootMasterV4() {
+  function bootMasterV5() {
     hookHlsLoadSource();
     injectHeaderLogo();
     upgradeVeerPlaceholders();
     injectServer3Button();
-    layoutLectureCardsV4();
+    layoutLectureCardsV5();
 
-    // Ensure <video> never has native autoplay attribute
     const v = document.querySelector("#player video, .player video, video");
-    if (v) {
-      v.autoplay = false;
-      v.removeAttribute("autoplay");
-    }
+    if (v) { v.autoplay = false; v.removeAttribute("autoplay"); }
 
-    const bg = document.getElementById("batch-grid");
-    if (bg && !bg.dataset.vfbObs4) {
-      bg.dataset.vfbObs4 = "1";
-      new MutationObserver(upgradeVeerPlaceholders).observe(bg, { childList: true });
-    }
+    // Throttled lightweight observer ONLY on #course-list and batch container
+    let clRaf = 0;
     const cl = document.getElementById("course-list");
-    if (cl && !cl.dataset.vfbObs4) {
-      cl.dataset.vfbObs4 = "1";
+    if (cl && !cl.dataset.vfbObs5) {
+      cl.dataset.vfbObs5 = "1";
       new MutationObserver(function() {
-        layoutLectureCardsV4();
-        injectServer3Button();
-      }).observe(cl, { childList: true });
+        if (clRaf) return;
+        clRaf = requestAnimationFrame(function() {
+          clRaf = 0;
+          layoutLectureCardsV5();
+          injectServer3Button();
+        });
+      }).observe(cl, { childList: true, subtree: true });
     }
 
-    setTimeout(function() {
-      hookHlsLoadSource();
-      injectHeaderLogo();
-      upgradeVeerPlaceholders();
-      injectServer3Button();
-      layoutLectureCardsV4();
-    }, 350);
+    let phTimer = 0;
+    const homeRoot = document.getElementById("batch-grid") || document.getElementById("batches") || document.getElementById("grid") || document.getElementById("home");
+    if (homeRoot && !homeRoot.dataset.vfbObs5) {
+      homeRoot.dataset.vfbObs5 = "1";
+      new MutationObserver(function() {
+        clearTimeout(phTimer);
+        phTimer = setTimeout(function() {
+          injectHeaderLogo();
+          upgradeVeerPlaceholders();
+        }, 80);
+      }).observe(homeRoot, { childList: true, subtree: true });
+    }
+
+    [250, 800, 1800].forEach(function(ms) {
+      setTimeout(function() {
+        hookHlsLoadSource();
+        injectHeaderLogo();
+        upgradeVeerPlaceholders();
+        injectServer3Button();
+        layoutLectureCardsV5();
+      }, ms);
+    });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootMasterV4);
+    document.addEventListener("DOMContentLoaded", bootMasterV5);
   } else {
-    bootMasterV4();
+    bootMasterV5();
   }
 })();
 </script>
-<!-- VFB_MASTER_V4_END -->
+<!-- VFB_MASTER_V5_END -->
+
 
 
 
@@ -3678,7 +3792,7 @@ img{display:block;max-width:100%}
 <!-- HOME SCREEN -->
 <section class="screen on" id="home">
   <header class="topbar">
-    <div class="brand"><b>Veer Free Batch</b><small>SELECTION WAY</small></div>
+    <div class="brand vfb-brand-row"><img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="Veer Free Batch" class="vfb-header-logo"><div class="vfb-brand-text"><b>Veer Free Batch</b><small>SELECTION WAY</small></div></div>
     <div class="spacer"></div>
     <a class="top-join" href="https://whatsapp.com/channel/0029Vb9AN1hHltYJ44mLbw1R" target="_blank" rel="noopener">Join</a>
     <button class="icon-btn" id="theme-btn" aria-label="Toggle theme"></button>
@@ -3697,7 +3811,7 @@ img{display:block;max-width:100%}
       <span class="wb-text"><b>Join our WhatsApp Channel</b><small>New batches, lectures &amp; PDF updates</small></span>
       <span class="wb-btn">Join</span>
     </a>
-    <div class="vfb-brand-row"><img src="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg" alt="Veer Free Batch" class="vfb-header-logo"><div class="vfb-brand-text"><div class="footer">Veer Free Batch</div></div></div>
+    <div class="footer">Veer Free Batch</div>
   </main>
 </section>
 
