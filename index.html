@@ -3193,6 +3193,299 @@ img{display:block;max-width:100%}
 <!-- VFB_PIP_CLOSE_END -->
   <link rel="preload" href="/api/batches" as="fetch" crossorigin>
   <style>#vfb-diag{display:none!important;}</style>
+
+<!-- VFB_PLAY_GUARD_START -->
+<script>
+(function(){
+  const INTENT_KEY = "vfb_play_intent_v1";
+  const NAV_KEYS = ["vfb_exact_state_v6", "vfb_exact_state_v5"];
+
+  let userWantsPlay = false;
+  let closedByUser = false;
+  let lastUnlockTs = 0;
+  let lastVideoTapTs = 0;
+  let lastPauseBtnTs = 0;
+
+  window.__vfbHlsInstances = window.__vfbHlsInstances || [];
+
+  function setIntent(val) {
+    try { sessionStorage.setItem(INTENT_KEY, val); } catch(e) {}
+    try { localStorage.setItem(INTENT_KEY, val); } catch(e) {}
+  }
+
+  function patchSavedNav(patch) {
+    NAV_KEYS.forEach(function(k) {
+      [sessionStorage, localStorage].forEach(function(st) {
+        try {
+          const raw = st.getItem(k);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj === "object") {
+            Object.assign(obj, patch);
+            st.setItem(k, JSON.stringify(obj));
+          }
+        } catch(e) {}
+      });
+    });
+  }
+
+  function destroyAllHls() {
+    const list = window.__vfbHlsInstances || [];
+    while (list.length) {
+      const h = list.pop();
+      try { if (h && h.stopLoad) h.stopLoad(); } catch(e) {}
+      try { if (h && h.detachMedia) h.detachMedia(); } catch(e) {}
+      try { if (h && h.destroy) h.destroy(); } catch(e) {}
+    }
+    try {
+      if (typeof hls !== "undefined" && hls && hls.destroy) {
+        try { hls.stopLoad(); } catch(e) {}
+        try { hls.detachMedia(); } catch(e) {}
+        hls.destroy();
+      }
+    } catch(e) {}
+  }
+
+  function wrapHlsTracker() {
+    if (!window.Hls || window.Hls.__vfbTrackWrapped) return;
+    const Orig = window.Hls;
+    try {
+      window.Hls = new Proxy(Orig, {
+        construct(target, args, newTarget) {
+          const inst = Reflect.construct(target, args, newTarget);
+          window.__vfbHlsInstances.push(inst);
+          if (window.__vfbHlsInstances.length > 6) {
+            window.__vfbHlsInstances.shift();
+          }
+          return inst;
+        }
+      });
+      window.Hls.__vfbTrackWrapped = true;
+    } catch(e) {}
+  }
+  wrapHlsTracker();
+  document.addEventListener("DOMContentLoaded", wrapHlsTracker);
+
+  function stopMediaElements(clearSrc) {
+    document.querySelectorAll("video, audio").forEach(function(m) {
+      try { m.pause(); } catch(e) {}
+      if (clearSrc) {
+        try {
+          m.removeAttribute("src");
+          m.querySelectorAll("source").forEach(function(s) { s.remove(); });
+          m.load();
+        } catch(e) {}
+      }
+    });
+  }
+
+  function unlockPlay() {
+    closedByUser = false;
+    userWantsPlay = true;
+    lastUnlockTs = Date.now();
+    setIntent("play");
+    patchSavedNav({ wasPaused: false });
+  }
+
+  function lockPause() {
+    userWantsPlay = false;
+    setIntent("paused");
+    patchSavedNav({ wasPaused: true });
+    stopMediaElements(false);
+  }
+
+  function lockClose() {
+    userWantsPlay = false;
+    closedByUser = true;
+    setIntent("closed");
+    destroyAllHls();
+    stopMediaElements(true);
+    patchSavedNav({
+      playerOpen: false,
+      wasPaused: true,
+      lectureKey: "",
+      lectureUrl: "",
+      lectureTitle: ""
+    });
+
+    // Kill any late async HLS/fallback resurrection
+    [60, 220, 600].forEach(function(ms) {
+      setTimeout(function() {
+        if (!closedByUser) return;
+        destroyAllHls();
+        stopMediaElements(true);
+        const pEl = document.getElementById("player") || document.querySelector(".player");
+        if (pEl) pEl.classList.remove("on", "mini", "pip", "floating", "vfb-pip-active");
+      }, ms);
+    });
+  }
+
+  window.__vfbUnlockPlay = unlockPlay;
+  window.__vfbLockPause = lockPause;
+  window.__vfbHardStopVideo = lockClose;
+
+  function canAllowPlay(mediaEl) {
+    if (closedByUser) return false;
+    if (userWantsPlay) return true;
+    const pEl = mediaEl.closest ? mediaEl.closest("#player, .player") : null;
+    const isPip = !!(pEl && pEl.classList.contains("vfb-pip-active"));
+    if (!isPip && (Date.now() - lastVideoTapTs < 1000)) {
+      userWantsPlay = true;
+      setIntent("play");
+      return true;
+    }
+    return false;
+  }
+
+  // Hard gate on JS video.play() so restore/fallback/HLS can NEVER auto-play after pause or cut
+  const origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    if (this.tagName === "VIDEO" || this.tagName === "AUDIO") {
+      if (!canAllowPlay(this)) {
+        try { this.pause(); } catch(e) {}
+        return Promise.resolve();
+      }
+    }
+    return origPlay.apply(this, arguments);
+  };
+
+  // Catch any native play/playing event triggered without user intent
+  function enforceOnPlayEvent(ev) {
+    const m = ev.target;
+    if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
+    if (!canAllowPlay(m)) {
+      try { m.pause(); } catch(e) {}
+    } else {
+      patchSavedNav({ wasPaused: false });
+    }
+  }
+  document.addEventListener("play", enforceOnPlayEvent, true);
+  document.addEventListener("playing", enforceOnPlayEvent, true);
+
+  // Sync user-initiated pauses (native controls / headset / notification)
+  document.addEventListener("pause", function(ev) {
+    const m = ev.target;
+    if (!m || (m.tagName !== "VIDEO" && m.tagName !== "AUDIO")) return;
+    if (m.seeking || m.ended) return;
+    const recentTap = (Date.now() - lastVideoTapTs < 1300) || (Date.now() - lastPauseBtnTs < 1300);
+    if (recentTap || (Date.now() - lastUnlockTs > 1800 && m.readyState >= 2)) {
+      userWantsPlay = false;
+      setIntent("paused");
+      patchSavedNav({ wasPaused: true });
+    }
+  }, true);
+
+  // Never auto-resume on returning from background/tab switch if paused or closed
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "visible" && (!userWantsPlay || closedByUser)) {
+      stopMediaElements(closedByUser);
+    }
+  });
+
+  function isCloseButton(btn) {
+    if (!btn) return false;
+    if (btn.id === "vfb-pip-x-btn" || btn.classList.contains("vfb-orig-close-btn")) return true;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    return txt === "close" || txt === "× close" || txt === "✕ close";
+  }
+
+  function isNonPlayPlayerBtn(btn) {
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    const idCls = ((btn.id || "") + " " + (btn.className || "")).toLowerCase();
+    if (/server\s*[12]|fullscreen|audio|download|share|mark\s*complete|completed|close|speed|quality/.test(txt)) return true;
+    if (/srv-|speed|qual|audio|dl|download|share|mark|full|close/.test(idCls)) return true;
+    return false;
+  }
+
+  function isPlayPauseBtn(btn) {
+    if (!btn || isCloseButton(btn) || isNonPlayPlayerBtn(btn)) return false;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    const idCls = ((btn.id || "") + " " + (btn.className || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
+    if (/play|pause|toggle/.test(idCls)) return true;
+    if (txt === "" || txt === "▶" || txt === "⏸" || txt === "►") return true;
+    return false;
+  }
+
+  // Track direct taps on <video> (only in full player, not PiP expand tap)
+  ["pointerdown", "touchstart", "click"].forEach(function(evName) {
+    document.addEventListener(evName, function(ev) {
+      if (!ev.isTrusted) return;
+      const t = ev.target;
+      if (!t) return;
+      if (t.tagName === "VIDEO") {
+        const pEl = t.closest ? t.closest("#player, .player") : null;
+        if (!pEl || !pEl.classList.contains("vfb-pip-active")) {
+          lastVideoTapTs = Date.now();
+        }
+      }
+    }, { passive: true, capture: true });
+  });
+
+  // Capture user intent BEFORE app's own click handlers fire
+  document.addEventListener("click", function(ev) {
+    if (!ev.isTrusted) return;
+    const t = ev.target;
+    if (!t || !t.closest) return;
+
+    // 1. Close or PiP X button -> HARD STOP
+    const btn = t.closest("button");
+    if (btn && isCloseButton(btn)) {
+      lockClose();
+      return;
+    }
+
+    // 2. Continue learning card on Home -> allow player to open, but DO NOT auto-play!
+    const contCard = t.closest("#continue, #continue-card, .continue-card, .cont-card");
+    if (contCard || (t.closest && t.closest("section, div") && /continue learning/i.test((t.closest("section, div").textContent || "").slice(0, 60)) && !t.closest("#batch-grid, #course-list, #player"))) {
+      closedByUser = false;
+      userWantsPlay = false;
+      setIntent("paused");
+      return;
+    }
+
+    // 3. Controls inside #player
+    const pEl = t.closest("#player, .player");
+    if (pEl) {
+      if (btn) {
+        const txt = (btn.textContent || "").trim().toLowerCase();
+        // Next / Prev / Reload explicitly start playback
+        if (/^(?:‹\s*prev|prev|next\s*›|next|↻\s*reload|reload)$/i.test(txt)) {
+          unlockPlay();
+          return;
+        }
+        // Play / Pause toggle button
+        if (isPlayPauseBtn(btn)) {
+          const v = pEl.querySelector("video");
+          if (v && !v.paused) {
+            lastPauseBtnTs = Date.now();
+            lockPause();
+          } else {
+            unlockPlay();
+          }
+          return;
+        }
+      }
+      return;
+    }
+
+    // 4. Clicking an explicit lecture row inside #course-list -> PLAY immediately
+    const cl = t.closest("#course-list");
+    if (cl) {
+      if (btn) {
+        const bt = (btn.textContent || "").trim().toLowerCase();
+        if (/pdf|notes|download|save|mark|complete|star|★|☆|all\s*chapters|chapters|topics/.test(bt)) {
+          return;
+        }
+      }
+      const lecEl = t.closest("[data-key], [data-play], [onclick*='playLecture'], .lec, .lrow, .lec-row, .lcard, .item");
+      if (lecEl && !lecEl.hasAttribute("data-topic")) {
+        unlockPlay();
+      }
+    }
+  }, true);
+})();
+</script>
+<!-- VFB_PLAY_GUARD_END -->
 </head>
 <body>
 
