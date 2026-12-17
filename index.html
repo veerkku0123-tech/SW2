@@ -1,1501 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<!-- VFB_MASTER_V5_START -->
-<link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="VEER FREE BATCH - Selection Way">
-<meta property="og:description" content="VEER FREE BATCH - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
-<meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VEER FREE BATCH - Selection Way">
-<meta name="twitter:description" content="Browse all study batches, lecture playlists, and PDF notes in one fast workspace.">
-<meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
-<style>
-  /* 1. Header Logo (Exact Reference Style: 42px crisp circle left of Veer Free Batch + SELECTION WAY) */
-  .topbar .brand.vfb-brand-row, .vfb-brand-row {
-    display: inline-flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 10px !important;
-    min-width: 0 !important;
-  }
-  .vfb-brand-text {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-  }
-  .vfb-header-logo {
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    flex-shrink: 0 !important;
-    border: 1.5px solid rgba(15, 23, 42, 0.18) !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16) !important;
-    background: #ffffff !important;
-    display: block !important;
-  }
-
-  /* 2. Luxury Professional VEER Placeholder Thumbnail (v7 Broken-Banner + Big Bold Font) */
-  .vfb-pro-ph {
-    position: relative !important;
-    overflow: hidden !important;
-    background:
-      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.42), transparent 52%),
-      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.25), transparent 50%),
-      linear-gradient(135deg, #060b19 0%, #0f1b3d 52%, #1d1a4c 100%) !important;
-  }
-  .vfb-pro-ph::before,
-  .vfb-pro-ph::after {
-    content: none !important;
-    display: none !important;
-  }
-  .vfb-pro-ph > :not(.vfb-ph-inner):not(img) {
-    z-index: 5 !important;
-  }
-  .vfb-ph-inner {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 2 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    pointer-events: none !important;
-    padding: 12px !important;
-    background:
-      radial-gradient(circle at 20% 24%, rgba(99, 102, 241, 0.36), transparent 52%),
-      radial-gradient(circle at 82% 80%, rgba(245, 158, 11, 0.22), transparent 50%),
-      linear-gradient(135deg, #060b19 0%, #0f1b3d 52%, #1d1a4c 100%) !important;
-  }
-  .vfb-pro-ph-txt {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 54px !important;
-    font-weight: 900 !important;
-    letter-spacing: 10px !important;
-    padding-left: 10px !important;
-    line-height: 1 !important;
-    background: linear-gradient(180deg, #ffffff 10%, #e0e7ff 58%, #93c5fd 100%) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6)) !important;
-  }
-  .vfb-pro-ph-bar {
-    width: 58px !important;
-    height: 3px !important;
-    border-radius: 99px !important;
-    background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b) !important;
-    margin: 10px auto 7px !important;
-  }
-  .vfb-pro-ph-sub {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: 5px !important;
-    padding-left: 5px !important;
-    color: rgba(226, 232, 240, 0.88) !important;
-    text-transform: uppercase !important;
-  }
-
-  /* 3. Single-Line Full Batch Name & Compact Professional Typography */
-  #course-title {
-    font-size: clamp(12.2px, 3.6vw, 15px) !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    letter-spacing: -0.2px !important;
-    display: block !important;
-    max-width: 100% !important;
-  }
-  body {
-    font-size: 13px !important;
-    line-height: 1.35 !important;
-  }
-  .bcard h2, .bcard h3, .bcard .title, .bcard .bname, .bcard .b-title {
-    font-size: 15px !important;
-    line-height: 1.28 !important;
-  }
-  .bcard p, .bcard .desc, .bcard .sub {
-    font-size: 12px !important;
-    line-height: 1.32 !important;
-  }
-  #course-list h2, #course-list h3, #course-list .sec-title, #course-list .sh,
-  #course-list .topic-head, #course-list .ch-title {
-    font-size: 15px !important;
-    line-height: 1.25 !important;
-  }
-  #course-list .vfb-lec-title-v5 {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 12.2px !important;
-    line-height: 1.32 !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    word-break: break-word !important;
-  }
-  #player h2, #player h3, #player .ptitle, #player .p-title, #p-title, #player-title {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 13.5px !important;
-    line-height: 1.3 !important;
-    font-weight: 600 !important;
-  }
-  #player button, #player select {
-    font-size: 11.6px !important;
-  }
-
-  /* 4. Lecture Card v5: Watch Button Far Right on Video Name Line, Star + Circle Side-by-Side Below */
-  .vfb-card-v5 {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    padding: 10px !important;
-  }
-  .vfb-mid-v5 {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-  }
-  .vfb-right-v5 {
-    flex: 0 0 auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important;
-    justify-content: flex-start !important;
-    gap: 7px !important;
-    margin-left: auto !important;
-    padding-left: 4px !important;
-  }
-  .vfb-watch-v5 {
-    padding: 5px 8px !important;
-    font-size: 10.8px !important;
-    font-weight: 700 !important;
-    line-height: 1.15 !important;
-    border-radius: 8px !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-  }
-  .vfb-icons-v5 {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 7px !important;
-  }
-  .vfb-icons-v5 > * {
-    margin: 0 !important;
-  }
-  .vfb-pdf-v5 {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 5px !important;
-    margin: 0 !important;
-  }
-  .vfb-pdf-v5 > * {
-    font-size: 10.8px !important;
-    padding: 3.5px 8px !important;
-    margin: 0 !important;
-  }
-
-  /* 5. Clean Single-Line Server 1 / Server 2 / Server 3 Row (Zero Mojibake Dot!) */
-  .vfb-srv-row {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 5px !important;
-    overflow-x: auto !important;
-  }
-  .vfb-srv-row button {
-    padding: 5px 9px !important;
-    font-size: 11.2px !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-  }
-  #vfb-srv3-btn {
-    padding: 5px 9px !important;
-    border-radius: 999px;
-    border: 1.5px solid #cbd5e1;
-    background: #f1f5f9;
-    color: #0f172a;
-    font-size: 11.2px !important;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
-    touch-action: manipulation;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  #vfb-srv3-btn.active {
-    background: #0f172a !important;
-    color: #ffffff !important;
-    border-color: #10b981 !important;
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28) !important;
-  }
-  #vfb-srv3-btn.active::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #34d399;
-    flex-shrink: 0;
-  }
-  .vfb-srv-dim {
-    background: #eef2f6 !important;
-    color: #475569 !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: none !important;
-  }
-  #vfb-srv3-wrap {
-    display: none;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-  }
-  #vfb-frame-player {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-    background: #000;
-  }
-</style>
-<script>
-(function(){
-  const LOGO_SRC = "https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg";
-
-  /* =====================================================================
-   * 0. STREAM URL & TOKEN CAPTURE FOR SERVER 3
-   * ===================================================================== */
-  window.__vfbStreamMeta = { token: "", directUrl: "", srv1: "", srv2: "", raw: "" };
-
-  function decodeVfbToken(tok) {
-    if (!tok) return "";
-    try {
-      let t = tok.replace(/-/g, "+").replace(/_/g, "/");
-      while (t.length % 4) t += "=";
-      const bin = atob(t);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
-      const raw = new TextDecoder().decode(bytes);
-      try {
-        const j = JSON.parse(raw);
-        if (typeof j === "string" && j.startsWith("http")) return j.replace(/ /g, "%20");
-        if (j && typeof j === "object") {
-          for (const k of ["u", "v", "url", "src", "link", "file"]) {
-            if (typeof j[k] === "string" && j[k].startsWith("http")) return j[k].replace(/ /g, "%20");
-          }
-        }
-      } catch (_) {
-        if (raw.startsWith("http")) return raw.replace(/ /g, "%20");
-      }
-    } catch (_) {}
-    return "";
-  }
-
-  function recordStreamUrl(u) {
-    if (!u || typeof u !== "string") return;
-    if (u.startsWith("blob:") || u.startsWith("data:")) return;
-    if (!/\/api\/stream|\.m3u8|\.mp4|hranker|edgeone/i.test(u)) return;
-    try {
-      const parsed = new URL(u, location.origin);
-      const tok = parsed.searchParams.get("t") || "";
-      if (tok) {
-        window.__vfbStreamMeta.token = tok;
-        const dec = decodeVfbToken(tok);
-        if (dec) window.__vfbStreamMeta.directUrl = dec;
-        window.__vfbStreamMeta.srv1 = location.origin + "/api/stream?t=" + encodeURIComponent(tok) + "&srv=1";
-        window.__vfbStreamMeta.srv2 = location.origin + "/api/stream?t=" + encodeURIComponent(tok) + "&srv=2";
-        window.__vfbStreamMeta.raw = parsed.href;
-        return;
-      }
-      if (/\.m3u8|\.mp4/i.test(parsed.pathname)) {
-        window.__vfbStreamMeta.raw = parsed.href;
-        if (!parsed.pathname.startsWith("/api/")) {
-          window.__vfbStreamMeta.directUrl = parsed.href;
-        }
-      }
-    } catch (_) {}
-  }
-
-  try {
-    const _origFetch = window.fetch;
-    window.fetch = function(input, init) {
-      try {
-        const u = (typeof input === "string") ? input : (input && input.url ? input.url : "");
-        if (u) recordStreamUrl(u);
-      } catch (_) {}
-      return _origFetch.apply(this, arguments);
-    };
-  } catch (_) {}
-
-  try {
-    const _origOpen = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function(method, url) {
-      try { if (typeof url === "string") recordStreamUrl(url); } catch (_) {}
-      return _origOpen.apply(this, arguments);
-    };
-  } catch (_) {}
-
-  function hookHlsLoadSource() {
-    try {
-      if (window.Hls && window.Hls.prototype && !window.Hls.prototype.__vfbSrcHooked) {
-        const _origLoad = window.Hls.prototype.loadSource;
-        window.Hls.prototype.loadSource = function(src) {
-          recordStreamUrl(src);
-          return _origLoad.apply(this, arguments);
-        };
-        window.Hls.prototype.__vfbSrcHooked = true;
-      }
-    } catch (_) {}
-  }
-
-  /* =====================================================================
-   * 1. HEADER LOGO (Anchored strictly on "SELECTION WAY" in the top bar!)
-   * ===================================================================== */
-  function injectHeaderLogo() {
-    const logos = document.querySelectorAll(".vfb-header-logo");
-    for (let i = 1; i < logos.length; i++) {
-      logos[i].remove();
-    }
-  }
-
-  /* =====================================================================
-   * 2. LUXURY VEER PLACEHOLDER THUMBNAILS (Scans all Home cards reliably)
-   * ===================================================================== */
-  function applyLuxuryPh(box) {
-    if (!box || box.dataset.vfbProPh === "1") return;
-    box.classList.add("vfb-pro-ph");
-    box.dataset.vfbProPh = "1";
-    // Hide plain old VEER text nodes inside thumbnail box (keep category badge untouched!)
-    box.querySelectorAll("div, span, p, svg").forEach(function(el) {
-      if (el.classList.contains("vfb-ph-inner") || el.closest(".vfb-ph-inner")) return;
-      if (/^veer$/i.test((el.textContent || "").trim())) {
-        el.style.display = "none";
-      }
-    });
-    if (!box.querySelector(".vfb-ph-inner")) {
-      const inner = document.createElement("div");
-      inner.className = "vfb-ph-inner";
-      inner.innerHTML =
-        '<span class="vfb-pro-ph-txt">VEER</span>' +
-        '<span class="vfb-pro-ph-bar"></span>' +
-        '<span class="vfb-pro-ph-sub">FREE BATCH</span>';
-      box.appendChild(inner);
-    }
-  }
-
-  function findThumbBoxForCard(card) {
-    if (!card) return null;
-    const direct = card.querySelector(".bthumb, .thumb, .card-img, .img-wrap, .banner, .media, .b-img, .cover");
-    if (direct) return direct;
-    const kids = Array.from(card.children);
-    for (let i = 0; i < kids.length; i++) {
-      const k = kids[i];
-      if (k.querySelector("img") || k.offsetHeight >= 95) return k;
-    }
-    return null;
-  }
-
-  function bindThumbErrorWatcher() {
-    if (window.__vfbPhErrBound) return;
-    window.__vfbPhErrBound = true;
-    document.addEventListener("error", function(ev) {
-      const im = ev.target;
-      if (!im || im.tagName !== "IMG") return;
-      const card = im.closest ? im.closest(".bcard, [data-bid], [data-id], article, button") : null;
-      if (!card || !card.closest("#home, #view-home, #screen-home, #batch-grid, main")) return;
-      im.dataset.vfbErr = "1";
-      im.style.display = "none";
-      const box = im.parentElement || findThumbBoxForCard(card);
-      if (box && box !== card) applyLuxuryPh(box);
-    }, true);
-  }
-
-  function upgradeVeerPlaceholders() {
-    bindThumbErrorWatcher();
-    const scope = document.getElementById("batch-grid") || document.getElementById("home") || document.body;
-    if (!scope) return;
-
-    // 1. Inspect every batch card's thumbnail container (catches failed /api/file banners & removed imgs)
-    const cards = scope.querySelectorAll(".bcard, [data-bid]");
-    for (let i = 0; i < cards.length; i++) {
-      const box = findThumbBoxForCard(cards[i]);
-      if (!box) continue;
-      const im = box.querySelector("img");
-      if (!im) {
-        applyLuxuryPh(box);
-        continue;
-      }
-      const src = im.getAttribute("src") || "";
-      const isSvgPh = src.startsWith("data:image/svg") && /veer/i.test(decodeURIComponent(src));
-      const isHidden = im.style.display === "none" || im.hidden;
-      const isBroken = im.dataset.vfbErr === "1" || (im.complete && im.naturalWidth === 0);
-      if (isSvgPh || isHidden || isBroken) {
-        im.style.display = "none";
-        applyLuxuryPh(box);
-      } else if (im.complete && im.naturalWidth > 0 && box.dataset.vfbProPh === "1") {
-        // Real banner loaded fine -> clean up placeholder if any
-        box.classList.remove("vfb-pro-ph");
-        delete box.dataset.vfbProPh;
-        const inner = box.querySelector(".vfb-ph-inner");
-        if (inner) inner.remove();
-      }
-    }
-
-    // 2. Fallback: catch any standalone plain "VEER" text placeholder outside cards
-    const nodes = scope.querySelectorAll("div, span, p");
-    for (let i = 0; i < nodes.length; i++) {
-      const el = nodes[i];
-      if (el.closest(".vfb-ph-inner") || el.children.length > 0) continue;
-      if (!/^veer$/i.test((el.textContent || "").trim())) continue;
-      const par = el.parentElement;
-      const box = (par && par.offsetHeight >= 80 && !par.classList.contains("bcard")) ? par : el;
-      applyLuxuryPh(box);
-    }
-  }
-
-  /* =====================================================================
-   * 3. POWERFUL TOP SERVER 3 (Zero Mojibake, 1-Line Row, Multi-Engine)
-   * ===================================================================== */
-  let srv3Active = false;
-
-  function setServerButtonsUI(activeSrv3) {
-    const pEl = document.getElementById("player") || document.querySelector(".player");
-    if (!pEl) return;
-    const btn3 = document.getElementById("vfb-srv3-btn");
-    pEl.querySelectorAll("button").forEach(function(b) {
-      if (b.id === "vfb-srv3-btn") return;
-      if (/server\s*[12]/i.test((b.textContent || "").trim())) {
-        b.classList.toggle("vfb-srv-dim", !!activeSrv3);
-      }
-    });
-    if (btn3) {
-      btn3.classList.toggle("active", !!activeSrv3);
-      btn3.textContent = "Server 3";
-    }
-  }
-
-  function closeFrameMode() {
-    if (!srv3Active) return;
-    srv3Active = false;
-    setServerButtonsUI(false);
-    const wrap = document.getElementById("vfb-srv3-wrap");
-    const fr = document.getElementById("vfb-frame-player");
-    if (fr) fr.srcdoc = "";
-    if (wrap) wrap.style.display = "none";
-    const pEl = document.getElementById("player") || document.querySelector(".player");
-    const v = pEl ? pEl.querySelector("video") : null;
-    if (v) v.style.display = "";
-  }
-
-  function buildFrameSrcdoc(sources, startTime) {
-    const hlsLib = location.origin + "/hls.min.js";
-    const srcJson = JSON.stringify(sources);
-    const seekSec = Math.max(0, Math.floor(Number(startTime) || 0));
-    const closeScr = "<" + "/script>";
-    return '<!doctype html><html><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<style>html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}' +
-      'video{width:100%;height:100%;background:#000;object-fit:contain}' +
-      '#st{position:absolute;top:10px;left:10px;z-index:9;background:rgba(15,23,42,.82);color:#e2e8f0;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none;transition:opacity .25s}' +
-      '</style><script src="' + hlsLib + '">' + closeScr + '
-<!-- VFB_MASTER_V8_START -->
-<style>
-  /* =====================================================================
-   * 1. FULL LUXURY PREMIUM HEADER ("Veer Free Batch" - Zero Ellipsis!)
-   * ===================================================================== */
-  #home .topbar {
-    padding: 8px 10px !important;
-    gap: 6px !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-  }
-  #home .topbar .brand.vfb-brand-row {
-    display: inline-flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 8px !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: visible !important;
-  }
-  #home .topbar .vfb-header-logo {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    border: 2px solid transparent !important;
-    background:
-      linear-gradient(#0f172a, #0f172a) padding-box,
-      linear-gradient(135deg, #f59e0b, #6366f1, #ec4899) border-box !important;
-    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.32) !important;
-    flex-shrink: 0 !important;
-  }
-  #home .topbar .vfb-brand-text {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    min-width: 0 !important;
-    overflow: visible !important;
-  }
-  #home .topbar .vfb-brand-text b {
-    font-family: Georgia, "Times New Roman", "Playfair Display", serif !important;
-    font-size: clamp(15.5px, 4.45vw, 19px) !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.2px !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: visible !important;
-    text-overflow: unset !important;
-    display: inline-block !important;
-    background: linear-gradient(110deg, #09122c 0%, #1e3a8a 46%, #4f46e5 78%, #b45309 100%) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.08)) !important;
-  }
-  html.dark #home .topbar .vfb-brand-text b,
-  body.dark #home .topbar .vfb-brand-text b,
-  [data-theme="dark"] #home .topbar .vfb-brand-text b {
-    background: linear-gradient(110deg, #ffffff 0%, #e0e7ff 45%, #fde68a 82%, #f59e0b 100%) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 1px 6px rgba(245, 158, 11, 0.25)) !important;
-  }
-  #home .topbar .vfb-brand-text small {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 9.2px !important;
-    font-weight: 700 !important;
-    letter-spacing: 2.2px !important;
-    line-height: 1.2 !important;
-    margin-top: 1px !important;
-    color: #b45309 !important;
-    text-transform: uppercase !important;
-    white-space: nowrap !important;
-  }
-  html.dark #home .topbar .vfb-brand-text small,
-  body.dark #home .topbar .vfb-brand-text small,
-  [data-theme="dark"] #home .topbar .vfb-brand-text small {
-    color: #fbbf24 !important;
-  }
-  #home .topbar .spacer {
-    flex: 0 1 6px !important;
-    min-width: 2px !important;
-  }
-  #home .topbar a,
-  #home .topbar button {
-    flex-shrink: 0 !important;
-  }
-  #home .topbar .join-btn,
-  #home .topbar a[href*="whatsapp"],
-  #home .topbar a[href*="t.me"] {
-    padding: 6px 11px !important;
-    font-size: 12px !important;
-    min-width: auto !important;
-  }
-  #home .topbar #theme-btn,
-  #home .topbar .theme-btn,
-  #home .topbar .ico-btn {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-  }
-
-  /* =====================================================================
-   * 2. COMPACT 2-3 LINE VIDEO NAME + FAR-RIGHT WATCH OVER STAR & CIRCLE
-   * ===================================================================== */
-  .vfb-card-v5 {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 7px !important;
-    padding: 8px 9px !important;
-  }
-  .vfb-card-v5 > :first-child:not(.vfb-mid-v5):not(.vfb-right-v5) {
-    width: 26px !important;
-    height: 26px !important;
-    min-width: 26px !important;
-    font-size: 11px !important;
-    border-radius: 7px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-top: 1px !important;
-  }
-  .vfb-mid-v5 {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 5px !important;
-  }
-  #course-list .vfb-lec-title-v5,
-  #course-list .lec-title, #course-list .ltitle, #course-list .l-title,
-  #course-list .lec h3, #course-list .lec h4, #course-list .lcard h3, #course-list .lcard h4 {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 11.4px !important;
-    line-height: 1.28 !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    word-break: break-word !important;
-  }
-  .vfb-right-v5 {
-    flex: 0 0 auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important;
-    justify-content: flex-start !important;
-    gap: 6px !important;
-    margin-left: auto !important;
-    padding-left: 3px !important;
-  }
-  .vfb-watch-v5 {
-    padding: 4.5px 8.5px !important;
-    font-size: 10.6px !important;
-    font-weight: 700 !important;
-    line-height: 1.15 !important;
-    border-radius: 7px !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-  }
-  .vfb-icons-v5 {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 6px !important;
-  }
-  .vfb-icons-v5 > * {
-    margin: 0 !important;
-    transform: scale(0.92);
-    transform-origin: center right;
-  }
-  .vfb-pdf-v5 {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 4px !important;
-    margin: 0 !important;
-  }
-  .vfb-pdf-v5 > * {
-    font-size: 10.2px !important;
-    padding: 3px 7px !important;
-    line-height: 1.2 !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-  }
-  /* Compact player video title too */
-  #player h2, #player h3, #player .ptitle, #player .p-title, #p-title, #player-title {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 12.6px !important;
-    line-height: 1.28 !important;
-    font-weight: 600 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-  }
-
-  /* =====================================================================
-   * 3. SUPER-POWERFUL MULTI-ENGINE PDF VIEWER BAR & CANVAS CONTAINER
-   * ===================================================================== */
-  #vfb-pdf-bar {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    background: #0f172a;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-    overflow-x: auto;
-    flex-shrink: 0;
-    z-index: 20;
-  }
-  #vfb-pdf-bar button, #vfb-pdf-bar a {
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    background: rgba(30, 41, 59, 0.92);
-    color: #e2e8f0;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4.5px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-    cursor: pointer;
-    text-decoration: none;
-    line-height: 1.2;
-    flex-shrink: 0;
-  }
-  #vfb-pdf-bar button.active {
-    background: #10b981;
-    border-color: #10b981;
-    color: #052e16;
-    font-weight: 700;
-  }
-  #vfb-pdf-status {
-    margin-left: auto;
-    font-size: 10.8px;
-    color: #94a3b8;
-    white-space: nowrap;
-    padding-left: 6px;
-  }
-  #vfb-pdf-stage {
-    display: none;
-    flex: 1 1 auto;
-    width: 100%;
-    height: 100%;
-    min-height: 68vh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    background: #1e293b;
-    position: relative;
-    padding: 8px 6px 24px;
-    box-sizing: border-box;
-  }
-  #vfb-pdf-stage.frame-mode {
-    padding: 0;
-    overflow: hidden;
-  }
-  #vfb-pdf-stage canvas {
-    display: block;
-    width: 100%;
-    max-width: 920px;
-    height: auto;
-    margin: 0 auto 10px;
-    background: #fff;
-    border-radius: 6px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  }
-  #vfb-pdf-stage iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 74vh;
-    border: 0;
-    background: #fff;
-    display: block;
-  }
-  .vfb-pdf-msg {
-    color: #e2e8f0;
-    text-align: center;
-    padding: 36px 16px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-</style>
-<script>
-(function(){
-  /* =====================================================================
-   * A. AUTO-FIX PDF.JS WORKER SRC (Fixes infinite "Loading..." on Workers!)
-   * ===================================================================== */
-  let pdfWorkerReady = false;
-  async function ensurePdfWorkerReady() {
-    if (pdfWorkerReady) return;
-    if (!window.pdfjsLib || !window.pdfjsLib.GlobalWorkerOptions) return;
-    const ver = window.pdfjsLib.version || "3.11.174";
-    const cdnWorker = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/" + ver + "/pdf.worker.min.js";
-    try {
-      const r = await fetch("./pdf.worker.min.js", { method: "HEAD" });
-      const ct = (r.headers.get("content-type") || "").toLowerCase();
-      if (r.ok && (ct.includes("javascript") || ct.includes("ecmascript"))) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.min.js";
-      } else {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdnWorker;
-      }
-    } catch (_) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdnWorker;
-    }
-    pdfWorkerReady = true;
-  }
-
-  /* =====================================================================
-   * B. CAPTURE ACTIVE PDF URL + DECODE DIRECT LINK
-   * ===================================================================== */
-  window.__vfbLastPdfUrl = "";
-  window.__vfbLastPdfDirect = "";
-
-  function decodeTokUrl(tok) {
-    if (!tok) return "";
-    try {
-      let t = tok.replace(/-/g, "+").replace(/_/g, "/");
-      while (t.length % 4) t += "=";
-      const bin = atob(t);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
-      const raw = new TextDecoder().decode(bytes);
-      try {
-        const j = JSON.parse(raw);
-        if (typeof j === "string" && j.startsWith("http")) return j.replace(/ /g, "%20");
-        if (j && typeof j === "object") {
-          for (const k of ["u", "v", "url", "src", "link", "file"]) {
-            if (typeof j[k] === "string" && j[k].startsWith("http")) return j[k].replace(/ /g, "%20");
-          }
-        }
-      } catch (_) {
-        if (raw.startsWith("http")) return raw.replace(/ /g, "%20");
-      }
-    } catch (_) {}
-    return "";
-  }
-
-  function trackPdfUrl(u) {
-    if (!u || typeof u !== "string") return;
-    if (!/\/api\/file\b|\.pdf(\?|$)/i.test(u)) return;
-    if (/download=1/i.test(u)) {
-      u = u.replace(/([?&])download=1&?/i, "$1").replace(/[?&]$/, "");
-    }
-    try {
-      const parsed = new URL(u, location.origin);
-      window.__vfbLastPdfUrl = parsed.href;
-      const tok = parsed.searchParams.get("t");
-      if (tok) {
-        const dec = decodeTokUrl(tok);
-        if (dec) window.__vfbLastPdfDirect = dec;
-      } else if (/^https?:\/\//i.test(parsed.href) && !parsed.pathname.startsWith("/api/")) {
-        window.__vfbLastPdfDirect = parsed.href;
-      }
-    } catch (_) {}
-  }
-
-  // Intercept fetch & XHR for /api/file PDF calls
-  try {
-    const _f = window.fetch;
-    window.fetch = function(input) {
-      try {
-        const u = (typeof input === "string") ? input : (input && input.url ? input.url : "");
-        if (u) trackPdfUrl(u);
-      } catch (_) {}
-      return _f.apply(this, arguments);
-    };
-  } catch (_) {}
-
-  try {
-    const _xo = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function(m, u) {
-      try { if (typeof u === "string") trackPdfUrl(u); } catch (_) {}
-      return _xo.apply(this, arguments);
-    };
-  } catch (_) {}
-
-  /* =====================================================================
-   * C. SUPER-POWERFUL MULTI-ENGINE PDF VIEWER (PDF.js + Google + Direct)
-   * ===================================================================== */
-  let pdfRenderSeq = 0;
-  let activePdfBlobUrl = "";
-  let pdfWatchdog = null;
-
-  function findPdfModal() {
-    const cands = document.querySelectorAll("[id*='pdf'], .pdf-modal, .modal");
-    for (let i = 0; i < cands.length; i++) {
-      const el = cands[i];
-      if (!el || el.hidden) continue;
-      const st = getComputedStyle(el);
-      if (st.display === "none" || st.visibility === "hidden") continue;
-      if (/\bsave\b/i.test(el.textContent || "") && (el.id.toLowerCase().includes("pdf") || /loading|page|pdf/i.test(el.textContent || ""))) {
-        return el;
-      }
-    }
-    return null;
-  }
-
-  function extractPdfUrlFromModal(modal) {
-    if (modal) {
-      const links = modal.querySelectorAll("a[href]");
-      for (let i = 0; i < links.length; i++) {
-        const h = links[i].getAttribute("href") || "";
-        if (h && h !== "#" && !h.startsWith("javascript:")) {
-          trackPdfUrl(h);
-          return window.__vfbLastPdfUrl || h;
-        }
-      }
-    }
-    return window.__vfbLastPdfUrl || window.__vfbLastPdfDirect || "";
-  }
-
-  function getPdfBodyContainer(modal) {
-    // Find the scrollable content box below the modal header
-    const card = modal.querySelector(".modal-card, .pdf-box, .pdf-sheet, .sheet, .dialog, > div") || modal;
-    const kids = Array.from(card.children);
-    if (kids.length >= 2) {
-      return { card: card, header: kids[0], origBody: kids.find(function(k, idx) { return idx > 0 && k.id !== "vfb-pdf-bar" && k.id !== "vfb-pdf-stage"; }) || kids[1] };
-    }
-    return { card: card, header: null, origBody: null };
-  }
-
-  function setPdfStatus(msg) {
-    const s = document.getElementById("vfb-pdf-status");
-    if (s) s.textContent = msg;
-  }
-
-  function setPdfTabActive(mode) {
-    const bar = document.getElementById("vfb-pdf-bar");
-    if (!bar) return;
-    bar.querySelectorAll("button[data-mode]").forEach(function(b) {
-      b.classList.toggle("active", b.dataset.mode === mode);
-    });
-  }
-
-  function showPowerStage(modal, show) {
-    const info = getPdfBodyContainer(modal);
-    const stage = document.getElementById("vfb-pdf-stage");
-    if (info.origBody) info.origBody.style.display = show ? "none" : "";
-    if (stage) stage.style.display = show ? "block" : "none";
-  }
-
-  async function renderPdfViaEngine(modal, mode) {
-    const mySeq = ++pdfRenderSeq;
-    const url = extractPdfUrlFromModal(modal);
-    const directUrl = window.__vfbLastPdfDirect || url;
-    const stage = document.getElementById("vfb-pdf-stage");
-    if (!stage) return;
-
-    setPdfTabActive(mode);
-    showPowerStage(modal, true);
-    stage.classList.remove("frame-mode");
-
-    if (!url) {
-      stage.innerHTML = '<div class="vfb-pdf-msg">PDF link load ho raha hai... 2 second baad dobara tap karein.</div>';
-      setPdfStatus("Waiting URL");
-      return;
-    }
-
-    // Update Open in New Tab link
-    const openA = document.getElementById("vfb-pdf-open-tab");
-    if (openA) openA.href = url;
-
-    if (mode === "google") {
-      stage.classList.add("frame-mode");
-      setPdfStatus("Google Viewer");
-      const gTarget = (directUrl && directUrl.startsWith("http")) ? directUrl : url;
-      const gUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(gTarget);
-      stage.innerHTML = '<iframe src="' + gUrl + '" allowfullscreen></iframe>';
-      return;
-    }
-
-    if (mode === "direct") {
-      stage.classList.add("frame-mode");
-      setPdfStatus("Loading Direct...");
-      stage.innerHTML = '<div class="vfb-pdf-msg">Direct PDF load ho raha hai...</div>';
-      try {
-        const r = await fetch(url);
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const blob = await r.blob();
-        if (mySeq !== pdfRenderSeq) return;
-        if (activePdfBlobUrl) { try { URL.revokeObjectURL(activePdfBlobUrl); } catch (_) {} }
-        const pdfBlob = new Blob([blob], { type: "application/pdf" });
-        activePdfBlobUrl = URL.createObjectURL(pdfBlob);
-        stage.innerHTML = '<iframe src="' + activePdfBlobUrl + '#toolbar=1&view=FitH" allowfullscreen></iframe>';
-        setPdfStatus("Direct Ready");
-      } catch (err) {
-        if (mySeq !== pdfRenderSeq) return;
-        renderPdfViaEngine(modal, "google");
-      }
-      return;
-    }
-
-    // Default: Super-Fast PDF.js Canvas Renderer (with auto-fixed worker + progressive pages!)
-    setPdfStatus("Fetching PDF...");
-    stage.innerHTML = '<div class="vfb-pdf-msg">PDF open ho raha hai...</div>';
-    try {
-      await ensurePdfWorkerReady();
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      const buf = await resp.arrayBuffer();
-      if (mySeq !== pdfRenderSeq) return;
-      if (!buf || buf.byteLength < 64) throw new Error("Empty PDF");
-
-      if (!window.pdfjsLib) throw new Error("pdfjsLib missing");
-      setPdfStatus("Rendering...");
-      let doc;
-      try {
-        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
-      } catch (wErr) {
-        // Fallback if worker blocked by CSP/network: retry without worker
-        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf), disableWorker: true }).promise;
-      }
-      if (mySeq !== pdfRenderSeq) return;
-
-      const total = doc.numPages || 1;
-      stage.innerHTML = "";
-      setPdfStatus(total + " Pages");
-
-      const containerW = Math.max(300, Math.min(stage.clientWidth - 14, 900));
-      const dpr = Math.min(window.devicePixelRatio || 1.5, 2.2);
-
-      for (let p = 1; p <= total; p++) {
-        if (mySeq !== pdfRenderSeq) return;
-        const page = await doc.getPage(p);
-        const vp1 = page.getViewport({ scale: 1 });
-        const scale = (containerW / vp1.width) * dpr;
-        const vp = page.getViewport({ scale: scale });
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.floor(vp.width);
-        canvas.height = Math.floor(vp.height);
-        stage.appendChild(canvas);
-        const ctx = canvas.getContext("2d", { alpha: false });
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        setPdfStatus("Page " + p + " / " + total);
-      }
-      setPdfStatus(total + " / " + total + " Ready");
-    } catch (err) {
-      if (mySeq !== pdfRenderSeq) return;
-      // Automatic bulletproof fallback to Google Viewer if PDF.js fails!
-      setPdfStatus("Switching to Google View...");
-      renderPdfViaEngine(modal, "google");
-    }
-  }
-
-  function enhancePdfModalIfOpen() {
-    const modal = findPdfModal();
-    if (!modal) {
-      clearTimeout(pdfWatchdog);
-      return;
-    }
-
-    const info = getPdfBodyContainer(modal);
-    if (!info.card) return;
-
-    // Ensure flex column layout on modal card
-    info.card.style.display = "flex";
-    info.card.style.flexDirection = "column";
-
-    if (!document.getElementById("vfb-pdf-bar")) {
-      const bar = document.createElement("div");
-      bar.id = "vfb-pdf-bar";
-      bar.innerHTML =
-        '<button type="button" data-mode="pdfjs" class="active">PDF.js</button>' +
-        '<button type="button" data-mode="google">Google View</button>' +
-        '<button type="button" data-mode="direct">Direct</button>' +
-        '<a id="vfb-pdf-open-tab" href="#" target="_blank" rel="noopener">Open &#8599;</a>' +
-        '<span id="vfb-pdf-status">Ready</span>';
-
-      const stage = document.createElement("div");
-      stage.id = "vfb-pdf-stage";
-
-      if (info.header && info.header.parentElement === info.card) {
-        info.header.insertAdjacentElement("afterend", bar);
-        bar.insertAdjacentElement("afterend", stage);
-      } else {
-        info.card.appendChild(bar);
-        info.card.appendChild(stage);
-      }
-
-      bar.addEventListener("click", function(ev) {
-        const b = ev.target && ev.target.closest ? ev.target.closest("button[data-mode]") : null;
-        if (!b) return;
-        ev.preventDefault();
-        ev.stopPropagation();
-        renderPdfViaEngine(modal, b.dataset.mode);
-      });
-    }
-
-    const url = extractPdfUrlFromModal(modal);
-    const openA = document.getElementById("vfb-pdf-open-tab");
-    if (openA && url) openA.href = url;
-
-    // Auto-rescue: if native viewer is still stuck on "Loading..." after 3.5s, take over cleanly!
-    clearTimeout(pdfWatchdog);
-    pdfWatchdog = setTimeout(function() {
-      const m = findPdfModal();
-      if (!m) return;
-      const stage = document.getElementById("vfb-pdf-stage");
-      if (stage && stage.style.display === "block") return;
-      const hasNativeCanvas = !!(m.querySelector("canvas") && !/loading/i.test((m.querySelector("header, .pdf-head, > div > div") || {}).textContent || ""));
-      if (!hasNativeCanvas) {
-        renderPdfViaEngine(m, "pdfjs");
-      }
-    }, 3500);
-  }
-
-  // Trigger PDF enhancer whenever user clicks a PDF chip in course list
-  document.addEventListener("click", function(ev) {
-    if (!ev.isTrusted) return;
-    const t = ev.target;
-    if (!t || !t.closest) return;
-    const btn = t.closest("button, a");
-    if (!btn) return;
-    const inCourse = !!btn.closest("#course-list");
-    if (inCourse && !/\bwatch\b/i.test(btn.textContent || "")) {
-      // Reset power stage for fresh PDF open
-      const st = document.getElementById("vfb-pdf-stage");
-      if (st) { st.style.display = "none"; st.innerHTML = ""; }
-      ensurePdfWorkerReady();
-      setTimeout(enhancePdfModalIfOpen, 180);
-      setTimeout(enhancePdfModalIfOpen, 700);
-    }
-    // If user closes PDF modal, cancel pending render
-    if (btn.closest("[id*='pdf'], .pdf-modal") && /^[x×✕]$/i.test((btn.textContent || "").trim())) {
-      pdfRenderSeq++;
-      clearTimeout(pdfWatchdog);
-    }
-  }, true);
-
-  function bootV8() {
-    ensurePdfWorkerReady();
-    // Keep only 1 circular logo cleanly in header
-    const logos = document.querySelectorAll(".vfb-header-logo");
-    for (let i = 1; i < logos.length; i++) logos[i].remove();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootV8);
-  } else {
-    bootV8();
-  }
-})();
-</script>
-<!-- VFB_MASTER_V8_END -->
-</head><body>' +
-      '<div id="st">Server 3 loading...</div>' +
-      '<video id="fv" controls autoplay playsinline preload="auto" referrerpolicy="no-referrer"></video>' +
-      '<script>(function(){' +
-      'var v=document.getElementById("fv"),st=document.getElementById("st");' +
-      'var list=' + srcJson + ',seek=' + seekSec + ',idx=0,hls=null,started=false,timer=null;' +
-      'function msg(t){st.textContent=t;st.style.opacity="1";}' +
-      'v.addEventListener("loadedmetadata",function(){if(seek>2&&!started&&v.duration&&seek<v.duration-2){try{v.currentTime=seek;}catch(e){}}});' +
-      'v.addEventListener("playing",function(){started=true;clearTimeout(timer);st.style.opacity="0";});' +
-      'function killHls(){if(hls){try{hls.destroy();}catch(e){}hls=null;}}' +
-      'function next(){' +
-      '  clearTimeout(timer);killHls();' +
-      '  if(idx>=list.length){msg("Stream unavailable - try Server 1/2");return;}' +
-      '  var item=list[idx++];' +
-      '  msg("Server 3 - " + item.label);' +
-      '  var isM3u8=/\\.m3u8|\\/api\\/stream/i.test(item.url);' +
-      '  timer=setTimeout(function(){if(!started&&v.readyState<2)next();},7000);' +
-      '  if(item.mode==="native"){' +
-      '    v.onerror=function(){if(!started)next();};' +
-      '    v.src=item.url;v.load();v.play().catch(function(){});' +
-      '    return;' +
-      '  }' +
-      '  if(isM3u8&&window.Hls&&Hls.isSupported()){' +
-      '    hls=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:0,maxBufferLength:45,maxMaxBufferLength:90,manifestLoadingTimeOut:10000,levelLoadingTimeOut:10000,fragLoadingTimeOut:15000,fragLoadingMaxRetry:5,manifestLoadingMaxRetry:3});' +
-      '    var mediaRec=0;' +
-      '    hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){});});' +
-      '    hls.on(Hls.Events.ERROR,function(e,d){' +
-      '      if(!d||!d.fatal)return;' +
-      '      if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRec<2){mediaRec++;hls.recoverMediaError();return;}' +
-      '      next();' +
-      '    });' +
-      '    hls.loadSource(item.url);hls.attachMedia(v);' +
-      '  }else{' +
-      '    v.onerror=function(){if(!started)next();};' +
-      '    v.src=item.url;v.load();v.play().catch(function(){});' +
-      '  }' +
-      '}' +
-      'next();' +
-      '})();' + closeScr + '</body></html>';
-  }
-
-  function openFrameMode() {
-    const pEl = document.getElementById("player") || document.querySelector(".player");
-    if (!pEl) return;
-    const v = pEl.querySelector("video");
-    if (!v || !v.parentElement) return;
-
-    let wrap = document.getElementById("vfb-srv3-wrap");
-    let fr = document.getElementById("vfb-frame-player");
-    if (!wrap) {
-      wrap = document.createElement("div");
-      wrap.id = "vfb-srv3-wrap";
-      fr = document.createElement("iframe");
-      fr.id = "vfb-frame-player";
-      fr.setAttribute("allowfullscreen", "true");
-      fr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
-      fr.setAttribute("referrerpolicy", "no-referrer");
-      wrap.appendChild(fr);
-    }
-    if (wrap.parentElement !== v.parentElement || wrap.previousElementSibling !== v) {
-      v.insertAdjacentElement("afterend", wrap);
-    }
-
-    const meta = window.__vfbStreamMeta || {};
-    const curTime = v.currentTime || 0;
-    const canNativeHls = !!(v.canPlayType && (v.canPlayType("application/vnd.apple.mpegurl") || v.canPlayType("application/x-mpegURL")));
-
-    const sources = [];
-    const seen = new Set();
-    function addSrc(label, url, mode) {
-      if (!url || url.startsWith("blob:") || url.startsWith("data:")) return;
-      const key = mode + "|" + url;
-      if (seen.has(key)) return;
-      seen.add(key);
-      sources.push({ label: label, url: url, mode: mode });
-    }
-
-    const s1 = meta.srv1 || (meta.raw && !meta.raw.startsWith("blob:") ? meta.raw : "");
-    const s2 = meta.srv2 || "";
-    const direct = meta.directUrl || "";
-
-    if (canNativeHls && s1) addSrc("Chrome Native (Hranker)", s1, "native");
-    if (s1) addSrc("Turbo HLS (Srv 1)", s1, "hls");
-    if (canNativeHls && s2) addSrc("Chrome Native (Edge)", s2, "native");
-    if (s2) addSrc("Turbo HLS (Srv 2)", s2, "hls");
-    if (direct) {
-      addSrc("Direct Hranker Native", direct, "native");
-      addSrc("Direct Hranker HLS", direct, "hls");
-      addSrc("Raw Proxy Fallback", location.origin + "/api/rawproxy?u=" + encodeURIComponent(direct), "hls");
-    }
-    if (!sources.length && v.src && !v.src.startsWith("blob:")) {
-      addSrc("Direct Stream", v.src, "native");
-    }
-
-    try { v.pause(); } catch (_) {}
-    v.style.display = "none";
-    wrap.style.display = "block";
-    srv3Active = true;
-    setServerButtonsUI(true);
-
-    if (sources.length) {
-      fr.srcdoc = buildFrameSrcdoc(sources, curTime);
-    }
-  }
-
-  function injectServer3Button() {
-    if (document.getElementById("vfb-srv3-btn")) return;
-    const pEl = document.getElementById("player") || document.querySelector(".player");
-    if (!pEl) return;
-    const btns = pEl.querySelectorAll("button");
-    let srv2Btn = null;
-    for (let i = 0; i < btns.length; i++) {
-      if (/server\s*2/i.test((btns[i].textContent || "").trim())) {
-        srv2Btn = btns[i];
-        break;
-      }
-    }
-    if (!srv2Btn || !srv2Btn.parentElement) return;
-    srv2Btn.parentElement.classList.add("vfb-srv-row");
-
-    const btn3 = document.createElement("button");
-    btn3.id = "vfb-srv3-btn";
-    btn3.type = "button";
-    btn3.textContent = "Server 3";
-    btn3.addEventListener("click", function(ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openFrameMode();
-    });
-    srv2Btn.insertAdjacentElement("afterend", btn3);
-
-    pEl.addEventListener("click", function(ev) {
-      const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-      if (!b || b.id === "vfb-srv3-btn") return;
-      const txt = (b.textContent || "").trim().toLowerCase();
-      if (/server\s*[12]|close|prev|next|reload/.test(txt) || b.id === "vfb-pip-x-btn") {
-        closeFrameMode();
-      }
-    }, true);
-  }
-
-  /* =====================================================================
-   * 4. CLASS-INDEPENDENT LECTURE CARD LAYOUT:
-   *    [Num] | [Title + PDFs] | [Watch (Top Right) over (Star + Circle)]
-   * ===================================================================== */
-  function isWatchButton(el) {
-    if (!el) return false;
-    const t = (el.textContent || "").trim();
-    return /watch/i.test(t) && t.length <= 36 && !/pdf|notes|download|sheet/i.test(t);
-  }
-
-  function findLectureCard(wb, cl) {
-    let cur = wb.parentElement;
-    let best = null;
-    while (cur && cur !== cl && cur !== document.body) {
-      let wCnt = 0;
-      const bs = cur.querySelectorAll("button, a");
-      for (let i = 0; i < bs.length; i++) {
-        if (isWatchButton(bs[i])) wCnt++;
-        if (wCnt > 1) break;
-      }
-      if (wCnt > 1) break;
-      if (/\b\d+\s+lectures\b/i.test(cur.textContent || "")) break;
-      best = cur;
-      cur = cur.parentElement;
-    }
-    return best;
-  }
-
-  function layoutLectureCardsV5() {
-    const cl = document.getElementById("course-list");
-    if (!cl) return;
-
-    const allBtns = cl.querySelectorAll("button, a");
-    for (let i = 0; i < allBtns.length; i++) {
-      const wb = allBtns[i];
-      if (!isWatchButton(wb)) continue;
-      const card = findLectureCard(wb, cl);
-      if (!card) continue;
-      if (card.querySelector(".vfb-right-v5 .vfb-watch-v5")) continue;
-
-      // 1. Find Title element (longest non-button text inside card)
-      let titleEl = null;
-      let bestLen = 0;
-      const textCands = card.querySelectorAll("h3, h4, div, p, span");
-      for (let j = 0; j < textCands.length; j++) {
-        const d = textCands[j];
-        if (d === wb || d.contains(wb) || wb.contains(d)) continue;
-        if (d.closest("button, a")) continue;
-        // Skip containers that hold buttons
-        if (d.querySelector("button, a")) continue;
-        const t = (d.textContent || "").trim();
-        if (!t || /^\d{1,4}$/.test(t) || t.length < 3) continue;
-        if (t.length > bestLen) {
-          bestLen = t.length;
-          titleEl = d;
-        }
-      }
-      if (!titleEl) continue;
-
-      // 2. Find Number badge (small left box with just digits)
-      let numEl = null;
-      const kids = Array.from(card.children);
-      for (let k = 0; k < kids.length; k++) {
-        const t = (kids[k].textContent || "").trim();
-        if (/^\d{1,4}$/.test(t) && !kids[k].querySelector("button, a")) {
-          numEl = kids[k];
-          break;
-        }
-      }
-
-      // 3. Separate PDF/Notes buttons vs Star/Circle action icons
-      const pdfEls = [];
-      const iconEls = [];
-      card.querySelectorAll("button, a, input[type='checkbox'], [role='button'], [onclick], [class*='star'], [class*='chk'], [class*='check'], [class*='done'], [class*='circle']").forEach(function(el) {
-        if (el === wb || el === numEl || el === titleEl || el.contains(wb) || wb.contains(el) || el.contains(titleEl)) return;
-        const tx = (el.textContent || "").trim();
-        const cls = ((el.className || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("title") || "")).toLowerCase();
-        const isIcon = (
-          tx.length <= 2 ||
-          /star|fav|bookmark|check|done|complete|circle|tick|chk/.test(cls)
-        ) && !/pdf|notes|sheet|class|doc|download/i.test(tx);
-
-        if (isIcon) {
-          if (!iconEls.some(function(x) { return x.contains(el) || el.contains(x); })) iconEls.push(el);
-        } else {
-          if (!pdfEls.some(function(x) { return x.contains(el) || el.contains(x); })) pdfEls.push(el);
-        }
-      });
-
-      // 4. Build clean 3-part flex layout inside card
-      const midCol = document.createElement("div");
-      midCol.className = "vfb-mid-v5";
-      titleEl.classList.add("vfb-lec-title-v5");
-      midCol.appendChild(titleEl);
-
-      if (pdfEls.length) {
-        const pdfRow = document.createElement("div");
-        pdfRow.className = "vfb-pdf-v5";
-        pdfEls.forEach(function(pe) { pdfRow.appendChild(pe); });
-        midCol.appendChild(pdfRow);
-      }
-
-      const rightCol = document.createElement("div");
-      rightCol.className = "vfb-right-v5";
-      wb.classList.add("vfb-watch-v5");
-      rightCol.appendChild(wb);
-
-      if (iconEls.length) {
-        const iconRow = document.createElement("div");
-        iconRow.className = "vfb-icons-v5";
-        iconEls.forEach(function(ic) { iconRow.appendChild(ic); });
-        rightCol.appendChild(iconRow);
-      }
-
-      // Clear card's old leftover empty wrappers & append clean columns
-      while (card.firstChild) card.removeChild(card.firstChild);
-      if (numEl) card.appendChild(numEl);
-      card.appendChild(midCol);
-      card.appendChild(rightCol);
-      card.classList.add("vfb-card-v5");
-      card.dataset.vfbLayoutV5 = "1";
-    }
-  }
-
-  document.addEventListener("click", function(ev) {
-    if (!ev.isTrusted) return;
-    if (ev.target && ev.target.closest && ev.target.closest("#course-list .vfb-watch-v5")) {
-      closeFrameMode();
-    }
-  }, true);
-
-  function bootMasterV5() {
-    hookHlsLoadSource();
-    injectHeaderLogo();
-    upgradeVeerPlaceholders();
-    injectServer3Button();
-    layoutLectureCardsV5();
-
-    const v = document.querySelector("#player video, .player video, video");
-    if (v) { v.autoplay = false; v.removeAttribute("autoplay"); }
-
-    // Throttled lightweight observer ONLY on #course-list and batch container
-    let clRaf = 0;
-    const cl = document.getElementById("course-list");
-    if (cl && !cl.dataset.vfbObs5) {
-      cl.dataset.vfbObs5 = "1";
-      new MutationObserver(function() {
-        if (clRaf) return;
-        clRaf = requestAnimationFrame(function() {
-          clRaf = 0;
-          layoutLectureCardsV5();
-          injectServer3Button();
-        });
-      }).observe(cl, { childList: true, subtree: true, characterData: true });
-    }
-
-    let phTimer = 0;
-    const homeRoot = document.getElementById("batch-grid") || document.getElementById("batches") || document.getElementById("grid") || document.getElementById("home");
-    if (homeRoot && !homeRoot.dataset.vfbObs5) {
-      homeRoot.dataset.vfbObs5 = "1";
-      new MutationObserver(function() {
-        clearTimeout(phTimer);
-        phTimer = setTimeout(function() {
-          injectHeaderLogo();
-          upgradeVeerPlaceholders();
-        }, 80);
-      }).observe(homeRoot, { childList: true, subtree: true });
-    }
-
-    [250, 800, 1800].forEach(function(ms) {
-      setTimeout(function() {
-        hookHlsLoadSource();
-        injectHeaderLogo();
-        upgradeVeerPlaceholders();
-        injectServer3Button();
-        layoutLectureCardsV5();
-      }, ms);
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootMasterV5);
-  } else {
-    bootMasterV5();
-  }
-})();
-</script>
-<!-- VFB_MASTER_V5_END -->
+<meta charset="utf-8">
 
 
 
@@ -2230,7 +736,6 @@
 
   <link rel="preload" href="/api/batches" as="fetch" crossorigin>
 
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#e6f3fb">
 <title>Veer Free Batch · Premium Batches</title>
@@ -4419,6 +2924,1285 @@ img{display:block;max-width:100%}
 
 
 
+
+<!-- VFB_FINAL_SUITE_START -->
+<link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<link rel="apple-touch-icon" href="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VEER FREE BATCH - Selection Way">
+<meta property="og:description" content="VEER FREE BATCH - Browse all study batches, lecture playlists, topic folders, and downloadable PDF notes in one fast, distraction-free learning workspace.">
+<meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VEER FREE BATCH - Selection Way">
+<meta name="twitter:description" content="Browse all study batches, lecture playlists, and PDF notes in one fast workspace.">
+<meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
+<style>
+  /* 1. FULL LUXURY PREMIUM HEADER ("Veer Free Batch" - Single Logo, Zero Ellipsis) */
+  #home .topbar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+  #home .topbar .brand.vfb-brand-row {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #home .topbar .vfb-header-logo {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 2px solid transparent !important;
+    background:
+      linear-gradient(#0f172a, #0f172a) padding-box,
+      linear-gradient(135deg, #f59e0b, #6366f1, #ec4899) border-box !important;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.32) !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+  #home .topbar .vfb-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #home .topbar .vfb-brand-text b {
+    font-family: Georgia, "Times New Roman", "Playfair Display", serif !important;
+    font-size: clamp(15px, 4.35vw, 18.5px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    display: inline-block !important;
+    background: linear-gradient(110deg, #09122c 0%, #1e3a8a 46%, #4f46e5 78%, #b45309 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.08)) !important;
+  }
+  html.dark #home .topbar .vfb-brand-text b,
+  body.dark #home .topbar .vfb-brand-text b,
+  [data-theme="dark"] #home .topbar .vfb-brand-text b {
+    background: linear-gradient(110deg, #ffffff 0%, #e0e7ff 45%, #fde68a 82%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 6px rgba(245, 158, 11, 0.25)) !important;
+  }
+  #home .topbar .vfb-brand-text small {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.1px !important;
+    line-height: 1.2 !important;
+    margin-top: 1px !important;
+    color: #b45309 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+  html.dark #home .topbar .vfb-brand-text small,
+  body.dark #home .topbar .vfb-brand-text small,
+  [data-theme="dark"] #home .topbar .vfb-brand-text small {
+    color: #fbbf24 !important;
+  }
+  #home .topbar .spacer {
+    flex: 0 1 4px !important;
+    min-width: 2px !important;
+  }
+  #home .topbar a,
+  #home .topbar button {
+    flex-shrink: 0 !important;
+  }
+  #home .topbar .join-btn,
+  #home .topbar a[href*="whatsapp"],
+  #home .topbar a[href*="t.me"] {
+    padding: 6px 10px !important;
+    font-size: 11.8px !important;
+    min-width: auto !important;
+  }
+  #home .topbar #theme-btn,
+  #home .topbar .theme-btn,
+  #home .topbar .ico-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+  }
+
+  /* 2. LUXURY PROFESSIONAL VEER PLACEHOLDER THUMBNAIL (Broken/Missing Banners) */
+  .vfb-pro-ph {
+    position: relative !important;
+    overflow: hidden !important;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.42), transparent 52%),
+      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.25), transparent 50%),
+      linear-gradient(135deg, #060b19 0%, #0f1b3d 52%, #1d1a4c 100%) !important;
+  }
+  .vfb-pro-ph::before,
+  .vfb-pro-ph::after {
+    content: none !important;
+    display: none !important;
+  }
+  .vfb-pro-ph > :not(.vfb-ph-inner):not(img) {
+    z-index: 5 !important;
+  }
+  .vfb-ph-inner {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    pointer-events: none !important;
+    padding: 12px !important;
+    background:
+      radial-gradient(circle at 20% 24%, rgba(99, 102, 241, 0.36), transparent 52%),
+      radial-gradient(circle at 82% 80%, rgba(245, 158, 11, 0.22), transparent 50%),
+      linear-gradient(135deg, #060b19 0%, #0f1b3d 52%, #1d1a4c 100%) !important;
+  }
+  .vfb-pro-ph-txt {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 54px !important;
+    font-weight: 900 !important;
+    letter-spacing: 10px !important;
+    padding-left: 10px !important;
+    line-height: 1 !important;
+    background: linear-gradient(180deg, #ffffff 10%, #e0e7ff 58%, #93c5fd 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6)) !important;
+  }
+  .vfb-pro-ph-bar {
+    width: 58px !important;
+    height: 3px !important;
+    border-radius: 99px !important;
+    background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b) !important;
+    margin: 10px auto 7px !important;
+  }
+  .vfb-pro-ph-sub {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 5px !important;
+    padding-left: 5px !important;
+    color: rgba(226, 232, 240, 0.88) !important;
+    text-transform: uppercase !important;
+  }
+
+  /* 3. SINGLE-LINE FULL BATCH NAME + COMPACT 2-3 LINE VIDEO TITLES */
+  #course-title {
+    font-size: clamp(12.2px, 3.6vw, 15px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    letter-spacing: -0.2px !important;
+    display: block !important;
+    max-width: 100% !important;
+  }
+  body {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+  .bcard h2, .bcard h3, .bcard .title, .bcard .bname, .bcard .b-title {
+    font-size: 15px !important;
+    line-height: 1.28 !important;
+  }
+  .bcard p, .bcard .desc, .bcard .sub {
+    font-size: 12px !important;
+    line-height: 1.32 !important;
+  }
+  #course-list h2, #course-list h3, #course-list .sec-title, #course-list .sh,
+  #course-list .topic-head, #course-list .ch-title {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  #player h2, #player h3, #player .ptitle, #player .p-title, #p-title, #player-title {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12.6px !important;
+    line-height: 1.28 !important;
+    font-weight: 600 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  #player button, #player select {
+    font-size: 11.6px !important;
+  }
+
+  /* 4. LECTURE CARD: WATCH FAR-RIGHT TOP OVER SIDE-BY-SIDE STAR & CIRCLE */
+  .vfb-card-v5 {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 7px !important;
+    padding: 8px 9px !important;
+  }
+  .vfb-card-v5 > :first-child:not(.vfb-mid-v5):not(.vfb-right-v5) {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    font-size: 11px !important;
+    border-radius: 7px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 1px !important;
+  }
+  .vfb-mid-v5 {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+  #course-list .vfb-lec-title-v5,
+  #course-list .lec-title, #course-list .ltitle, #course-list .l-title,
+  #course-list .lec h3, #course-list .lec h4, #course-list .lcard h3, #course-list .lcard h4 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 11.4px !important;
+    line-height: 1.28 !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+  }
+  .vfb-right-v5 {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin-left: auto !important;
+    padding-left: 3px !important;
+  }
+  .vfb-watch-v5 {
+    padding: 4.5px 8.5px !important;
+    font-size: 10.6px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    border-radius: 7px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+  .vfb-icons-v5 {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+  .vfb-icons-v5 > * {
+    margin: 0 !important;
+    transform: scale(0.92);
+    transform-origin: center right;
+  }
+  .vfb-pdf-v5 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin: 0 !important;
+  }
+  .vfb-pdf-v5 > * {
+    font-size: 10.2px !important;
+    padding: 3px 7px !important;
+    line-height: 1.2 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  /* 5. CLEAN SINGLE-LINE SERVER 1 | SERVER 2 | SERVER 3 (TOP VIDEO SLOT) */
+  .vfb-srv-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    overflow-x: auto !important;
+  }
+  .vfb-srv-row button {
+    padding: 5px 9px !important;
+    font-size: 11.2px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  #vfb-srv3-btn {
+    padding: 5px 9px !important;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 11.2px !important;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  #vfb-srv3-btn.active {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28) !important;
+  }
+  #vfb-srv3-btn.active::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    flex-shrink: 0;
+  }
+  .vfb-srv-dim {
+    background: #eef2f6 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  #vfb-srv3-wrap {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  #vfb-frame-player {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #000;
+  }
+
+  /* 6. SUPER-POWERFUL MULTI-ENGINE PDF VIEWER BAR & STAGE */
+  #vfb-pdf-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    overflow-x: auto;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  #vfb-pdf-bar button, #vfb-pdf-bar a {
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(30, 41, 59, 0.92);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4.5px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  #vfb-pdf-bar button.active {
+    background: #10b981;
+    border-color: #10b981;
+    color: #052e16;
+    font-weight: 700;
+  }
+  #vfb-pdf-status {
+    margin-left: auto;
+    font-size: 10.8px;
+    color: #94a3b8;
+    white-space: nowrap;
+    padding-left: 6px;
+  }
+  #vfb-pdf-stage {
+    display: none;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 68vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #1e293b;
+    position: relative;
+    padding: 8px 6px 24px;
+    box-sizing: border-box;
+  }
+  #vfb-pdf-stage.frame-mode {
+    padding: 0;
+    overflow: hidden;
+  }
+  #vfb-pdf-stage canvas {
+    display: block;
+    width: 100%;
+    max-width: 920px;
+    height: auto;
+    margin: 0 auto 10px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  #vfb-pdf-stage iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 74vh;
+    border: 0;
+    background: #fff;
+    display: block;
+  }
+  .vfb-pdf-msg {
+    color: #e2e8f0;
+    text-align: center;
+    padding: 36px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>
+<script>
+(function(){
+  /* =====================================================================
+   * 0. STREAM & PDF URL / TOKEN CAPTURE
+   * ===================================================================== */
+  window.__vfbStreamMeta = { token: "", directUrl: "", srv1: "", srv2: "", raw: "" };
+  window.__vfbLastPdfUrl = "";
+  window.__vfbLastPdfDirect = "";
+
+  function decodeVfbToken(tok) {
+    if (!tok) return "";
+    try {
+      let t = tok.replace(/-/g, "+").replace(/_/g, "/");
+      while (t.length % 4) t += "=";
+      const bin = atob(t);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
+      const raw = new TextDecoder().decode(bytes);
+      try {
+        const j = JSON.parse(raw);
+        if (typeof j === "string" && j.startsWith("http")) return j.replace(/ /g, "%20");
+        if (j && typeof j === "object") {
+          for (const k of ["u", "v", "url", "src", "link", "file"]) {
+            if (typeof j[k] === "string" && j[k].startsWith("http")) return j[k].replace(/ /g, "%20");
+          }
+        }
+      } catch (_) {
+        if (raw.startsWith("http")) return raw.replace(/ /g, "%20");
+      }
+    } catch (_) {}
+    return "";
+  }
+
+  function recordNetworkUrl(u) {
+    if (!u || typeof u !== "string" || u.startsWith("blob:") || u.startsWith("data:")) return;
+    try {
+      const parsed = new URL(u, location.origin);
+      // Track PDF URLs
+      if (/\/api\/file\b|\.pdf(\?|$)/i.test(u)) {
+        const cleanU = parsed.href.replace(/([?&])download=1&?/i, "$1").replace(/[?&]$/, "");
+        window.__vfbLastPdfUrl = cleanU;
+        const pTok = parsed.searchParams.get("t");
+        if (pTok) {
+          const decP = decodeVfbToken(pTok);
+          if (decP) window.__vfbLastPdfDirect = decP;
+        } else if (!parsed.pathname.startsWith("/api/")) {
+          window.__vfbLastPdfDirect = cleanU;
+        }
+      }
+      // Track Stream URLs
+      if (/\/api\/stream|\.m3u8|\.mp4|hranker|edgeone/i.test(u)) {
+        const tok = parsed.searchParams.get("t") || "";
+        if (tok) {
+          window.__vfbStreamMeta.token = tok;
+          const dec = decodeVfbToken(tok);
+          if (dec) window.__vfbStreamMeta.directUrl = dec;
+          window.__vfbStreamMeta.srv1 = location.origin + "/api/stream?t=" + encodeURIComponent(tok) + "&srv=1";
+          window.__vfbStreamMeta.srv2 = location.origin + "/api/stream?t=" + encodeURIComponent(tok) + "&srv=2";
+          window.__vfbStreamMeta.raw = parsed.href;
+        } else if (/\.m3u8|\.mp4/i.test(parsed.pathname)) {
+          window.__vfbStreamMeta.raw = parsed.href;
+          if (!parsed.pathname.startsWith("/api/")) {
+            window.__vfbStreamMeta.directUrl = parsed.href;
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  try {
+    const _origFetch = window.fetch;
+    window.fetch = function(input) {
+      try {
+        const u = (typeof input === "string") ? input : (input && input.url ? input.url : "");
+        if (u) recordNetworkUrl(u);
+      } catch (_) {}
+      return _origFetch.apply(this, arguments);
+    };
+  } catch (_) {}
+
+  try {
+    const _origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function(method, url) {
+      try { if (typeof url === "string") recordNetworkUrl(url); } catch (_) {}
+      return _origOpen.apply(this, arguments);
+    };
+  } catch (_) {}
+
+  function hookHlsLoadSource() {
+    try {
+      if (window.Hls && window.Hls.prototype && !window.Hls.prototype.__vfbSrcHooked) {
+        const _origLoad = window.Hls.prototype.loadSource;
+        window.Hls.prototype.loadSource = function(src) {
+          recordNetworkUrl(src);
+          return _origLoad.apply(this, arguments);
+        };
+        window.Hls.prototype.__vfbSrcHooked = true;
+      }
+    } catch (_) {}
+  }
+
+  /* =====================================================================
+   * 1. KEEP EXACTLY ONE HEADER LOGO
+   * ===================================================================== */
+  function enforceSingleLogo() {
+    const logos = document.querySelectorAll(".vfb-header-logo");
+    for (let i = 1; i < logos.length; i++) logos[i].remove();
+  }
+
+  /* =====================================================================
+   * 2. LUXURY VEER PLACEHOLDER THUMBNAILS (Broken-Banner + Missing Image)
+   * ===================================================================== */
+  function applyLuxuryPh(box) {
+    if (!box || box.dataset.vfbProPh === "1") return;
+    box.classList.add("vfb-pro-ph");
+    box.dataset.vfbProPh = "1";
+    box.querySelectorAll("div, span, p, svg").forEach(function(el) {
+      if (el.classList.contains("vfb-ph-inner") || el.closest(".vfb-ph-inner")) return;
+      if (/^veer$/i.test((el.textContent || "").trim())) {
+        el.style.display = "none";
+      }
+    });
+    if (!box.querySelector(".vfb-ph-inner")) {
+      const inner = document.createElement("div");
+      inner.className = "vfb-ph-inner";
+      inner.innerHTML =
+        '<span class="vfb-pro-ph-txt">VEER</span>' +
+        '<span class="vfb-pro-ph-bar"></span>' +
+        '<span class="vfb-pro-ph-sub">FREE BATCH</span>';
+      box.appendChild(inner);
+    }
+  }
+
+  function findThumbBoxForCard(card) {
+    if (!card) return null;
+    const direct = card.querySelector(".bthumb, .thumb, .card-img, .img-wrap, .banner, .media, .b-img, .cover");
+    if (direct) return direct;
+    const kids = Array.from(card.children);
+    for (let i = 0; i < kids.length; i++) {
+      const k = kids[i];
+      if (k.querySelector("img") || k.offsetHeight >= 95) return k;
+    }
+    return null;
+  }
+
+  function bindThumbErrorWatcher() {
+    if (window.__vfbPhErrBound) return;
+    window.__vfbPhErrBound = true;
+    document.addEventListener("error", function(ev) {
+      const im = ev.target;
+      if (!im || im.tagName !== "IMG") return;
+      const card = im.closest ? im.closest(".bcard, [data-bid], [data-id], article, button") : null;
+      if (!card || !card.closest("#home, #view-home, #screen-home, #batch-grid, main")) return;
+      im.dataset.vfbErr = "1";
+      im.style.display = "none";
+      const box = im.parentElement || findThumbBoxForCard(card);
+      if (box && box !== card) applyLuxuryPh(box);
+    }, true);
+  }
+
+  function upgradeVeerPlaceholders() {
+    bindThumbErrorWatcher();
+    const scope = document.getElementById("batch-grid") || document.getElementById("home") || document.body;
+    if (!scope) return;
+
+    const cards = scope.querySelectorAll(".bcard, [data-bid]");
+    for (let i = 0; i < cards.length; i++) {
+      const box = findThumbBoxForCard(cards[i]);
+      if (!box) continue;
+      const im = box.querySelector("img");
+      if (!im) {
+        applyLuxuryPh(box);
+        continue;
+      }
+      const src = im.getAttribute("src") || "";
+      const isSvgPh = src.startsWith("data:image/svg") && /veer/i.test(decodeURIComponent(src));
+      const isHidden = im.style.display === "none" || im.hidden;
+      const isBroken = im.dataset.vfbErr === "1" || (im.complete && im.naturalWidth === 0);
+      if (isSvgPh || isHidden || isBroken) {
+        im.style.display = "none";
+        applyLuxuryPh(box);
+      } else if (im.complete && im.naturalWidth > 0 && box.dataset.vfbProPh === "1") {
+        box.classList.remove("vfb-pro-ph");
+        delete box.dataset.vfbProPh;
+        const inner = box.querySelector(".vfb-ph-inner");
+        if (inner) inner.remove();
+      }
+    }
+
+    const nodes = scope.querySelectorAll("div, span, p");
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.closest(".vfb-ph-inner") || el.children.length > 0) continue;
+      if (!/^veer$/i.test((el.textContent || "").trim())) continue;
+      const par = el.parentElement;
+      const box = (par && par.offsetHeight >= 80 && !par.classList.contains("bcard")) ? par : el;
+      applyLuxuryPh(box);
+    }
+  }
+
+  /* =====================================================================
+   * 3. POWERFUL TOP SERVER 3 (SAFE TAG SPLIT - ZERO LITERAL CLOSING TAGS!)
+   * ===================================================================== */
+  let srv3Active = false;
+
+  function setServerButtonsUI(activeSrv3) {
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    if (!pEl) return;
+    const btn3 = document.getElementById("vfb-srv3-btn");
+    pEl.querySelectorAll("button").forEach(function(b) {
+      if (b.id === "vfb-srv3-btn") return;
+      if (/server\s*[12]/i.test((b.textContent || "").trim())) {
+        b.classList.toggle("vfb-srv-dim", !!activeSrv3);
+      }
+    });
+    if (btn3) {
+      btn3.classList.toggle("active", !!activeSrv3);
+      btn3.textContent = "Server 3";
+    }
+  }
+
+  function closeFrameMode() {
+    if (!srv3Active) return;
+    srv3Active = false;
+    setServerButtonsUI(false);
+    const wrap = document.getElementById("vfb-srv3-wrap");
+    const fr = document.getElementById("vfb-frame-player");
+    if (fr) fr.srcdoc = "";
+    if (wrap) wrap.style.display = "none";
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    const v = pEl ? pEl.querySelector("video") : null;
+    if (v) v.style.display = "";
+  }
+
+  function buildFrameSrcdoc(sources, startTime) {
+    const hlsLib = location.origin + "/hls.min.js";
+    const srcJson = JSON.stringify(sources);
+    const seekSec = Math.max(0, Math.floor(Number(startTime) || 0));
+    const LT = "<";
+    const closeScr = LT + "/script>";
+    const closeHead = LT + "/head>";
+    const closeBody = LT + "/body>" + LT + "/html>";
+    const closeStyle = LT + "/style>";
+    return LT + "!doctype html>" + LT + "html>" + LT + "head>" +
+      LT + 'meta charset="utf-8">' +
+      LT + 'meta name="viewport" content="width=device-width,initial-scale=1">' +
+      LT + "style>html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif}" +
+      "video{width:100%;height:100%;background:#000;object-fit:contain}" +
+      "#st{position:absolute;top:10px;left:10px;z-index:9;background:rgba(15,23,42,.82);color:#e2e8f0;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;pointer-events:none;transition:opacity .25s}" +
+      closeStyle + LT + 'script src="' + hlsLib + '">' + closeScr + closeHead + LT + "body>" +
+      LT + 'div id="st">Server 3 loading...' + LT + "/div>" +
+      LT + 'video id="fv" controls autoplay playsinline preload="auto" referrerpolicy="no-referrer">' + LT + "/video>" +
+      LT + "script>(function(){" +
+      'var v=document.getElementById("fv"),st=document.getElementById("st");' +
+      "var list=" + srcJson + ",seek=" + seekSec + ",idx=0,hls=null,started=false,timer=null;" +
+      'function msg(t){st.textContent=t;st.style.opacity="1";}' +
+      'v.addEventListener("loadedmetadata",function(){if(seek>2&&!started&&v.duration&&seek<v.duration-2){try{v.currentTime=seek;}catch(e){}}});' +
+      'v.addEventListener("playing",function(){started=true;clearTimeout(timer);st.style.opacity="0";});' +
+      "function killHls(){if(hls){try{hls.destroy();}catch(e){}hls=null;}}" +
+      "function next(){" +
+      "  clearTimeout(timer);killHls();" +
+      '  if(idx>=list.length){msg("Stream unavailable - try Server 1/2");return;}' +
+      "  var item=list[idx++];" +
+      '  msg("Server 3 - " + item.label);' +
+      "  var isM3u8=/\\.m3u8|\\/api\\/stream/i.test(item.url);" +
+      "  timer=setTimeout(function(){if(!started&&v.readyState<2)next();},7000);" +
+      '  if(item.mode==="native"){' +
+      "    v.onerror=function(){if(!started)next();};" +
+      "    v.src=item.url;v.load();v.play().catch(function(){});" +
+      "    return;" +
+      "  }" +
+      "  if(isM3u8&&window.Hls&&Hls.isSupported()){" +
+      "    hls=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:0,maxBufferLength:45,maxMaxBufferLength:90,manifestLoadingTimeOut:10000,levelLoadingTimeOut:10000,fragLoadingTimeOut:15000,fragLoadingMaxRetry:5,manifestLoadingMaxRetry:3});" +
+      "    var mediaRec=0;" +
+      "    hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){});});" +
+      "    hls.on(Hls.Events.ERROR,function(e,d){" +
+      "      if(!d||!d.fatal)return;" +
+      "      if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRec<2){mediaRec++;hls.recoverMediaError();return;}" +
+      "      next();" +
+      "    });" +
+      "    hls.loadSource(item.url);hls.attachMedia(v);" +
+      "  }else{" +
+      "    v.onerror=function(){if(!started)next();};" +
+      "    v.src=item.url;v.load();v.play().catch(function(){});" +
+      "  }" +
+      "}" +
+      "next();" +
+      "})();" + closeScr + closeBody;
+  }
+
+  function openFrameMode() {
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    if (!pEl) return;
+    const v = pEl.querySelector("video");
+    if (!v || !v.parentElement) return;
+
+    let wrap = document.getElementById("vfb-srv3-wrap");
+    let fr = document.getElementById("vfb-frame-player");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "vfb-srv3-wrap";
+      fr = document.createElement("iframe");
+      fr.id = "vfb-frame-player";
+      fr.setAttribute("allowfullscreen", "true");
+      fr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
+      fr.setAttribute("referrerpolicy", "no-referrer");
+      wrap.appendChild(fr);
+    }
+    if (wrap.parentElement !== v.parentElement || wrap.previousElementSibling !== v) {
+      v.insertAdjacentElement("afterend", wrap);
+    }
+
+    const meta = window.__vfbStreamMeta || {};
+    const curTime = v.currentTime || 0;
+    const canNativeHls = !!(v.canPlayType && (v.canPlayType("application/vnd.apple.mpegurl") || v.canPlayType("application/x-mpegURL")));
+
+    const sources = [];
+    const seen = new Set();
+    function addSrc(label, url, mode) {
+      if (!url || url.startsWith("blob:") || url.startsWith("data:")) return;
+      const key = mode + "|" + url;
+      if (seen.has(key)) return;
+      seen.add(key);
+      sources.push({ label: label, url: url, mode: mode });
+    }
+
+    const s1 = meta.srv1 || (meta.raw && !meta.raw.startsWith("blob:") ? meta.raw : "");
+    const s2 = meta.srv2 || "";
+    const direct = meta.directUrl || "";
+
+    if (canNativeHls && s1) addSrc("Chrome Native (Hranker)", s1, "native");
+    if (s1) addSrc("Turbo HLS (Srv 1)", s1, "hls");
+    if (canNativeHls && s2) addSrc("Chrome Native (Edge)", s2, "native");
+    if (s2) addSrc("Turbo HLS (Srv 2)", s2, "hls");
+    if (direct) {
+      addSrc("Direct Hranker Native", direct, "native");
+      addSrc("Direct Hranker HLS", direct, "hls");
+      addSrc("Raw Proxy Fallback", location.origin + "/api/rawproxy?u=" + encodeURIComponent(direct), "hls");
+    }
+    if (!sources.length && v.src && !v.src.startsWith("blob:")) {
+      addSrc("Direct Stream", v.src, "native");
+    }
+
+    try { v.pause(); } catch (_) {}
+    v.style.display = "none";
+    wrap.style.display = "block";
+    srv3Active = true;
+    setServerButtonsUI(true);
+
+    if (sources.length) {
+      fr.srcdoc = buildFrameSrcdoc(sources, curTime);
+    }
+  }
+
+  function injectServer3Button() {
+    if (document.getElementById("vfb-srv3-btn")) return;
+    const pEl = document.getElementById("player") || document.querySelector(".player");
+    if (!pEl) return;
+    const btns = pEl.querySelectorAll("button");
+    let srv2Btn = null;
+    for (let i = 0; i < btns.length; i++) {
+      if (/server\s*2/i.test((btns[i].textContent || "").trim())) {
+        srv2Btn = btns[i];
+        break;
+      }
+    }
+    if (!srv2Btn || !srv2Btn.parentElement) return;
+    srv2Btn.parentElement.classList.add("vfb-srv-row");
+
+    const btn3 = document.createElement("button");
+    btn3.id = "vfb-srv3-btn";
+    btn3.type = "button";
+    btn3.textContent = "Server 3";
+    btn3.addEventListener("click", function(ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openFrameMode();
+    });
+    srv2Btn.insertAdjacentElement("afterend", btn3);
+
+    pEl.addEventListener("click", function(ev) {
+      const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      if (!b || b.id === "vfb-srv3-btn") return;
+      const txt = (b.textContent || "").trim().toLowerCase();
+      if (/server\s*[12]|close|prev|next|reload/.test(txt) || b.id === "vfb-pip-x-btn") {
+        closeFrameMode();
+      }
+    }, true);
+  }
+
+  /* =====================================================================
+   * 4. LECTURE CARD LAYOUT (Self-Healing Watch Far-Right Over Star & Circle)
+   * ===================================================================== */
+  function isWatchButton(el) {
+    if (!el) return false;
+    const t = (el.textContent || "").trim();
+    return /\bwatch\b/i.test(t) && t.length <= 36 && !/pdf|notes|download|sheet/i.test(t);
+  }
+
+  function findLectureCard(wb, cl) {
+    let cur = wb.parentElement;
+    let best = null;
+    while (cur && cur !== cl && cur !== document.body) {
+      let wCnt = 0;
+      const bs = cur.querySelectorAll("button, a");
+      for (let i = 0; i < bs.length; i++) {
+        if (isWatchButton(bs[i])) wCnt++;
+        if (wCnt > 1) break;
+      }
+      if (wCnt > 1) break;
+      if (/\b\d+\s+lectures\b/i.test(cur.textContent || "")) break;
+      best = cur;
+      cur = cur.parentElement;
+    }
+    return best;
+  }
+
+  function layoutLectureCards() {
+    const cl = document.getElementById("course-list");
+    if (!cl) return;
+
+    const allBtns = cl.querySelectorAll("button, a");
+    for (let i = 0; i < allBtns.length; i++) {
+      const wb = allBtns[i];
+      if (!isWatchButton(wb)) continue;
+
+      const card = findLectureCard(wb, cl);
+      if (!card) continue;
+      if (card.querySelector(".vfb-right-v5 .vfb-watch-v5")) continue;
+
+      let titleEl = null;
+      let bestLen = 0;
+      const textCands = card.querySelectorAll("h3, h4, div, p, span");
+      for (let j = 0; j < textCands.length; j++) {
+        const d = textCands[j];
+        if (d === wb || d.contains(wb) || wb.contains(d)) continue;
+        if (d.closest("button, a") || d.querySelector("button, a")) continue;
+        const t = (d.textContent || "").trim();
+        if (!t || /^\d{1,4}$/.test(t) || t.length < 3) continue;
+        if (t.length > bestLen) {
+          bestLen = t.length;
+          titleEl = d;
+        }
+      }
+      if (!titleEl) continue;
+
+      let numEl = null;
+      const kids = Array.from(card.children);
+      for (let k = 0; k < kids.length; k++) {
+        const t = (kids[k].textContent || "").trim();
+        if (/^\d{1,4}$/.test(t) && !kids[k].querySelector("button, a")) {
+          numEl = kids[k];
+          break;
+        }
+      }
+
+      const pdfEls = [];
+      const iconEls = [];
+      card.querySelectorAll("button, a, input[type='checkbox'], [role='button'], [onclick], [class*='star'], [class*='chk'], [class*='check'], [class*='done'], [class*='circle']").forEach(function(el) {
+        if (el === wb || el === numEl || el === titleEl || el.contains(wb) || wb.contains(el) || el.contains(titleEl)) return;
+        const tx = (el.textContent || "").trim();
+        const cls = ((el.className || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("title") || "")).toLowerCase();
+        const isIcon = (
+          tx.length <= 2 ||
+          /star|fav|bookmark|check|done|complete|circle|tick|chk/.test(cls)
+        ) && !/pdf|notes|sheet|class|doc|download/i.test(tx);
+
+        if (isIcon) {
+          if (!iconEls.some(function(x) { return x.contains(el) || el.contains(x); })) iconEls.push(el);
+        } else if (el.tagName === "BUTTON" || el.tagName === "A") {
+          if (!pdfEls.some(function(x) { return x.contains(el) || el.contains(x); })) pdfEls.push(el);
+        }
+      });
+
+      const midCol = document.createElement("div");
+      midCol.className = "vfb-mid-v5";
+      titleEl.classList.add("vfb-lec-title-v5");
+      midCol.appendChild(titleEl);
+
+      if (pdfEls.length) {
+        const pdfRow = document.createElement("div");
+        pdfRow.className = "vfb-pdf-v5";
+        pdfEls.forEach(function(pe) { pdfRow.appendChild(pe); });
+        midCol.appendChild(pdfRow);
+      }
+
+      const rightCol = document.createElement("div");
+      rightCol.className = "vfb-right-v5";
+      wb.classList.add("vfb-watch-v5");
+      rightCol.appendChild(wb);
+
+      if (iconEls.length) {
+        const iconRow = document.createElement("div");
+        iconRow.className = "vfb-icons-v5";
+        iconEls.forEach(function(ic) { iconRow.appendChild(ic); });
+        rightCol.appendChild(iconRow);
+      }
+
+      while (card.firstChild) card.removeChild(card.firstChild);
+      if (numEl) card.appendChild(numEl);
+      card.appendChild(midCol);
+      card.appendChild(rightCol);
+      card.classList.add("vfb-card-v5");
+    }
+  }
+
+  /* =====================================================================
+   * 5. SUPER-POWERFUL MULTI-ENGINE PDF VIEWER
+   * ===================================================================== */
+  let pdfWorkerReady = false;
+  let pdfRenderSeq = 0;
+  let activePdfBlobUrl = "";
+  let pdfWatchdog = null;
+
+  async function ensurePdfWorkerReady() {
+    if (pdfWorkerReady) return;
+    if (!window.pdfjsLib || !window.pdfjsLib.GlobalWorkerOptions) return;
+    const ver = window.pdfjsLib.version || "3.11.174";
+    const cdnWorker = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/" + ver + "/pdf.worker.min.js";
+    try {
+      const r = await fetch("./pdf.worker.min.js", { method: "HEAD" });
+      const ct = (r.headers.get("content-type") || "").toLowerCase();
+      if (r.ok && (ct.includes("javascript") || ct.includes("ecmascript"))) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.min.js";
+      } else {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdnWorker;
+      }
+    } catch (_) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdnWorker;
+    }
+    pdfWorkerReady = true;
+  }
+
+  function findPdfModal() {
+    const cands = document.querySelectorAll("[id*='pdf'], .pdf-modal, .modal");
+    for (let i = 0; i < cands.length; i++) {
+      const el = cands[i];
+      if (!el || el.hidden) continue;
+      const st = getComputedStyle(el);
+      if (st.display === "none" || st.visibility === "hidden") continue;
+      if (/\bsave\b/i.test(el.textContent || "") && (el.id.toLowerCase().includes("pdf") || /loading|page|pdf/i.test(el.textContent || ""))) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function extractPdfUrlFromModal(modal) {
+    if (modal) {
+      const links = modal.querySelectorAll("a[href]");
+      for (let i = 0; i < links.length; i++) {
+        const h = links[i].getAttribute("href") || "";
+        if (h && h !== "#" && !h.startsWith("javascript:")) {
+          recordNetworkUrl(h);
+          return window.__vfbLastPdfUrl || h;
+        }
+      }
+    }
+    return window.__vfbLastPdfUrl || window.__vfbLastPdfDirect || "";
+  }
+
+  function getPdfBodyContainer(modal) {
+    const card = modal.querySelector(".modal-card, .pdf-box, .pdf-sheet, .sheet, .dialog, > div") || modal;
+    const kids = Array.from(card.children);
+    if (kids.length >= 2) {
+      return {
+        card: card,
+        header: kids[0],
+        origBody: kids.find(function(k, idx) { return idx > 0 && k.id !== "vfb-pdf-bar" && k.id !== "vfb-pdf-stage"; }) || kids[1]
+      };
+    }
+    return { card: card, header: null, origBody: null };
+  }
+
+  function setPdfStatus(msg) {
+    const s = document.getElementById("vfb-pdf-status");
+    if (s) s.textContent = msg;
+  }
+
+  function setPdfTabActive(mode) {
+    const bar = document.getElementById("vfb-pdf-bar");
+    if (!bar) return;
+    bar.querySelectorAll("button[data-mode]").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+  }
+
+  function showPowerStage(modal, show) {
+    const info = getPdfBodyContainer(modal);
+    const stage = document.getElementById("vfb-pdf-stage");
+    if (info.origBody) info.origBody.style.display = show ? "none" : "";
+    if (stage) stage.style.display = show ? "block" : "none";
+  }
+
+  async function renderPdfViaEngine(modal, mode) {
+    const mySeq = ++pdfRenderSeq;
+    const url = extractPdfUrlFromModal(modal);
+    const directUrl = window.__vfbLastPdfDirect || url;
+    const stage = document.getElementById("vfb-pdf-stage");
+    if (!stage) return;
+
+    setPdfTabActive(mode);
+    showPowerStage(modal, true);
+    stage.classList.remove("frame-mode");
+
+    if (!url) {
+      stage.innerHTML = '<div class="vfb-pdf-msg">PDF link load ho raha hai... 2 second baad dobara tap karein.</div>';
+      setPdfStatus("Waiting URL");
+      return;
+    }
+
+    const openA = document.getElementById("vfb-pdf-open-tab");
+    if (openA) openA.href = url;
+
+    if (mode === "google") {
+      stage.classList.add("frame-mode");
+      setPdfStatus("Google Viewer");
+      const gTarget = (directUrl && directUrl.startsWith("http")) ? directUrl : url;
+      const gUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(gTarget);
+      stage.innerHTML = '<iframe src="' + gUrl + '" allowfullscreen></iframe>';
+      return;
+    }
+
+    if (mode === "direct") {
+      stage.classList.add("frame-mode");
+      setPdfStatus("Loading Direct...");
+      stage.innerHTML = '<div class="vfb-pdf-msg">Direct PDF load ho raha hai...</div>';
+      try {
+        const r = await fetch(url);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const blob = await r.blob();
+        if (mySeq !== pdfRenderSeq) return;
+        if (activePdfBlobUrl) { try { URL.revokeObjectURL(activePdfBlobUrl); } catch (_) {} }
+        const pdfBlob = new Blob([blob], { type: "application/pdf" });
+        activePdfBlobUrl = URL.createObjectURL(pdfBlob);
+        stage.innerHTML = '<iframe src="' + activePdfBlobUrl + '#toolbar=1&view=FitH" allowfullscreen></iframe>';
+        setPdfStatus("Direct Ready");
+      } catch (_) {
+        if (mySeq !== pdfRenderSeq) return;
+        renderPdfViaEngine(modal, "google");
+      }
+      return;
+    }
+
+    setPdfStatus("Fetching PDF...");
+    stage.innerHTML = '<div class="vfb-pdf-msg">PDF open ho raha hai...</div>';
+    try {
+      await ensurePdfWorkerReady();
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const buf = await resp.arrayBuffer();
+      if (mySeq !== pdfRenderSeq) return;
+      if (!buf || buf.byteLength < 64) throw new Error("Empty PDF");
+      if (!window.pdfjsLib) throw new Error("pdfjsLib missing");
+
+      setPdfStatus("Rendering...");
+      let doc;
+      try {
+        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+      } catch (_) {
+        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf), disableWorker: true }).promise;
+      }
+      if (mySeq !== pdfRenderSeq) return;
+
+      const total = doc.numPages || 1;
+      stage.innerHTML = "";
+      setPdfStatus(total + " Pages");
+
+      const containerW = Math.max(300, Math.min(stage.clientWidth - 14, 900));
+      const dpr = Math.min(window.devicePixelRatio || 1.5, 2.2);
+
+      for (let p = 1; p <= total; p++) {
+        if (mySeq !== pdfRenderSeq) return;
+        const page = await doc.getPage(p);
+        const vp1 = page.getViewport({ scale: 1 });
+        const scale = (containerW / vp1.width) * dpr;
+        const vp = page.getViewport({ scale: scale });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        stage.appendChild(canvas);
+        const ctx = canvas.getContext("2d", { alpha: false });
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        setPdfStatus("Page " + p + " / " + total);
+      }
+      setPdfStatus(total + " / " + total + " Ready");
+    } catch (_) {
+      if (mySeq !== pdfRenderSeq) return;
+      setPdfStatus("Switching to Google View...");
+      renderPdfViaEngine(modal, "google");
+    }
+  }
+
+  function enhancePdfModalIfOpen() {
+    const modal = findPdfModal();
+    if (!modal) { clearTimeout(pdfWatchdog); return; }
+    const info = getPdfBodyContainer(modal);
+    if (!info.card) return;
+
+    info.card.style.display = "flex";
+    info.card.style.flexDirection = "column";
+
+    if (!document.getElementById("vfb-pdf-bar")) {
+      const bar = document.createElement("div");
+      bar.id = "vfb-pdf-bar";
+      bar.innerHTML =
+        '<button type="button" data-mode="pdfjs" class="active">PDF.js</button>' +
+        '<button type="button" data-mode="google">Google View</button>' +
+        '<button type="button" data-mode="direct">Direct</button>' +
+        '<a id="vfb-pdf-open-tab" href="#" target="_blank" rel="noopener">Open &#8599;</a>' +
+        '<span id="vfb-pdf-status">Ready</span>';
+
+      const stage = document.createElement("div");
+      stage.id = "vfb-pdf-stage";
+
+      if (info.header && info.header.parentElement === info.card) {
+        info.header.insertAdjacentElement("afterend", bar);
+        bar.insertAdjacentElement("afterend", stage);
+      } else {
+        info.card.appendChild(bar);
+        info.card.appendChild(stage);
+      }
+
+      bar.addEventListener("click", function(ev) {
+        const b = ev.target && ev.target.closest ? ev.target.closest("button[data-mode]") : null;
+        if (!b) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        renderPdfViaEngine(modal, b.dataset.mode);
+      });
+    }
+
+    const url = extractPdfUrlFromModal(modal);
+    const openA = document.getElementById("vfb-pdf-open-tab");
+    if (openA && url) openA.href = url;
+
+    clearTimeout(pdfWatchdog);
+    pdfWatchdog = setTimeout(function() {
+      const m = findPdfModal();
+      if (!m) return;
+      const stage = document.getElementById("vfb-pdf-stage");
+      if (stage && stage.style.display === "block") return;
+      const hasNativeCanvas = !!(m.querySelector("canvas") && !/loading/i.test((m.querySelector("header, .pdf-head, > div > div") || {}).textContent || ""));
+      if (!hasNativeCanvas) renderPdfViaEngine(m, "pdfjs");
+    }, 3200);
+  }
+
+  document.addEventListener("click", function(ev) {
+    if (!ev.isTrusted) return;
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#course-list .vfb-watch-v5")) closeFrameMode();
+    const btn = t.closest("button, a");
+    if (!btn) return;
+    if (btn.closest("#course-list") && !/\bwatch\b/i.test(btn.textContent || "")) {
+      const st = document.getElementById("vfb-pdf-stage");
+      if (st) { st.style.display = "none"; st.innerHTML = ""; }
+      ensurePdfWorkerReady();
+      setTimeout(enhancePdfModalIfOpen, 180);
+      setTimeout(enhancePdfModalIfOpen, 700);
+    }
+    if (btn.closest("[id*='pdf'], .pdf-modal") && /^[x\u00d7\u2715]$/i.test((btn.textContent || "").trim())) {
+      pdfRenderSeq++;
+      clearTimeout(pdfWatchdog);
+    }
+  }, true);
+
+  function bootFinalSuite() {
+    hookHlsLoadSource();
+    enforceSingleLogo();
+    ensurePdfWorkerReady();
+    upgradeVeerPlaceholders();
+    injectServer3Button();
+    layoutLectureCards();
+
+    const v = document.querySelector("#player video, .player video, video");
+    if (v) { v.autoplay = false; v.removeAttribute("autoplay"); }
+
+    let clRaf = 0;
+    const cl = document.getElementById("course-list");
+    if (cl && !cl.dataset.vfbObsFinal) {
+      cl.dataset.vfbObsFinal = "1";
+      new MutationObserver(function() {
+        if (clRaf) return;
+        clRaf = requestAnimationFrame(function() {
+          clRaf = 0;
+          layoutLectureCards();
+          injectServer3Button();
+        });
+      }).observe(cl, { childList: true, subtree: true, characterData: true });
+    }
+
+    let phTimer = 0;
+    const homeRoot = document.getElementById("batch-grid") || document.getElementById("batches") || document.getElementById("grid") || document.getElementById("home");
+    if (homeRoot && !homeRoot.dataset.vfbObsFinal) {
+      homeRoot.dataset.vfbObsFinal = "1";
+      new MutationObserver(function() {
+        clearTimeout(phTimer);
+        phTimer = setTimeout(function() {
+          enforceSingleLogo();
+          upgradeVeerPlaceholders();
+        }, 80);
+      }).observe(homeRoot, { childList: true, subtree: true });
+    }
+
+    [250, 800, 1800].forEach(function(ms) {
+      setTimeout(function() {
+        hookHlsLoadSource();
+        enforceSingleLogo();
+        upgradeVeerPlaceholders();
+        injectServer3Button();
+        layoutLectureCards();
+      }, ms);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootFinalSuite);
+  } else {
+    bootFinalSuite();
+  }
+})();
+</script>
+<!-- VFB_FINAL_SUITE_END -->
 </head>
 <body>
 
