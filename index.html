@@ -1966,7 +1966,7 @@ img{display:block;max-width:100%}
             const box = document.createElement("div");
             box.className = "vfb-pdf-fb";
             box.style.cssText = "padding:16px;text-align:center;";
-            const viewerUrl = "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(u);
+            const viewerUrl = "" + encodeURIComponent(u);
             box.innerHTML =
               '<iframe src="' + viewerUrl + '" style="width:100%;height:70vh;border:0;border-radius:8px;background:#fff;"></iframe>' +
               '<div style="margin-top:10px;"><a href="' + u + '" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;background:#1d4ed8;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;">Open / Download Direct PDF</a></div>';
@@ -3997,7 +3997,7 @@ img{display:block;max-width:100%}
       stage.classList.add("frame-mode");
       setPdfStatus("Google Viewer");
       const gTarget = (directUrl && directUrl.startsWith("http")) ? directUrl : url;
-      const gUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(gTarget);
+      const gUrl = "" + encodeURIComponent(gTarget);
       stage.innerHTML = '<iframe src="' + gUrl + '" allowfullscreen></iframe>';
       return;
     }
@@ -4206,14 +4206,15 @@ img{display:block;max-width:100%}
 <!-- VFB_FINAL_SUITE_END -->
 
 
-<!-- VFB_PDF_V10_START -->
+
+<!-- VFB_PDF_V11_START -->
 <style>
   #pdf-modal .modal-sheet {
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
   }
-  #vfb-pdf-v10-bar {
+  #vfb-pdf-v11-bar {
     display: flex !important;
     align-items: center !important;
     gap: 6px !important;
@@ -4225,8 +4226,8 @@ img{display:block;max-width:100%}
     width: 100% !important;
     box-sizing: border-box !important;
   }
-  #vfb-pdf-v10-bar button,
-  #vfb-pdf-v10-bar a {
+  #vfb-pdf-v11-bar button,
+  #vfb-pdf-v11-bar a {
     border: 1px solid rgba(148, 163, 184, 0.36) !important;
     background: #1e293b !important;
     color: #f1f5f9 !important;
@@ -4242,30 +4243,33 @@ img{display:block;max-width:100%}
     flex-shrink: 0 !important;
     margin: 0 !important;
   }
-  #vfb-pdf-v10-bar button.active {
+  #vfb-pdf-v11-bar button.active {
     background: #10b981 !important;
     border-color: #10b981 !important;
     color: #052e16 !important;
     font-weight: 700 !important;
   }
-  #vfb-pdf-v10-alt {
+  #vfb-pdf-v11-alt {
     display: none;
     flex: 1 1 auto !important;
     width: 100% !important;
     min-height: 70vh !important;
-    background: #0f172a !important;
-    position: relative !important;
-    overflow: hidden !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    background: #162033 !important;
+    padding: 10px 6px 28px !important;
+    box-sizing: border-box !important;
   }
-  #vfb-pdf-v10-alt iframe {
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 72vh !important;
-    border: 0 !important;
+  #vfb-pdf-v11-alt canvas {
     display: block !important;
+    width: var(--vfb-z, 100%) !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 auto 10px !important;
     background: #ffffff !important;
+    border-radius: 6px !important;
   }
-  .vfb-v10-msg {
+  .vfb-v11-msg {
     color: #e2e8f0;
     text-align: center;
     padding: 36px 16px;
@@ -4281,49 +4285,39 @@ img{display:block;max-width:100%}
 <script>
 (function(){
   window.__vfbPdfV9 = true; // keeps older v8 watchdog disabled
-  let v10RawUrl = "";
-  let v10DirectUrl = "";
-  let v10BlobUrl = "";
-  let v10Zoom = 100;
+  let v11Url = "";
+  let v11Zoom = 100;
+  let v11Seq = 0;
 
-  function decodeTok(tok) {
-    if (!tok) return "";
-    try {
-      let t = tok.replace(/-/g, "+").replace(/_/g, "/");
-      while (t.length % 4) t += "=";
-      const bin = atob(t);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
-      const raw = new TextDecoder().decode(bytes);
-      try {
-        const j = JSON.parse(raw);
-        if (typeof j === "string" && j.startsWith("http")) return j.replace(/ /g, "%20");
-        if (j && typeof j === "object") {
-          for (const k of ["u", "v", "url", "src", "link", "file"]) {
-            if (typeof j[k] === "string" && j[k].startsWith("http")) return j[k].replace(/ /g, "%20");
-          }
-        }
-      } catch (_) {
-        if (raw.startsWith("http")) return raw.replace(/ /g, "%20");
+  // Hard guard: block ANY script from ever loading docs.google.com/gview into an iframe!
+  try {
+    const desc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "src");
+    if (desc && desc.set) {
+      Object.defineProperty(HTMLIFrameElement.prototype, "src", {
+        get: desc.get,
+        set: function(val) {
+          if (typeof val === "string" && /docs\.google\.com\/gview/i.test(val)) return;
+          return desc.set.call(this, val);
+        },
+        configurable: true,
+      });
+    }
+    const origSetAttr = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function(k, v) {
+      if (this.tagName === "IFRAME" && String(k).toLowerCase() === "src" && /docs\.google\.com\/gview/i.test(String(v))) {
+        return;
       }
-    } catch (_) {}
-    return "";
-  }
+      return origSetAttr.call(this, k, v);
+    };
+  } catch (_) {}
 
-  function resolvePdfUrls(raw) {
-    if (!raw) return;
+  function cleanUrl(raw) {
+    if (!raw) return "";
     try {
-      const parsed = new URL(raw, location.origin);
-      v10RawUrl = parsed.href.replace(/([?&])download=1&?/i, "$1").replace(/[?&]$/, "");
-      const tok = parsed.searchParams.get("t");
-      if (tok) {
-        v10DirectUrl = decodeTok(tok) || v10RawUrl;
-      } else {
-        v10DirectUrl = v10RawUrl;
-      }
+      const u = new URL(raw, location.origin);
+      return u.href.replace(/([?&])download=1&?/i, "$1").replace(/[?&]$/, "");
     } catch (_) {
-      v10RawUrl = raw;
-      v10DirectUrl = raw;
+      return raw;
     }
   }
 
@@ -4334,118 +4328,138 @@ img{display:block;max-width:100%}
     const head = sheet ? sheet.querySelector(".modal-head") : null;
     if (!sheet || !head) return null;
     const nativeBodies = Array.from(sheet.children).filter(function(el) {
-      return el !== head && el.id !== "vfb-pdf-v10-bar" && el.id !== "vfb-pdf-v10-alt";
+      return el !== head && el.id !== "vfb-pdf-v11-bar" && el.id !== "vfb-pdf-v11-alt";
     });
     return { modal: modal, sheet: sheet, head: head, nativeBodies: nativeBodies };
   }
 
-  function setTab(mode) {
-    const bar = document.getElementById("vfb-pdf-v10-bar");
-    if (!bar) return;
-    bar.querySelectorAll("button[data-mode]").forEach(function(b) {
-      b.classList.toggle("active", b.dataset.mode === mode);
-    });
+  function updateZoomUI() {
+    const p = getParts();
+    const zBtn = document.getElementById("vfb-v11-zpct");
+    if (zBtn) zBtn.textContent = v11Zoom + "%";
+    if (!p) return;
+    if (v11Zoom === 100) {
+      p.modal.classList.remove("vfb-zoomed");
+      p.modal.style.removeProperty("--vfb-z");
+    } else {
+      p.modal.classList.add("vfb-zoomed");
+      p.modal.style.setProperty("--vfb-z", v11Zoom + "%");
+    }
   }
 
-  function showMode(mode) {
+  function showNative() {
     const p = getParts();
     if (!p) return;
-    const alt = document.getElementById("vfb-pdf-v10-alt");
-    setTab(mode);
+    const alt = document.getElementById("vfb-pdf-v11-alt");
+    if (alt) { alt.style.display = "none"; alt.innerHTML = ""; }
+    p.nativeBodies.forEach(function(el) { el.style.display = ""; });
+  }
 
-    if (mode === "native") {
-      if (alt) { alt.style.display = "none"; alt.innerHTML = ""; }
-      p.nativeBodies.forEach(function(el) { el.style.display = ""; });
-      return;
-    }
+  // Zero-popup in-app PDF.js single-GET re-renderer (never uses gview!)
+  async function reloadInAppPdf() {
+    const p = getParts();
+    const alt = document.getElementById("vfb-pdf-v11-alt");
+    if (!p || !alt || !v11Url) return;
+    const mySeq = ++v11Seq;
+    const st = document.getElementById("pdf-status");
 
     p.nativeBodies.forEach(function(el) { el.style.display = "none"; });
-    if (!alt) return;
     alt.style.display = "block";
+    alt.innerHTML = '<div class="vfb-v11-msg">PDF reload ho raha hai...</div>';
+    if (st) st.textContent = "Loading...";
 
-    const targetUrl = v10RawUrl || v10DirectUrl;
-    if (!targetUrl) {
-      alt.innerHTML = '<div class="vfb-v10-msg">PDF link nahi mila — PDF.js par wapas jayein ya Save dabayein.</div>';
-      return;
-    }
+    try {
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./pdf.worker.min.js";
+      }
+      const r = await fetch(v11Url);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const buf = await r.arrayBuffer();
+      if (mySeq !== v11Seq) return;
 
-    if (mode === "google") {
-      const gTarget = (v10DirectUrl && v10DirectUrl.startsWith("http")) ? v10DirectUrl : targetUrl;
-      const gUrl = "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(gTarget);
-      alt.innerHTML = '<iframe src="' + gUrl + '" allowfullscreen></iframe>';
-      return;
-    }
+      const ct = (r.headers.get("content-type") || "").toLowerCase();
+      if (ct.startsWith("image/")) {
+        const bUrl = URL.createObjectURL(new Blob([buf], { type: ct }));
+        alt.innerHTML = '<img src="' + bUrl + '" style="display:block;width:var(--vfb-z,100%);height:auto;margin:0 auto;border-radius:6px;background:#fff;">';
+        if (st) st.textContent = "Image";
+        return;
+      }
 
-    if (mode === "direct") {
-      alt.innerHTML = '<div class="vfb-v10-msg">Direct PDF load ho raha hai...</div>';
-      fetch(targetUrl)
-        .then(function(r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.arrayBuffer();
-        })
-        .then(function(buf) {
-          if (v10BlobUrl) { try { URL.revokeObjectURL(v10BlobUrl); } catch (_) {} }
-          v10BlobUrl = URL.createObjectURL(new Blob([buf], { type: "application/pdf" }));
-          alt.innerHTML = '<iframe src="' + v10BlobUrl + '#toolbar=1&view=FitH" allowfullscreen></iframe>';
-        })
-        .catch(function() {
-          showMode("google");
-        });
+      let doc;
+      try {
+        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+      } catch (_) {
+        doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf), disableWorker: true }).promise;
+      }
+      if (mySeq !== v11Seq) return;
+
+      const total = doc.numPages || 1;
+      alt.innerHTML = "";
+      if (st) st.textContent = total + " pages";
+
+      const baseW = Math.max(300, Math.min((alt.clientWidth || window.innerWidth) - 14, 920));
+      const dpr = Math.min(window.devicePixelRatio || 1.5, 2.2);
+
+      for (let i = 1; i <= total; i++) {
+        if (mySeq !== v11Seq) return;
+        const page = await doc.getPage(i);
+        const vp1 = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (baseW / vp1.width) * dpr });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        alt.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext("2d", { alpha: false }), viewport: vp }).promise;
+      }
+    } catch (_) {
+      if (mySeq !== v11Seq) return;
+      alt.innerHTML = '<div class="vfb-v11-msg">PDF reload fail hua — upar Save ya Open button use karein.</div>';
     }
   }
 
   function mountBarOnce() {
     const p = getParts();
-    if (!p) return;
-    if (document.getElementById("vfb-pdf-v10-bar")) return;
+    if (!p || document.getElementById("vfb-pdf-v11-bar")) return;
 
     const bar = document.createElement("div");
-    bar.id = "vfb-pdf-v10-bar";
+    bar.id = "vfb-pdf-v11-bar";
     bar.innerHTML =
-      '<button type="button" data-mode="native" class="active">PDF.js</button>' +
-      '<button type="button" data-mode="google">Google View</button>' +
-      '<button type="button" data-mode="direct">Direct</button>' +
-      '<button type="button" data-zoom="-">-</button>' +
-      '<button type="button" data-zoom="+">+</button>' +
-      '<a id="vfb-v10-open" href="#" target="_blank" rel="noopener">Open &#8599;</a>';
+      '<button type="button" data-act="native" class="active">PDF View</button>' +
+      '<button type="button" data-act="zout">-</button>' +
+      '<button type="button" id="vfb-v11-zpct" data-act="zreset">100%</button>' +
+      '<button type="button" data-act="zin">+</button>' +
+      '<button type="button" data-act="reload">&#8635; Reload</button>' +
+      '<a id="vfb-v11-open" href="#" target="_blank" rel="noopener">Open &#8599;</a>';
 
     const alt = document.createElement("div");
-    alt.id = "vfb-pdf-v10-alt";
+    alt.id = "vfb-pdf-v11-alt";
 
-    // Insert strictly RIGHT BELOW .modal-head (above PDF pages!)
     p.head.insertAdjacentElement("afterend", bar);
     bar.insertAdjacentElement("afterend", alt);
 
     bar.addEventListener("click", function(ev) {
-      const b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      const b = ev.target && ev.target.closest ? ev.target.closest("button[data-act]") : null;
       if (!b) return;
       ev.preventDefault();
       ev.stopPropagation();
-      if (b.dataset.zoom) {
-        v10Zoom = Math.max(80, Math.min(220, v10Zoom + (b.dataset.zoom === "+" ? 25 : -25)));
-        p.modal.classList.add("vfb-zoomed");
-        p.modal.style.setProperty("--vfb-z", v10Zoom + "%");
-        return;
-      }
-      if (b.dataset.mode) {
-        showMode(b.dataset.mode);
-      }
+      const act = b.dataset.act;
+      if (act === "zin") { v11Zoom = Math.min(220, v11Zoom + 25); updateZoomUI(); }
+      else if (act === "zout") { v11Zoom = Math.max(80, v11Zoom - 25); updateZoomUI(); }
+      else if (act === "zreset") { v11Zoom = 100; updateZoomUI(); }
+      else if (act === "native") { v11Seq++; showNative(); }
+      else if (act === "reload") { reloadInAppPdf(); }
     });
   }
 
-  // Called directly on line 1 of openPdfModal(rawUrl, title)
   window.__vfbOnPdfOpen = function(rawUrl) {
-    resolvePdfUrls(rawUrl);
-    v10Zoom = 100;
+    v11Url = cleanUrl(rawUrl);
+    v11Zoom = 100;
+    v11Seq++;
     mountBarOnce();
-    const modal = document.getElementById("pdf-modal");
-    if (modal) {
-      modal.classList.remove("vfb-zoomed");
-      modal.style.removeProperty("--vfb-z");
-    }
-    const openA = document.getElementById("vfb-v10-open");
-    if (openA && v10RawUrl) openA.href = v10RawUrl;
-    showMode("native");
+    updateZoomUI();
+    showNative();
+    const openA = document.getElementById("vfb-v11-open");
+    if (openA && v11Url) openA.href = v11Url;
   };
 
   if (document.readyState === "loading") {
@@ -4455,7 +4469,7 @@ img{display:block;max-width:100%}
   }
 })();
 </script>
-<!-- VFB_PDF_V10_END -->
+<!-- VFB_PDF_V11_END -->
 </head>
 <body>
 
