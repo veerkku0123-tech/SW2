@@ -14,9 +14,10 @@
 <meta name="twitter:image" content="https://cdn.phototourl.com/member/2026-09-25-ade7794f-b531-4bab-ad0d-42fcf268714b.jpg">
 <style>
   /* 1. Header Logo (Exact Reference Style: 42px crisp circle left of Veer Free Batch + SELECTION WAY) */
-  .vfb-brand-row {
+  .topbar .brand.vfb-brand-row, .vfb-brand-row {
     display: inline-flex !important;
     flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     gap: 10px !important;
     min-width: 0 !important;
@@ -40,53 +41,66 @@
     display: block !important;
   }
 
-  /* 2. Luxury Professional VEER Placeholder Thumbnail */
+  /* 2. Luxury Professional VEER Placeholder Thumbnail (v7 Broken-Banner + Big Bold Font) */
   .vfb-pro-ph {
+    position: relative !important;
+    overflow: hidden !important;
     background:
-      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.38), transparent 52%),
-      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.24), transparent 50%),
-      linear-gradient(135deg, #070d1f 0%, #111c44 52%, #1e1b4b 100%) !important;
+      radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.42), transparent 52%),
+      radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.25), transparent 50%),
+      linear-gradient(135deg, #060b19 0%, #0f1b3d 52%, #1d1a4c 100%) !important;
+  }
+  .vfb-pro-ph::before,
+  .vfb-pro-ph::after {
+    content: none !important;
+    display: none !important;
+  }
+  .vfb-pro-ph > :not(.vfb-ph-inner):not(img) {
+    z-index: 5 !important;
+  }
+  .vfb-ph-inner {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    position: relative !important;
-    overflow: hidden !important;
     text-align: center !important;
+    pointer-events: none !important;
+    padding: 12px !important;
+    background:
+      radial-gradient(circle at 20% 24%, rgba(99, 102, 241, 0.36), transparent 52%),
+      radial-gradient(circle at 82% 80%, rgba(245, 158, 11, 0.22), transparent 50%),
+      linear-gradient(135deg, #060b19 0%, #0f1b3d 52%, #1d1a4c 100%) !important;
   }
   .vfb-pro-ph-txt {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 50px !important;
+    font-size: 54px !important;
     font-weight: 900 !important;
-    letter-spacing: 9px !important;
-    padding-left: 9px !important;
+    letter-spacing: 10px !important;
+    padding-left: 10px !important;
     line-height: 1 !important;
-    background: linear-gradient(180deg, #ffffff 8%, #dbeafe 62%, #93c5fd 100%) !important;
+    background: linear-gradient(180deg, #ffffff 10%, #e0e7ff 58%, #93c5fd 100%) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.55)) !important;
-    position: relative !important;
-    z-index: 1 !important;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6)) !important;
   }
   .vfb-pro-ph-bar {
-    width: 52px !important;
+    width: 58px !important;
     height: 3px !important;
     border-radius: 99px !important;
     background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b) !important;
-    margin: 9px auto 6px !important;
-    position: relative !important;
-    z-index: 1 !important;
+    margin: 10px auto 7px !important;
   }
   .vfb-pro-ph-sub {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 700 !important;
-    letter-spacing: 4.5px !important;
-    padding-left: 4.5px !important;
-    color: rgba(226, 232, 240, 0.85) !important;
+    letter-spacing: 5px !important;
+    padding-left: 5px !important;
+    color: rgba(226, 232, 240, 0.88) !important;
     text-transform: uppercase !important;
-    position: relative !important;
-    z-index: 1 !important;
   }
 
   /* 3. Single-Line Full Batch Name & Compact Professional Typography */
@@ -165,8 +179,8 @@
     padding-left: 4px !important;
   }
   .vfb-watch-v5 {
-    padding: 5px 10px !important;
-    font-size: 11.2px !important;
+    padding: 5px 8px !important;
+    font-size: 10.8px !important;
     font-weight: 700 !important;
     line-height: 1.15 !important;
     border-radius: 8px !important;
@@ -357,134 +371,104 @@
    * 1. HEADER LOGO (Anchored strictly on "SELECTION WAY" in the top bar!)
    * ===================================================================== */
   function injectHeaderLogo() {
-    // Remove any misplaced logo in footer
-    document.querySelectorAll("footer .vfb-header-logo, .footer .vfb-header-logo").forEach(function(el) { el.remove(); });
-
-    // Find the element containing "SELECTION WAY" (ONLY exists in Home top header!)
-    const all = document.querySelectorAll("div, span, p, small");
-    let subEl = null;
-    for (let i = 0; i < all.length; i++) {
-      const el = all[i];
-      if (el.children.length > 0) continue;
-      if (/^selection\s+way$/i.test((el.textContent || "").trim())) {
-        subEl = el;
-        break;
-      }
+    const logos = document.querySelectorAll(".vfb-header-logo");
+    for (let i = 1; i < logos.length; i++) {
+      logos[i].remove();
     }
-    if (!subEl) return;
-
-    // Climb to the brand block containing BOTH "Veer Free Batch" and "SELECTION WAY" (not the Join button!)
-    let brandBlock = subEl.parentElement;
-    while (brandBlock && brandBlock !== document.body) {
-      const hasTitle = /veer\s+free\s+batch/i.test(brandBlock.textContent || "");
-      const hasJoin = !!(brandBlock.querySelector("button, a") && /\bjoin\b/i.test(brandBlock.textContent || ""));
-      if (hasTitle && !hasJoin) break;
-      if (hasJoin) { brandBlock = null; break; }
-      brandBlock = brandBlock.parentElement;
-    }
-
-    if (brandBlock) {
-      if (brandBlock.querySelector(".vfb-header-logo")) return;
-      const img = document.createElement("img");
-      img.src = LOGO_SRC;
-      img.alt = "Veer Free Batch";
-      img.className = "vfb-header-logo";
-
-      const txtWrap = document.createElement("div");
-      txtWrap.className = "vfb-brand-text";
-      while (brandBlock.firstChild) txtWrap.appendChild(brandBlock.firstChild);
-      brandBlock.classList.add("vfb-brand-row");
-      brandBlock.appendChild(img);
-      brandBlock.appendChild(txtWrap);
-      return;
-    }
-
-    // Fallback: subEl and titleEl are direct siblings inside header
-    const titleEl = subEl.previousElementSibling;
-    const hdr = subEl.parentElement;
-    if (!hdr || !titleEl || hdr.querySelector(".vfb-header-logo")) return;
-    const img = document.createElement("img");
-    img.src = LOGO_SRC;
-    img.alt = "Veer Free Batch";
-    img.className = "vfb-header-logo";
-
-    const row = document.createElement("div");
-    row.className = "vfb-brand-row";
-    const txtWrap = document.createElement("div");
-    txtWrap.className = "vfb-brand-text";
-    hdr.insertBefore(row, titleEl);
-    txtWrap.appendChild(titleEl);
-    txtWrap.appendChild(subEl);
-    row.appendChild(img);
-    row.appendChild(txtWrap);
   }
 
   /* =====================================================================
    * 2. LUXURY VEER PLACEHOLDER THUMBNAILS (Scans all Home cards reliably)
    * ===================================================================== */
+  function applyLuxuryPh(box) {
+    if (!box || box.dataset.vfbProPh === "1") return;
+    box.classList.add("vfb-pro-ph");
+    box.dataset.vfbProPh = "1";
+    // Hide plain old VEER text nodes inside thumbnail box (keep category badge untouched!)
+    box.querySelectorAll("div, span, p, svg").forEach(function(el) {
+      if (el.classList.contains("vfb-ph-inner") || el.closest(".vfb-ph-inner")) return;
+      if (/^veer$/i.test((el.textContent || "").trim())) {
+        el.style.display = "none";
+      }
+    });
+    if (!box.querySelector(".vfb-ph-inner")) {
+      const inner = document.createElement("div");
+      inner.className = "vfb-ph-inner";
+      inner.innerHTML =
+        '<span class="vfb-pro-ph-txt">VEER</span>' +
+        '<span class="vfb-pro-ph-bar"></span>' +
+        '<span class="vfb-pro-ph-sub">FREE BATCH</span>';
+      box.appendChild(inner);
+    }
+  }
+
+  function findThumbBoxForCard(card) {
+    if (!card) return null;
+    const direct = card.querySelector(".bthumb, .thumb, .card-img, .img-wrap, .banner, .media, .b-img, .cover");
+    if (direct) return direct;
+    const kids = Array.from(card.children);
+    for (let i = 0; i < kids.length; i++) {
+      const k = kids[i];
+      if (k.querySelector("img") || k.offsetHeight >= 95) return k;
+    }
+    return null;
+  }
+
+  function bindThumbErrorWatcher() {
+    if (window.__vfbPhErrBound) return;
+    window.__vfbPhErrBound = true;
+    document.addEventListener("error", function(ev) {
+      const im = ev.target;
+      if (!im || im.tagName !== "IMG") return;
+      const card = im.closest ? im.closest(".bcard, [data-bid], [data-id], article, button") : null;
+      if (!card || !card.closest("#home, #view-home, #screen-home, #batch-grid, main")) return;
+      im.dataset.vfbErr = "1";
+      im.style.display = "none";
+      const box = im.parentElement || findThumbBoxForCard(card);
+      if (box && box !== card) applyLuxuryPh(box);
+    }, true);
+  }
+
   function upgradeVeerPlaceholders() {
-    const scope = document.getElementById("home") || document.getElementById("view-home") || document.getElementById("screen-home") || document.body;
+    bindThumbErrorWatcher();
+    const scope = document.getElementById("batch-grid") || document.getElementById("home") || document.body;
     if (!scope) return;
 
-    // A) Text-based VEER placeholders
+    // 1. Inspect every batch card's thumbnail container (catches failed /api/file banners & removed imgs)
+    const cards = scope.querySelectorAll(".bcard, [data-bid]");
+    for (let i = 0; i < cards.length; i++) {
+      const box = findThumbBoxForCard(cards[i]);
+      if (!box) continue;
+      const im = box.querySelector("img");
+      if (!im) {
+        applyLuxuryPh(box);
+        continue;
+      }
+      const src = im.getAttribute("src") || "";
+      const isSvgPh = src.startsWith("data:image/svg") && /veer/i.test(decodeURIComponent(src));
+      const isHidden = im.style.display === "none" || im.hidden;
+      const isBroken = im.dataset.vfbErr === "1" || (im.complete && im.naturalWidth === 0);
+      if (isSvgPh || isHidden || isBroken) {
+        im.style.display = "none";
+        applyLuxuryPh(box);
+      } else if (im.complete && im.naturalWidth > 0 && box.dataset.vfbProPh === "1") {
+        // Real banner loaded fine -> clean up placeholder if any
+        box.classList.remove("vfb-pro-ph");
+        delete box.dataset.vfbProPh;
+        const inner = box.querySelector(".vfb-ph-inner");
+        if (inner) inner.remove();
+      }
+    }
+
+    // 2. Fallback: catch any standalone plain "VEER" text placeholder outside cards
     const nodes = scope.querySelectorAll("div, span, p");
     for (let i = 0; i < nodes.length; i++) {
       const el = nodes[i];
-      if (el.dataset.vfbProPh === "1" || el.classList.contains("vfb-pro-ph-txt")) continue;
-      if (el.children.length > 0) continue;
+      if (el.closest(".vfb-ph-inner") || el.children.length > 0) continue;
       if (!/^veer$/i.test((el.textContent || "").trim())) continue;
-
-      const parent = el.parentElement;
-      const useParent = !!(parent && parent.offsetHeight >= 80 && parent.offsetWidth >= 140 && !/open/i.test(parent.textContent || ""));
-      const box = useParent ? parent : el;
-      box.classList.add("vfb-pro-ph");
-      box.dataset.vfbProPh = "1";
-      el.dataset.vfbProPh = "1";
-      el.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
-      if (useParent) {
-        el.style.display = "flex";
-        el.style.flexDirection = "column";
-        el.style.alignItems = "center";
-        el.style.justifyContent = "center";
-      }
-    }
-
-    // B) Inline <svg> or Data-URI SVG placeholders containing "VEER"
-    const svgs = scope.querySelectorAll("svg");
-    for (let i = 0; i < svgs.length; i++) {
-      const sv = svgs[i];
-      if (sv.dataset.vfbProPh === "1") continue;
-      if (/^veer$/i.test((sv.textContent || "").trim()) && sv.parentElement && sv.parentElement.offsetHeight >= 80) {
-        const par = sv.parentElement;
-        sv.dataset.vfbProPh = "1";
-        sv.style.display = "none";
-        par.classList.add("vfb-pro-ph");
-        if (!par.querySelector(".vfb-pro-ph-txt")) {
-          const d = document.createElement("div");
-          d.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;";
-          d.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
-          par.appendChild(d);
-        }
-      }
-    }
-    const imgs = scope.querySelectorAll("img");
-    for (let i = 0; i < imgs.length; i++) {
-      const im = imgs[i];
-      if (im.dataset.vfbProPh === "1") continue;
-      const src = im.getAttribute("src") || "";
-      if (src.startsWith("data:image/svg") && /VEER/i.test(decodeURIComponent(src))) {
-        const par = im.parentElement;
-        if (!par) continue;
-        im.dataset.vfbProPh = "1";
-        im.style.display = "none";
-        par.classList.add("vfb-pro-ph");
-        if (!par.querySelector(".vfb-pro-ph-txt")) {
-          const d = document.createElement("div");
-          d.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;";
-          d.innerHTML = '<span class="vfb-pro-ph-txt">VEER</span><span class="vfb-pro-ph-bar"></span><span class="vfb-pro-ph-sub">FREE BATCH</span>';
-          par.appendChild(d);
-        }
-      }
+      const par = el.parentElement;
+      const box = (par && par.offsetHeight >= 80 && !par.classList.contains("bcard")) ? par : el;
+      applyLuxuryPh(box);
     }
   }
 
@@ -680,7 +664,7 @@
   function isWatchButton(el) {
     if (!el) return false;
     const t = (el.textContent || "").trim();
-    return /^(?:▶|►|\u25b6)?\s*watch(?:\b|\s*\|)/i.test(t);
+    return /watch/i.test(t) && t.length <= 36 && !/pdf|notes|download|sheet/i.test(t);
   }
 
   function findLectureCard(wb, cl) {
@@ -708,11 +692,10 @@
     const allBtns = cl.querySelectorAll("button, a");
     for (let i = 0; i < allBtns.length; i++) {
       const wb = allBtns[i];
-      if (wb.classList.contains("vfb-watch-v5")) continue;
       if (!isWatchButton(wb)) continue;
-
       const card = findLectureCard(wb, cl);
-      if (!card || card.dataset.vfbLayoutV5 === "1") continue;
+      if (!card) continue;
+      if (card.querySelector(".vfb-right-v5 .vfb-watch-v5")) continue;
 
       // 1. Find Title element (longest non-button text inside card)
       let titleEl = null;
@@ -827,7 +810,7 @@
           layoutLectureCardsV5();
           injectServer3Button();
         });
-      }).observe(cl, { childList: true, subtree: true });
+      }).observe(cl, { childList: true, subtree: true, characterData: true });
     }
 
     let phTimer = 0;
